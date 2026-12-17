@@ -1,0 +1,396 @@
+IDEAS-DE-LOS-GTA-4: LO MEJOR DE TODOS LOS GTA (del 1 al 6)
+Escrito el 17-dic-2026, con GTA 6 recien salido (19-nov-2026).
+
+QUE ES ESTE FICHERO
+  La lista larga de lo que le falta a Santa Perdida para ser un GTA "de los
+  gordos". Pablo (17-dic): "proyecto para muy largo plazo, cosas de TODOS los
+  GTA que esten guapisimas y por las que son famosos... atracar tiendas, hacer
+  el cabra sin ir a la historia, misiones secundarias, extraños y locos, easter
+  eggs y mil cosas mas. Apunta y hagamoslo todo, sin prisa".
+
+REGLAS QUE NO CAMBIAN
+  · Se copia la MECANICA, nunca nombres, personajes, misiones ni arte de
+    Rockstar. Todo con gente, sitios y chistes propios de Santa Perdida.
+  · Ceñirse a COMO lo hace el GTA original. Si no se sabe seguro, se pregunta
+    antes de inventar (leccion del 26-sep).
+  · Cada cosa deja el juego jugable y pasa las pruebas: probar-escenas.cjs,
+    probar-movil.cjs (toda pantalla nueva necesita su entrada en
+    tactilPantallas.js) y el bot de misiones si toca misiones.
+  · Comprobado contra el codigo el 17-dic: lo que YA existe no se apunta
+    (robo de casas, encañonar la caja de los locales, carreras, desafios,
+    coleccionables, saltos unicos, taxi/ambulancia/justiciero, casino, club,
+    gimnasio, armeria, campo de tiro, concesionario, pisos, negocios,
+    territorios, grua, desguace, dia/noche, lluvia, helicoptero, radio,
+    gente que graba, gasolina...).
+
+TAMAÑO:  [P] pequeño, una tarde   [M] una tanda   [G] varias tandas
+ORIGEN:  1, 2, III, VC (Vice City), SA (San Andreas), LCS/VCS (Stories),
+         CW (Chinatown Wars), IV, V, 6
+
+======================================================================
+A. HACER EL CABRA (diversion sin la historia)
+======================================================================
+  A1. [M] ALBOROTOS / RAMPAGES de verdad (1, 2, III, VC): calaveras
+      escondidas por el mapa; al cogerlas, "Revienta 20 coches en 2 minutos
+      con el lanzagranadas" con arma prestada. Ya hay desafios cronometrados:
+      esto es otra familia, con arma regalada y pantalla de "¡ALBOROTO!".
+  A2. [P] FRENESI DE KILLS SEGUIDAS: contador en pantalla "x5 x10" al
+      encadenar tumbados sin pausa (2, CW). Solo puntos y orgullo.
+  A3. [M] TRUCOS / CLAVES (todos): teclear frases en cualquier momento
+      ("DINERITO" dinero, "BLINDADO" vida y chaleco, "LLUVIAAA" tiempo, "SIN
+      LEY" quita estrellas, "CABEZONES" cabezas grandes, "COCHESVOLADORES",
+      "PEATONES ARMADOS", "TODOS TE ODIAN", "COCHES ROSAS"...). En el movil:
+      un teclado de trucos escondido en los tres puntos (o el telefono, ver
+      F1). Al usar uno: aviso "TRUCO ACTIVADO" y no cuentan logros.
+  A4. [M] EXPLOSIVOS: granadas, molotov (2), bombas lapa con mando (III),
+      lanzacohetes (todos). Coches que arden y explotan en cadena.
+  A5. [M] ARMAS DE LOCURA: motosierra (VC/SA), katana, lanzallamas (2/SA),
+      minigun (todos), consolador morado (VC/SA, el chiste clasico, version
+      propia: una baguette de pan duro, por ejemplo).
+  A6. [P] TANQUE: robarlo en el cuartel/base militar con 6 estrellas (todos
+      desde el 1) y arrasar. Rhino propio: "El Abuelo".
+  A7. [M] VEHICULOS DE LOCO: coche de golf, cortacesped, carrito de
+      helados con musiquita (III/VC), camion de bomberos con manguera,
+      autobus, camion de basura, monster truck, kart, vespa.
+  A8. [M] SALTOS LOCOS Y RAMPAS: ya hay saltos unicos; faltan rampas
+      sueltas por todo el mapa, camara lenta al saltar con giro y premio
+      por vueltas en el aire ("INSANE STUNT" de III/VC, version propia).
+  A9. [P] DESTROZO URBANO: farolas, bocas de riego con chorro de agua (que
+      levanta coches, V), cabinas, vallas y kioskos que se rompen.
+  A10.[P] PEATONES CON VIDA PROPIA: peleas entre ellos, borrachos, gente
+      que corre si sacas un arma, gente que te insulta si les rozas el coche
+      (IV/V), predicador loco en la plaza.
+  A11.[M] CAOS POLICIAL DIVERTIDO: robar el coche patrulla y hacer misiones
+      de justiciero ya existe; añadir sirena en cualquier coche robado de
+      servicio, barreras de pinchos (SA), bloqueos de carretera, SWAT con
+      rapel desde helicoptero (III), ejercito con 6 estrellas.
+  A12.[P] FRASES DEL PROTA: grita y suelta frases al pegar, atropellar o
+      saltar (SA, CJ hablaba con todo el mundo). Con texto sobre la cabeza.
+  A13.[M] SILBAR UN TAXI y viajar rapido pagando (IV/V): salto a cualquier
+      sitio del mapa marcado.
+
+======================================================================
+B. ATRACOS Y GOLPES (lo gordo de GTA V y GTA 6)
+======================================================================
+  B1. [M] ATRACAR CUALQUIER TIENDA a lo GTA 6: ya hay "encañonar la caja";
+      falta lo de 6: el dependiente pulsa la alarma si tardas, otro cliente
+      se hace el heroe, caja fuerte en la trastienda con la llave que suelta
+      el dependiente al huir, y camaras: si no rompes la grabacion, la poli
+      sabe quien eres (ver B6).
+  B2. [G] GOLPES CON PREPARACION (V y 6): 3-5 golpes grandes fuera de la
+      historia (joyeria, furgon blindado, banco, puerto, casino). Antes:
+      reconocimiento (hacer fotos con el movil), conseguir material
+      (furgoneta, uniformes, explosivos), elegir equipo (conductor, pirata
+      informatico, tirador: mejor gente = menos parte del botin) y elegir
+      plan (sigiloso o a lo bruto). El golpe sale distinto segun lo elegido.
+  B3. [M] ATRACAR BANCOS sin preparar (6, VCS): entrar, encañonar,
+      bolsa que se llena con barra de tiempo, mucha estrella.
+  B4. [M] ROBAR FURGONES BLINDADOS que aparecen por la calle (V, VCS):
+      reventar las puertas de atras y coger las bolsas.
+  B5. [P] ATRACAR A PEATONES por la calle (V tenia "mugging" de NPC a ti;
+      CW tenia robar a traficantes). Version: encañonar a alguien y te da
+      la cartera; algunos sacan navaja.
+  B6. [M] EL CALOR Y LOS TESTIGOS de GTA 6: un delito no da estrellas por
+      si solo; la poli llega solo si alguien te ve, salta una alarma o el
+      coche robado tiene localizador. Testigos que llaman al movil: si los
+      detienes antes, no hay estrellas. Zona de busqueda donde paso, y "te
+      buscan por tu cara": cambiarte de ropa ayuda (ya hay armario).
+  B7. [P] COCHES CON LOCALIZADOR (6): algunos coches de lujo llevan
+      localizador; si te lo llevas al taller de pintura se quita.
+  B8. [M] SIGILO (SA, V, 6): agacharse, matar por la espalda sin ruido,
+      silenciador, ir a oscuras de noche, conos de vision de los guardias.
+  B9. [M] ATRACOS EN PAREJA (6): un compañero que te sigue y al que das
+      ordenes sencillas (espera, sigueme, dispara). Santa Perdida ya tiene
+      reparto: Chispa o Marina como compañera en golpes.
+
+======================================================================
+C. MISIONES SECUNDARIAS Y "EXTRAÑOS Y LOCOS"
+======================================================================
+  C1. [G] EXTRAÑOS Y LOCOS (V, 6): 10-15 personajes raros, cada uno con
+      2-5 encargos en cadena y un final, que aparecen con un "?" en el mapa.
+      Ideas propias para Santa Perdida:
+      · El cazador del Bicho del Monte: dice que hay una criatura en la
+        sierra. Fotos de noche, huellas, trampas... y al final existe (o no).
+      · La señora de las palomas que quiere vengarse del alcalde.
+      · Un actor en decadencia que te pide sabotear el rodaje del rival.
+      · Un exnovio celoso que te contrata para seguir a su ex... y la ex te
+        contrata despues para lo contrario.
+      · El paparazzi: fotos de famosos en situaciones comprometidas (V).
+      · Un conspiranoico que cree que los ovnis aterrizan en el faro.
+      · Una abuela que pierde a su gato por toda la ciudad (y el gato tiene
+        un collar de diamantes).
+      · Dos hermanos fanaticos de los coches que te encargan carreras
+        imposibles y robos de clasicos.
+      · Un predicador que quiere que le traigas "pecadores" para salvarlos.
+      · El influencer que te graba haciendo locuras para sus seguidores
+        (GTA 6 es muy de redes: cada locura sube sus "me gusta").
+      · Un señor que colecciona matriculas raras.
+      · Una pareja de jubilados que te contrata para recuperar su
+        dentadura... de la boca de un perro.
+      · El "Doctor" del puerto que vende pastillas que suben estadisticas
+        (con efectos raros).
+  C2. [M] ENCARGOS POR TELEFONO / CABINAS (III, VC): cabinas que suenan;
+      al cogerlas, un encargo anonimo de asesinato o robo (los "Asesinatos"
+      de VC por cabina, version propia).
+  C3. [M] MISIONES DE ASESINO A SUELDO (VC, V con Lester): 5-8 objetivos
+      con condicion extra y bonus ("que parezca un accidente", "con el
+      francotirador desde el tejado", "atropellado").
+  C4. [M] BOMBERO (III-SA): con el camion de bomberos, apagar coches y
+      casas ardiendo a contrarreloj. Recompensa permanente: inmune al fuego
+      (como SA).
+  C5. [M] MECANICO DE GRUA (SA/IV): remolcar coches mal aparcados.
+  C6. [M] REPARTIDOR DE PIZZA EN MOTO (SA): lanzar pizzas desde la moto.
+  C7. [M] CAMIONERO (SA): llevar remolques de mercancia por carretera, con
+      ilegales que pagan mas y suben estrellas.
+  C8. [M] TRAFICO / CONTRABANDO (CW tenia el comercio de drogas; aqui sin
+      drogas: tabaco, relojes falsos, mercancia del puerto). Ya hay mercado
+      por barrios para coches; esto es mercancia: comprar barato en un
+      barrio, vender caro en otro, con riesgo de redadas.
+  C9. [M] ATRAPAR AL LADRON: alguien te roba el movil o el bolso de una
+      señora y lo persigues (V).
+  C10.[P] EVENTOS ALEATORIOS (V): ya existen "encuentros"; añadir mas
+      tipos: furgon de presos que se escapa, persecucion policial a la que
+      ayudas o sabotas, novios a punto de casarse que piden que los lleves
+      a la iglesia, autoestopistas (algunos son trampa).
+  C11.[M] CAZARRECOMPENSAS (V, RDR): carteles de "SE BUSCA" en comisaria;
+      traerlos vivos paga el doble.
+  C12.[M] TRABAJOS DEL PUERTO: descargar contenedores con la grua (ya hay
+      grua de import/export: añadir conducirla de verdad).
+
+======================================================================
+D. ACTIVIDADES Y MINIJUEGOS (la vida en la ciudad)
+======================================================================
+  D1. [M] BILLAR (SA, IV, 6), DARDOS (IV, 6), BOLOS (IV; en 6 no hay),
+      MINIGOLF (6), BALONCESTO (SA, 6), TENIS y GOLF (V).
+  D2. [M] PESCA (6): caña en el muelle, la isla del pescador y desde
+      barca. Peces que se venden; uno legendario por zona.
+  D3. [M] CAZA (V, 6): en la sierra, ciervos y jabalies; fotos o piel.
+  D4. [P] YOGA / MEDITAR en la playa (V), con el ritmo de botones.
+  D5. [M] BAILE (SA, 6): en el club ya hay bailarinas; añadir que TU bailes
+      a ritmo (minijuego de flechas como SA) y ligar si lo haces bien.
+  D6. [M] MAQUINAS RECREATIVAS (SA, V): en bares, minijuegos dentro del
+      juego (un "matamarcianos" propio, una carrera retro).
+  D7. [M] CINE Y TELE en el escondite (V): sentarse a ver dibujos y anuncios
+      inventados de la ciudad.
+  D8. [P] LOTERIA Y RASCAS (CW): en la tienda 24h.
+  D9. [M] LA BOLSA (V): empresas de la ciudad cuyas acciones suben o bajan
+      con lo que haces (si revientas camiones de una empresa, su rival sube).
+      Un clasico de V que encaja con el mercado de barrios.
+  D10.[M] APUESTAS DEPORTIVAS Y PELEAS CLANDESTINAS: ring en un sotano,
+      peleas a puñetazos con el combo nuevo; apostar o pelear tu.
+  D11.[P] PARQUE DE ATRACCIONES (IV, V, 6): noria y montaña rusa en el paseo.
+  D12.[M] BUCEO (SA, V, 6): tesoros hundidos alrededor de la bahia (y la
+      santa hundida que da nombre al juego... ver H).
+  D13.[P] FOTOGRAFIA (SA, V, 6): el movil hace fotos; fotografiar sitios
+      concretos de la ciudad es una coleccion (como las 50 fotos de SA).
+
+======================================================================
+E. VEHICULOS (todo lo que se conduce)
+======================================================================
+  E1. [G] MOTOS (desde VC): manejo propio, caballito, caerse al chocar,
+      casco. Vespa, moto de carretera, de cross.
+  E2. [M] BICIS (SA): pedalear sube el aguante, caballitos y saltos.
+  E3. [G] BARCOS Y MOTOS DE AGUA (III, VC, 6): la bahia y el rio. Lancha,
+      barca de pesca, moto de agua, hidrodeslizador de pantano (6).
+  E4. [G] NADAR (SA en adelante): ahora caer al agua es morir. Nadar,
+      bucear con barra de aire, y orillas por donde salir.
+  E5. [G] AVIONETAS Y HELICOPTEROS (SA): el aerodromo pendiente. En
+      cenital, volar es moverse por encima de todo con la sombra en el
+      suelo: muy chulo visualmente. Escuela de vuelo (SA) con medallas.
+  E6. [M] PARACAIDAS / SALTO BASE (SA, V, 6) desde la torre y el monte.
+  E7. [M] TREN (SA): una via con tren que puedes robar, y misiones encima.
+  E8. [M] TALLER DE TUNING (SA, V): llantas, nitro, suspension, colores,
+      motor y frenos mejorados. Nitro con boton propio.
+  E9. [P] COCHES CON PERSONALIDAD: descapotables, coches que pierden
+      piezas (puertas, capo) al chocar, ruedas que se pinchan con tiros.
+  E10.[M] COCHES ESPECIALES OCULTOS: un coche unico escondido en cada
+      barrio (como los "coches raros" de SA): coleccion de garaje.
+  E11.[P] RADIO EN CUALQUIER VEHICULO con mas emisoras: ya hay Marejada FM;
+      añadir 3-4 emisoras con anuncios y locutores de broma (todos los GTA
+      son famosos por eso; desde 2). Talk radio con llamadas absurdas (V).
+  E12.[P] AUTOESCUELA (SA): pruebas de conducir con medalla.
+  E13.[M] REMOLQUES Y GRUA DE VERDAD: enganchar coches con la grua.
+
+======================================================================
+F. EL TELEFONO, LAS REDES Y LA VIDA SOCIAL (IV, V y sobre todo 6)
+======================================================================
+  F1. [G] EL MOVIL DEL PROTA (IV, V, 6): una pantalla propia (encaja con
+      los tres puntos del movil): contactos que te llaman con encargos,
+      mensajes, camara, internet de broma, trucos por numero de telefono
+      (IV/V: los trucos se marcaban como numeros).
+  F2. [M] REDES SOCIALES DE SANTA PERDIDA (6): una red inventada donde la
+      gente sube videos de tus locuras (ya hay gente que graba). Tus
+      seguidores suben con lo gordo que haces y dan acceso a cosas.
+  F3. [M] INTERNET DE BROMA (IV, V): webs falsas de la ciudad (la del
+      concesionario para comprar coches a domicilio, la de la inmobiliaria,
+      noticias que hablan de lo que hiciste ayer).
+  F4. [G] CITAS Y AMIGOS (SA, IV): novias/novios con barra de cariño,
+      citas (cenar, bailar, conducir) y ventajas (SA: una enfermera te
+      devolvia las armas al morir). Amigos que te llaman para salir (IV).
+  F5. [M] LA PAREJA PROTAGONISTA de GTA 6: dos protas y cambiar entre ellos
+      (V con tres). Para Santa Perdida: un segundo personaje jugable en
+      algunas misiones (Chispa) con su propia historia y su propio piso.
+  F6. [M] NOTICIAS QUE CUENTAN LO QUE HACES (V, 6): titulares en la radio y
+      la red social: "Un loco revienta 12 coches en el Puerto".
+
+======================================================================
+G. TU PERSONAJE (lo de San Andreas)
+======================================================================
+  G1. [M] PELUQUERIA (SA): cortes de pelo que cambian el sprite.
+  G2. [M] TATUAJES (SA, 6): tatuajes que suben el respeto o el atractivo.
+  G3. [M] TIENDAS DE ROPA (SA, V): ya hay armario; faltan tiendas por
+      barrio con ropa distinta y pagar por ella.
+  G4. [M] COMER EN RESTAURANTES (SA): ya hay comida; añadir los tres
+      locales de comida rapida con menu y que comer demasiado haga vomitar.
+  G5. [M] HABILIDADES QUE SUBEN CON EL USO (SA): ya hay puntería por arma,
+      musculo, aguante; faltan conducir moto, bici, volar, nadar, sigilo,
+      pulmones (buceo) y "sex appeal".
+  G6. [P] ESTILOS DE PELEA (SA): en el gimnasio, aprender boxeo, kickboxing
+      y kung fu: nuevos remates del combo.
+  G7. [M] DORMIR, CANSANCIO Y COMER: ya hay dormir; equilibrar con el
+      hambre (SA) solo si no se hace pesado (Pablo decide).
+
+======================================================================
+H. EASTER EGGS, SECRETOS Y LEYENDAS (lo que se cuenta en los foros)
+======================================================================
+  Todo propio de Santa Perdida, en el espiritu de los GTA:
+  H1. [M] LA SANTA HUNDIDA: buceando en la bahia, de noche y con tormenta,
+      se ve la estatua de la santa en el fondo. Si llevas las 7 ofrendas
+      (coleccionables), pasa algo.
+  H2. [M] EL BICHO DEL MONTE (Bigfoot de SA/V/6): solo de noche y con
+      niebla en la sierra. Una cadena de extraños y locos lleva a el.
+  H3. [P] COCHE FANTASMA (SA, 6): de madrugada, por la carretera de la
+      costa, un coche sin conductor que te sigue y desaparece.
+  H4. [P] LUCES EN EL CIELO (V, 6): ovni sobre el faro cuando llegas al 100%.
+  H5. [P] EL HUEVO LITERAL (6 tiene uno): un huevo de pascua de verdad en lo
+      alto de la torre; al tirarlo pasa algo absurdo.
+  H6. [P] HABITACION DE LOS DESARROLLADORES: una pared falsa que lleva a un
+      cuarto con el retrato del equipo (Pablo) y un mensaje.
+  H7. [P] GRAFITIS Y CARTELES CON GUASA por la ciudad (todos): anuncios de
+      productos inventados con dobles sentidos (sin marcas reales).
+  H8. [P] CAMEOS DE LOS OTROS JUEGOS DE PABLO: un cartel de Eldritch Blocks,
+      una maquina recreativa con Gridlock Garage, una app de FinLearn en el
+      movil. Promocion cruzada gratis.
+  H9. [P] FANTASMA EN EL CEMENTERIO a medianoche, y el atico encantado.
+  H10.[P] EL TIPO QUE TE SIGUE TODO EL JUEGO: un peaton con la misma ropa
+      aparece en sitios raros en cada mision; al final se descubre quien es.
+  H11.[P] RITUAL (6 tiene uno con un pentagrama): version propia, la cueva
+      bajo el faro con velas: dejar alli a un tipo noqueado... y se levanta.
+  H12.[M] COLECCIONABLES CON PREMIO (todos: paquetes ocultos de III, ostras
+      y herraduras de SA, cartas y piezas de nave de V): ya hay coleccion;
+      añadir 2-3 familias nuevas (grafitis por pintar de SA, fotos, piezas
+      de una moto mitica que se monta al final).
+
+======================================================================
+I. LA POLICIA Y EL MUNDO A LO GTA 6
+======================================================================
+  I1. [M] POLICIA SIN MINIMAPA (6): los agentes ya no salen en el radar;
+      boton "AGUDIZAR" para verlos un instante a traves de paredes.
+  I2. [P] RESPAWN CERCA (6): morir te deja cerca en vez de en el hospital
+      (opcional: Pablo decide, porque ya esta "morir a lo GTA").
+  I3. [M] ARMAS EN EL MALETERO (6): no llevas todo encima; solo 2-3 armas,
+      el resto en el maletero de TU coche.
+  I4. [M] PERFIL CRIMINAL (6): una ficha con tus delitos y un rango
+      (de Profesional a Irredimible) que cambia como te trata la gente.
+  I5. [M] HURACANES (6) y tiempo extremo: ya hay lluvia y tormenta; añadir
+      viento que mueve coches, calles inundadas, evento de huracan con
+      saqueos.
+  I6. [M] FAUNA (6, V): perros, gatos, gaviotas, cocodrilos en el rio
+      (6), tiburones en la bahia (V).
+  I7. [P] PATINETES ELECTRICOS (6) por la ciudad.
+  I8. [M] GENTE QUE TE RECUERDA: si le pegas a alguien, despues te
+      reconoce y se venga o se esconde.
+
+======================================================================
+J. NEGOCIOS E IMPERIO (VCS, V, Online, 6)
+======================================================================
+  J1. [M] NEGOCIOS CON MISIONES PROPIAS (VCS): ya hay negocios con renta y
+      ataques; añadir 2-3 misiones por tipo de negocio que suben la renta.
+  J2. [M] LAVAR DINERO (6, se vio en las filtraciones): el dinero de golpes
+      es "negro" y hay que lavarlo en tus negocios para gastarlo en lo caro.
+  J3. [M] EL ESTUDIO / LA DISCOTECA PROPIA (6, Online): comprar el club y
+      llevar el negocio (DJ, seguridad, aforo).
+  J4. [M] TALLER DE COCHES PROPIO (Online): encargos de tunear y robar
+      coches a medida.
+  J5. [P] YATE Y MANSION: dinero que gastar al final del juego, puramente
+      de lucirse (ver la mansion por dentro).
+
+======================================================================
+K. COSAS DE CENITAL Y DE LOS PRIMEROS GTA (el 1, el 2, Chinatown Wars)
+======================================================================
+  K1. [M] LAS TRES BANDAS Y SU RESPETO A LO GTA 2: ya hay facciones y
+      territorios; GTA 2 tenia telefonos de cada banda con trabajos que
+      suben el respeto de una y bajan el de otra. Encaja perfecto.
+  K2. [P] "ELVIS" de GTA 1: atropellar a una fila de gente disfrazada igual
+      da un premio ("GOURANGA"); version propia: la procesion de la santa,
+      que cruza la ciudad una vez al dia. (Cuidado con el tono: Pablo
+      decide.)
+  K3. [M] MINIJUEGOS TACTILES DE CHINATOWN WARS: hacer un puente a un coche
+      con el dedo, montar un arma, rascar billetes. Perfecto para el movil
+      y la version de Play Store.
+  K4. [P] MULTIPLICADOR DE PUNTOS de GTA 1/2: puntos por todo con un
+      multiplicador; un "modo arcade" aparte de la historia.
+  K5. [M] AMBULANCIA Y BOMBEROS QUE APARECEN SOLOS cuando hay heridos o
+      fuego (todos desde el 1), y los puedes robar.
+
+======================================================================
+L. MODOS EXTRA Y CALIDAD DE VIDA
+======================================================================
+  L1. [M] EDITOR DE REPETICIONES (V): los ultimos 30 segundos se pueden ver
+      a camara lenta y guardar un clip (muy de redes, ayuda a promocionar).
+  L2. [M] MODO DIRECTOR / FOTO (V): congelar y mover la camara para fotos.
+  L3. [P] LOGROS (todos los GTA modernos): una lista de 50 logros, que en
+      Play Store pueden ser logros de Google Play Games.
+  L4. [M] MODO DOS JUGADORES en la misma pantalla (SA): el segundo con
+      mando. Ideal en tableta.
+  L5. [G] GTA ONLINE EN PEQUEÑO: un marcador en linea de desafios y
+      carreras (ya hay cuentas en la nube); mas adelante, ver fantasmas de
+      otros jugadores en las carreras.
+  L6. [P] SELECTOR DE DIFICULTAD y opciones de accesibilidad.
+
+======================================================================
+ORDEN PROPUESTO (cambia si Pablo quiere otro)
+======================================================================
+  Primero lo que mas se nota jugando y mas pide la gente de un GTA:
+   1. A3 Trucos + A4 Explosivos + A5 armas locas   (hacer el cabra YA)
+   2. B1 Atracar tiendas a lo GTA 6 + B6 calor y testigos
+   3. C1 Extraños y locos (empezar con 4 personajes)
+   4. E1 Motos + E2 Bicis
+   5. H easter eggs pequeños (H3, H4, H5, H6, H7, H8)
+   6. E8 Taller de tuning con nitro
+   7. F1 El movil del prota (base para encargos, trucos y redes)
+   8. B2 El primer golpe con preparacion (joyeria)
+   9. E3 + E4 Agua: nadar y barcos
+  10. E5 Aerodromo y avionetas
+   ... y el resto en el orden que pida Pablo.
+
+  RECORDATORIO: antes de esto o en paralelo, la app de Play Store (punto 1
+  del ESTADO A 17-DIC-2026 en PLAN-SANTA-PERDIDA.txt).
+
+FUENTES CONSULTADAS (17-dic-2026)
+  · Novedades de GTA 6: redbull.com/us-en/gta-6-gameplay-details,
+    gtabase.com (resumen de avances), gtagalore.com (mecanicas).
+  · Extraños y locos y easter eggs de GTA 6: alcasthq.com, powerpyx.com,
+    vgtimes.com (200 secretos).
+  · Actividades de GTA 6: allthings.how, driffle.com.
+  · Historia de la saga: sportskeeda.com (listas por juego), gamespot.com.
+  · El resto, de lo que se sabe de cada GTA.
+
+======================================================================
+¿Y EN 3D, CON LA CAMARA DE UN GTA NORMAL? (respuesta del 17-dic)
+======================================================================
+  No es "convertir": es un juego nuevo que reutiliza el diseño. Lo que se
+  aprovecha: la historia (60 misiones, 5 finales, dialogos), el mapa como
+  plano (calles, barrios, edificios), la economia y las reglas (GameState,
+  misiones, policia, bandas). Lo que se rehace: el motor, todo el arte (en
+  3D no sirven los sprites), la camara, la fisica y las animaciones.
+  Camino propuesto, por fases, cada una jugable:
+   1. Three.js (3D en el navegador, sigue sirviendo para web y Play Store)
+      + una libreria de fisica (Rapier). Un barrio pequeño con edificios de
+      cajas generados desde el plano actual, un muñeco que anda, camara al
+      hombro, y un coche conducible. Prueba de concepto.
+   2. Modelos 3D: personajes animados gratuitos (estilo bajo poligono, que
+      es lo que se puede hacer bien sin artistas) y coches sencillos.
+   3. Llevar los sistemas: policia, peatones, trafico, misiones.
+   4. Ciudad entera con carga por trozos y nivel de detalle.
+  Es de meses. En paralelo, el juego cenital sigue siendo el que se publica.

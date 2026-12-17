@@ -4102,5 +4102,11 @@ PENDIENTE (por orden; lo que dice "Pablo decide" no se arranca solo)
      enteras; puede que sean faciles de mas).
   3. MAPA (Pablo decide): aerodromo, tunel y costa irregular. Cada uno es una
      tanda grande.
-  4. Ideas sueltas sin aprobar: nada urgente.
+  4. LA LISTA LARGA (Pablo, 17-dic: "proyecto a muy largo plazo, hagamoslo
+     todo sin prisa"): IDEAS-DE-LOS-GTA-4-TODOS.txt, unas 100 ideas de todos
+     los GTA (1 al 6) con tamaño y un orden propuesto. Empezar por su
+     "ORDEN PROPUESTO" salvo que Pablo diga otra cosa.
+  5. Pregunta abierta de Pablo: pasarlo a 3D con camara de GTA normal.
+     Respuesta dada el 17-dic: proyecto aparte (Three.js), ver el final de
+     IDEAS-DE-LOS-GTA-4-TODOS.txt.
 
