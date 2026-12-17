@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Santa Perdida 3D (prueba)</title>
+<style>
+  @font-face { font-family: 'Pricedown'; src: url('../fonts/pricedown-limpia.otf?v=2') format('opentype'); font-display: block; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #07080a; color: #f2efe6; font-family: Pricedown, Impact, sans-serif; }
+  canvas { display: block; }
+  #barrio { position: fixed; right: 28px; bottom: 26px; font-size: 38px; color: #f2efe6; text-shadow: 0 0 4px #000, 2px 2px 0 #000; letter-spacing: .03em; }
+  #velo { position: fixed; right: 28px; bottom: 74px; font-size: 30px; color: #e8b54a; text-shadow: 2px 2px 0 #000; }
+  #ayuda { position: fixed; left: 230px; bottom: 22px; font-size: 15px; color: #cfc9b8; text-shadow: 1px 1px 0 #000; line-height: 1.5; }
+  #aviso { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); font-size: 22px; color: #e8b54a; text-shadow: 2px 2px 0 #000; }
+  #mini { position: fixed; left: 22px; bottom: 22px; width: 190px; height: 190px; border-radius: 50%; border: 4px solid #0d1014; box-shadow: 0 0 0 2px #e8b54a55; }
+  #carga { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: #07080a; z-index: 5; }
+  #carga h1 { font-size: 64px; color: #e8b54a; letter-spacing: .1em; font-weight: 400; }
+  #carga p { font-family: Consolas, monospace; color: #6f6a5f; }
+  #entrar { position: fixed; inset: 0; display: none; place-content: center; justify-items: center; gap: 10px; background: #07080acc; z-index: 4; cursor: pointer; text-align: center; }
+  #entrar b { font-size: 40px; color: #e8b54a; font-weight: 400; }
+  #entrar span { font-size: 18px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div id="carga"><h1>SANTA PERDIDA 3D</h1><p>levantando la ciudad...</p></div>
+<div id="entrar"><b>HAZ CLIC PARA JUGAR</b><span>WASD moverte · RATON mirar · SHIFT correr · ESPACIO saltar<br>E subir y bajar del coche · al volante: W/S gas y freno, A/D girar, ESPACIO freno de mano<br>ESC suelta el raton</span></div>
+<canvas id="mini" width="190" height="190"></canvas>
+<div id="aviso"></div>
+<div id="velo"></div>
+<div id="barrio"></div>
+<div id="ayuda">PRUEBA 3D · la ciudad es la misma del juego</div>
+<script>
+  // CityMap usa Phaser.Math.Clamp en un sitio: aqui no hay Phaser
+  window.Phaser = { Math: { Clamp: (v, a, b) => Math.min(b, Math.max(a, v)) } };
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

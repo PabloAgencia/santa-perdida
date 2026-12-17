@@ -4109,4 +4109,15 @@ PENDIENTE (por orden; lo que dice "Pablo decide" no se arranca solo)
   5. Pregunta abierta de Pablo: pasarlo a 3D con camara de GTA normal.
      Respuesta dada el 17-dic: proyecto aparte (Three.js), ver el final de
      IDEAS-DE-LOS-GTA-4-TODOS.txt.
-
+[HECHO 17-dic] PRUEBA 3D (carpeta 3d/, santaperdida.creskio.com/3d/).
+  Three.js 0.187 en 3d/vendor. La MISMA ciudad (CityMap + ciudadGrande) en
+  3D: escala 1 px = 0,075 m, suelo dibujado desde la rejilla con relieve en
+  el monte, 3.469 edificios con fachadas por barrio y los MISMOS tejados del
+  juego, unos 4.400 arboles y farolas, torre y faro con volumen, dibujos de
+  los landmarks en el suelo. Personaje de piezas con andar, correr y saltar;
+  70 coches aparcados que se conducen (E); peatones por la acera que huyen
+  y se caen si los atropellas; radar y nombre del barrio. 60 fps en el PC.
+  Falta: controles de movil, trafico (RoadNetwork ya da los carriles),
+  policia, interiores, misiones (se pueden reusar los datos de missions.js),
+  y modelos mejores. Es una prueba: el juego que se publica sigue siendo el
+  cenital.

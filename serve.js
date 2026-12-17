@@ -21,7 +21,7 @@ const TYPES = {
 
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
-  const rel = url === '/' ? '/index.html' : url;
+  const rel = url.endsWith('/') ? url + 'index.html' : url;
   const file = path.join(ROOT, path.normalize(rel).replace(/^([/\\])+/, ''));
 
   if (!file.startsWith(ROOT)) {
