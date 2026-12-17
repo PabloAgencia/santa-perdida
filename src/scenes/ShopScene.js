@@ -1,3 +1,4 @@
+import { TACTIL, acercar } from '../core/Tactil.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
 import { COLORS } from '../config/balance.js';
@@ -50,8 +51,11 @@ export class ShopScene extends Phaser.Scene {
     this.add.image(0, 0, 'px').setOrigin(0, 0).setDisplaySize(w, h).setTint(0x05060a);
     this.pintarLocal();
 
+    // en el movil, cerca del mostrador y de la lista
+    acercar(this, 458, 640, 491);
     this.indice = 0;
     this.items = [];
+    this.fondoLista = null;
     this.montarLista();
 
     this.cursor = this.add.text(0, 0, '>', {
@@ -145,7 +149,7 @@ export class ShopScene extends Phaser.Scene {
       fontSize: '22px', color: COLORS.money,
     }).setOrigin(1, 0);
 
-    this.add.text(s.x + s.w / 2, s.y + s.h + 14, 'ENTER para comprar  ·  ESC para salir', {
+    this.add.text(s.x + s.w / 2, s.y - 22, 'ENTER para comprar  ·  ESC para salir', {
       fontFamily: FONT, fontSize: '15px', color: COLORS.dim,
     }).setOrigin(0.5, 0);
   }
@@ -203,12 +207,23 @@ export class ShopScene extends Phaser.Scene {
     this.items = [];
 
     this.lista = this.catalogo();
+    // fondo oscuro: los detalles en gris no se leian sobre el suelo
+    if (!this.fondoLista) {
+      this.fondoLista = this.add.image(s.x + 180, s.y + 246, 'px').setOrigin(0, 0)
+        .setTint(0x0d1014).setAlpha(0.78);
+    }
+    this.fondoLista.setDisplaySize(s.w - 196, this.lista.length * 33 + 2);
     this.lista.forEach((op, i) => {
       const y = s.y + 262 + i * 33;
       const texto = this.add.text(s.x + 210, y, op.nombre, {
         fontFamily: FONT, stroke: '#05060a', strokeThickness: 4,
         fontSize: '22px', color: COLORS.ink,
-      }).setOrigin(0, 0.5).setInteractive({ useHandCursor: true })
+      }).setOrigin(0, 0.5)
+        // se toca la FILA entera, no solo las letras
+        .setInteractive({
+          hitArea: new Phaser.Geom.Rectangle(-30, -2, s.w - 196, 33),
+          hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true,
+        })
         // suena igual que con las flechas, pero solo al CAMBIAR de articulo
         .on('pointerover', () => {
           if (this.indice === i) return;
@@ -216,7 +231,13 @@ export class ShopScene extends Phaser.Scene {
           this.pintar();
           Audio.menuMove();
         })
-        .on('pointerdown', () => this.elegir());
+        .on('pointerdown', () => {
+          // en el movil tocar marca y se compra con el boton: con las filas
+          // tan juntas, comprar al tocar seria comprar sin querer
+          this.indice = i;
+          this.pintar();
+          if (!TACTIL) this.elegir();
+        });
 
       const coste = this.add.text(s.x + s.w - 30, y, op.salir ? '' : `${op.precio} €`, {
         fontFamily: FONT, stroke: '#05060a', strokeThickness: 3,

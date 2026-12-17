@@ -1,3 +1,4 @@
+import { TACTIL } from '../core/Tactil.js';
 import { Audio } from '../core/Audio.js';
 import { PERSONAJES, COLOR_BANDA, sinTildes } from '../config/personajes.js';
 import { GameState } from '../core/GameState.js';
@@ -87,7 +88,9 @@ export class CinematicaScene extends Phaser.Scene {
     this.input.keyboard.addCapture('ENTER,SPACE,ESC,UP,DOWN');
     this.eleccion = null;
     this.planoActual = null;
-    this.input.on('pointerdown', () => this.avanzar());
+    // en el movil una decision no se toma tocando en cualquier sitio: se elige
+    // tocandola y se confirma con su boton
+    this.input.on('pointerdown', () => { if (!(TACTIL && this.eleccion)) this.avanzar(); });
 
     this.cameras.main.fadeIn(500, 0, 0, 0);
     this.siguiente();
@@ -217,7 +220,8 @@ export class CinematicaScene extends Phaser.Scene {
         fontFamily: TEXTO, fontSize: '24px', color: '#f2efe6', stroke: '#05060a', strokeThickness: 3,
         wordWrap: { width: W - x0 - 60 },
       }).setDepth(71).setInteractive({ useHandCursor: true })
-        .on('pointerover', () => { if (this.eleccion) { this.eleccion.sel = i; this.pintarSeleccion(); } });
+        .on('pointerover', () => { if (this.eleccion) { this.eleccion.sel = i; this.pintarSeleccion(); } })
+        .on('pointerdown', () => { if (this.eleccion) { this.eleccion.sel = i; this.pintarSeleccion(); } });
       objs.push(t);
       return t;
     });

@@ -1,3 +1,4 @@
+import { Tactil, TACTIL } from '../core/Tactil.js';
 import { SaltosSystem } from '../systems/SaltosSystem.js';
 import { TiempoSystem } from '../systems/TiempoSystem.js';
 import { CityMap } from '../world/CityMap.js';
@@ -355,6 +356,15 @@ export class CityScene extends Phaser.Scene {
       if (p.leftButtonDown() && this.scene.isActive()) {
         // el clic dispara hacia donde apunta el raton (en coordenadas del mundo)
         const w = this.cameras.main.getWorldPoint(p.x, p.y);
+        // en el movil se toca la pantalla sin querer a cada rato: un toque
+        // solo cuenta si es ENCIMA de alguien, y entonces va a por el
+        if (TACTIL) {
+          const o = this.combat.objetivoDeClic(w, { cuerpo: true }, 46);
+          if (!o) return;
+          this.combat.objetivo = o;
+          this.atacarAhora({ x: o.x, y: o.y });
+          return;
+        }
         this.atacarAhora({ x: w.x, y: w.y });
       }
     });
@@ -764,7 +774,7 @@ export class CityScene extends Phaser.Scene {
       GameState.subirAtributo('volante', metros * ENTRENAR.volantePorMetro);
     } else {
       // con algo robado en brazos no se corre (RoboSystem)
-      this.player.update(dt, { left, right, up, down, run: k.run.isDown && !this.robos.cargando });
+      this.player.update(dt, { left, right, up, down, eje: Tactil.eje, run: k.run.isDown && !this.robos.cargando });
     }
 
     // con un robo en marcha el reloj va al ritmo de San Andreas (config/robos.js)
@@ -1640,7 +1650,8 @@ export class CityScene extends Phaser.Scene {
       cam.startFollow(this.player.sprite, true, CAMERA.followLerp, CAMERA.followLerp);
     }
     const driving = !!this.drivingVehicle;
-    const targetZoom = driving ? CAMERA.zoomDrive : CAMERA.zoomFoot;
+    // en el movil todo se ve a la mitad de tamaño: la camara se acerca algo mas
+    const targetZoom = (driving ? CAMERA.zoomDrive : CAMERA.zoomFoot) * (TACTIL ? CAMERA.acercarMovil : 1);
     // muriendo, el acercamiento lo lleva el tween de respawn()
     if (!this.respawning) cam.setZoom(Phaser.Math.Linear(cam.zoom, targetZoom, CAMERA.zoomLerp * 60 * dt));
 

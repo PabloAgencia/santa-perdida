@@ -55,6 +55,7 @@ export const CAMERA = {
   followLerp: 0.12,
   zoomFoot: 1.45,
   zoomDrive: 1.0,
+  acercarMovil: 1.2,
   zoomLerp: 0.035,
 };
 

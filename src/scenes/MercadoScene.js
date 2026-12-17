@@ -1,3 +1,4 @@
+import { acercar } from '../core/Tactil.js';
 import { COLORS } from '../config/balance.js';
 import { Audio } from '../core/Audio.js';
 
@@ -39,6 +40,7 @@ export class MercadoScene extends Phaser.Scene {
       fontFamily: FONT, fontSize: '14px', color: COLORS.dim,
     }).setOrigin(0.5);
 
+    acercar(this, 440, 640, 340);
     const anchoFila = 460;
     const y0 = h / 2 - 90;
     if (this.filas.length === 0) {

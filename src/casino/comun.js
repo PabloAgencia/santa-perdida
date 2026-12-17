@@ -1,3 +1,4 @@
+import { acercar } from '../core/Tactil.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
 
@@ -115,6 +116,7 @@ export class Mesa {
     this.apuestaMax = apuestaMax;
 
     this.capa = scene.add.container(0, 0).setDepth(PROFUNDIDAD);
+    acercar(scene, alto + 20);
     this.add(scene.add.image(0, 0, 'px').setOrigin(0, 0).setDisplaySize(w, h).setTint(0x05060a).setAlpha(0.78)
       .setInteractive());   // tapa los clics a la sala
     this.add(scene.add.image(this.cx, this.cy, 'px').setDisplaySize(ancho + 16, alto + 16).setTint(0x3a2414));
@@ -227,6 +229,8 @@ export class Mesa {
     // las teclas NO se quitan: Phaser devuelve la misma tecla a quien la
     // pida, y quitarlas aqui dejaria a la sala sin ESC ni WASD
     this.capa.destroy(true);
+    // en el movil, otra vez la sala entera
+    if (this.scene.fisica) this.scene.fisica.encuadrada = false;
     if (this.alCerrar) this.alCerrar();
   }
 }

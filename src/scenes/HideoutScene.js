@@ -168,6 +168,7 @@ export class HideoutScene extends Phaser.Scene {
     );
     this.px = this.jugador.x;
     this.py = this.jugador.y;
+    this.fisica.jugador(this.jugador);
 
     this.aviso = this.add.text(w / 2, h - 48, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.ink,
@@ -260,6 +261,9 @@ export class HideoutScene extends Phaser.Scene {
                 : enPuerta ? 'E para salir a la calle' : ''
       );
     }
+
+    // ESC sale, como en los demas interiores (antes aqui no hacia nada)
+    if (Phaser.Input.Keyboard.JustDown(k.salir)) { this.salir(); return; }
 
     if (Phaser.Input.Keyboard.JustDown(k.usar)) {
       if (enGuardar) {

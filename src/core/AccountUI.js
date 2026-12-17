@@ -20,7 +20,9 @@ const CSS = `
   border: 1px solid #2a2f38;
   padding: 26px 24px 20px;
   color: #e6e1d4;
+  max-height: 100%; overflow-y: auto;
 }
+/* en un movil apaisado no hay alto: se aprieta y, si no cabe, se desliza */
 #cuenta-caja h2 {
   font-family: Pricedown, Anton, Impact, sans-serif;
   font-size: 32px; font-weight: 400; letter-spacing: .04em;
@@ -31,7 +33,7 @@ const CSS = `
 #cuenta-caja input {
   width: 100%; padding: 10px 11px;
   background: #171b21; border: 1px solid #2a2f38; color: #e6e1d4;
-  font-family: inherit; font-size: 15px;
+  font-family: inherit; font-size: 16px;
 }
 #cuenta-caja input:focus { outline: none; border-color: #e8b54a; }
 #cuenta-caja .fila { display: flex; gap: 9px; margin-top: 18px; flex-wrap: wrap; }
@@ -54,6 +56,17 @@ const CSS = `
   flex: 1; background: #171b21; border: 1px solid #2a2f38; padding: 10px; font-size: 12px; line-height: 1.7;
 }
 #cuenta-caja .comparar b { color: #e8b54a; font-family: Pricedown, Anton, sans-serif; font-size: 15px; }
+/* al final: si va antes que las normas generales, las pisan ellas */
+@media (max-height: 480px) {
+  #cuenta-caja { width: min(96vw, 640px); padding: 8px 18px; }
+  #cuenta-caja input { padding: 7px 10px; }
+  #cuenta-caja button { padding: 9px 10px; }
+  #cuenta-caja h2 { font-size: 24px; margin-bottom: 0; }
+  #cuenta-caja .pie { margin-bottom: 2px; font-size: 11px; line-height: 1.35; }
+  #cuenta-caja label { margin: 6px 0 3px; }
+  #cuenta-caja .fila { margin-top: 8px; }
+  #cuenta-aviso { margin-top: 5px; min-height: 0; font-size: 12px; }
+}
 `;
 
 class Cuenta {
@@ -74,6 +87,11 @@ class Cuenta {
     document.body.appendChild(this.capa);
     this.caja = this.capa.querySelector('#cuenta-caja');
 
+    // Phaser escucha los toques en toda la ventana: sin esto, pulsar un boton
+    // de aqui pulsaba tambien la opcion del menu que hay justo debajo
+    for (const t of ['touchstart', 'touchend', 'touchmove', 'mousedown', 'mouseup']) {
+      this.capa.addEventListener(t, (e) => e.stopPropagation());
+    }
     // pinchar fuera cierra
     this.capa.addEventListener('mousedown', (e) => {
       if (e.target === this.capa) this.cerrar();

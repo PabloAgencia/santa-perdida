@@ -144,6 +144,7 @@ export class RoboCasaScene extends Phaser.Scene {
     this.enBrazos = this.rect(0, 0, 18, 12, 0xf2efe6, 1, 2990).setVisible(false);
     this.px = this.jugador.x;
     this.py = this.jugador.y;
+    this.fisica.jugador(this.jugador);
 
     // LA BARRA DE RUIDO, arriba
     this.add.text(s.x, s.y - 30, 'RUIDO', {

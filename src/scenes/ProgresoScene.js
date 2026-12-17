@@ -1,3 +1,4 @@
+import { acercar } from '../core/Tactil.js';
 import { COLORS } from '../config/balance.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
@@ -34,6 +35,7 @@ export class ProgresoScene extends Phaser.Scene {
     this.add.image(0, 0, 'px').setOrigin(0, 0)
       .setDisplaySize(w, h).setTint(0x05060a).setAlpha(0.93);
 
+    acercar(this, 520, 640, 350);
     const categorias = this.calcular();
     const total = categorias.reduce((s, c) => s + c.fraccion, 0) / categorias.length;
 

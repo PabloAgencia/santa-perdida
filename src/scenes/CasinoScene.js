@@ -1,3 +1,4 @@
+import { TACTIL } from '../core/Tactil.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
 import { EventBus, EVT } from '../core/EventBus.js';
@@ -93,6 +94,7 @@ export class CasinoScene extends Phaser.Scene {
       .setRotation(-Math.PI / 2);
     this.px = this.jugador.x;
     this.py = this.jugador.y;
+    this.fisica.jugador(this.jugador);
 
     this.aviso = this.add.text(w / 2, h - 30, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.ink,
@@ -110,7 +112,7 @@ export class CasinoScene extends Phaser.Scene {
       usar: 'E', salir: 'ESC', atacar: 'F',
     });
     this.input.keyboard.addCapture('UP,DOWN,LEFT,RIGHT,SPACE,ENTER,ESC');
-    this.input.on('pointerdown', (p) => { if (p.leftButtonDown() && !this.mesa) this.pegar(); });
+    this.input.on('pointerdown', (p) => { if (!TACTIL && p.leftButtonDown() && !this.mesa) this.pegar(); });
 
     this.mesa = null;
     this.delito = 0;

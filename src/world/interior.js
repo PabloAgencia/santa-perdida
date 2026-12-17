@@ -1,4 +1,6 @@
 import { Audio } from '../core/Audio.js';
+import { Extremidades } from '../entities/Extremidades.js';
+import { TACTIL } from '../core/Tactil.js';
 
 // FISICAS DE LOS INTERIORES (club, gimnasio, concesionario, pisos).
 //
@@ -24,6 +26,72 @@ export class FisicaInterior {
     this.rects = [];
     this.cuerpos = [];
     this.recarga = 0;
+    this.serie = 0;
+    this.serieT = 0;
+    // LOS BRAZOS se colocan DESPUES de que la escena haya movido a todo el
+    // mundo: si no, van un fotograma por detras del cuerpo y tiemblan
+    const colocar = (t, delta) => {
+      if (TACTIL && !this.encuadrada) this.encuadrar();
+      this.moverBrazos(Math.min(delta / 1000, 0.05));
+    };
+    scene.events.on('postupdate', colocar);
+    scene.events.once('shutdown', () => scene.events.off('postupdate', colocar));
+  }
+
+  // EN EL MOVIL LA SALA LLENA LA PANTALLA. En el ordenador ocupa la mitad de
+  // la ventana y alrededor van los textos; en un telefono eso la dejaba del
+  // tamaño de un sello. El aviso ("Pedir una copa") se sube justo debajo de
+  // la puerta, que es lo que queda a la vista.
+  encuadrar() {
+    this.encuadrada = true;
+    const { sala, aviso, cameras } = this.scene;
+    if (!sala) return;
+    const ARRIBA = 46;
+    const ABAJO = 54;
+    const alto = sala.h + ARRIBA + ABAJO;
+    cameras.main.setZoom(Math.min(1280 / (sala.w + 40), 720 / alto))
+      .centerOn(sala.x + sala.w / 2, sala.y - ARRIBA + alto / 2);
+    if (aviso) aviso.setPosition(sala.x + sala.w / 2, sala.y + sala.h + 38).setFontSize(19).setDepth(4000);
+  }
+
+  // BRAZOS PARA TODA LA GENTE DE DENTRO, los mismos que llevan los peatones
+  // por la calle. Aqui dentro todos iban sin ellos: solo hombros y cabeza.
+  ponerBrazos(c) {
+    const base = c.spr.texture.key.replace(/-\d+$/, '');
+    if (!this.scene.textures.exists(`${base}-0`)) return c;
+    c.brazos = new Extremidades(this.scene, base);
+    c.xAntes = c.spr.x;
+    c.yAntes = c.spr.y;
+    c.t = this.cuerpos.length * 1.3;
+    return c;
+  }
+
+  // el sprite del jugador: no choca consigo mismo, pero tambien lleva brazos
+  jugador(spr) {
+    this.yo = this.ponerBrazos({ spr });
+  }
+
+  moverBrazos(dt) {
+    const todos = this.yo ? this.cuerpos.concat(this.yo) : this.cuerpos;
+    for (const c of todos) {
+      const b = c.brazos;
+      const s = c.spr;
+      if (!b) continue;
+      const seVe = !!(s.active && s.visible);
+      b.setVisible(seVe);
+      if (!seVe) continue;
+      if (b.golpeT > 0) b.golpeT -= dt;
+      const v = dt > 0 ? Math.hypot(s.x - c.xAntes, s.y - c.yAntes) / dt : 0;
+      c.xAntes = s.x;
+      c.yAntes = s.y;
+      c.t += dt;
+      if (c.baila && !c.caido) b.colocar(s.x, s.y, s.rotation, Math.sin(c.t * 5));
+      else b.andar(s.x, s.y, s.rotation, dt, c.caido || v > 400 ? 0 : v);
+      for (const p of [b.izq, b.der]) {
+        p.setScale(s.scaleX).setAlpha(s.alpha).setDepth(s.depth + 0.01);
+        if (s.isTinted) p.setTint(s.tintTopLeft); else p.clearTint();
+      }
+    }
   }
 
   // x,y = centro
@@ -35,6 +103,7 @@ export class FisicaInterior {
   // `alCaer` deja a la escena parar lo que le movia (un paseo, un baile).
   gente(spr, alCaer = null) {
     const c = { spr, golpes: 0, caido: false, alCaer };
+    this.ponerBrazos(c);
     this.cuerpos.push(c);
     return c;
   }
@@ -106,12 +175,21 @@ export class FisicaInterior {
   // El jugador pega con F o clic izquierdo; el cooldown evita metralleta.
   atacar(px, py, angulo, dt = 0) {
     if (this.recarga > 0) return false;
-    this.recarga = 0.34;
+    // la misma serie que en la calle: derecha, izquierda y remate
+    const paso = this.serie % 3;
+    this.serie = paso === 2 ? 0 : this.serie + 1;
+    this.serieT = 1.1;
+    this.recarga = paso === 2 ? 0.51 : 0.34;
+    if (this.yo && this.yo.brazos) this.yo.brazos.golpe(paso);
     return this.golpear(px, py, angulo);
   }
 
   update(dt) {
     if (this.recarga > 0) this.recarga -= dt;
+    if (this.serieT > 0) {
+      this.serieT -= dt;
+      if (this.serieT <= 0) this.serie = 0;
+    }
   }
 
   // EL CAMINO HASTA UN PUNTO (la puerta, casi siempre) sin atravesar

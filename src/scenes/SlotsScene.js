@@ -1,3 +1,4 @@
+import { TACTIL, acercar } from '../core/Tactil.js';
 import { SaveSystem } from '../core/SaveSystem.js';
 import { GameState } from '../core/GameState.js';
 import { Cloud } from '../core/Cloud.js';
@@ -38,6 +39,7 @@ export class SlotsScene extends Phaser.Scene {
       fontSize: '54px', color: '#e8b54a',
     }).setOrigin(0.5);
 
+    acercar(this, 560, 640, 284);
     this.indice = this.indiceInicial();
     this.confirmando = null;
     this.nube = null;
@@ -74,7 +76,15 @@ export class SlotsScene extends Phaser.Scene {
           this.pintar();
           Audio.menuMove();
         })
-        .on('pointerdown', () => this.jugar());
+        .on('pointerdown', () => {
+          // en el movil tocar una ranura la marca; lo demas, con los botones
+          if (!TACTIL) { this.jugar(); return; }
+          if (this.indice === i) return;
+          this.indice = i;
+          this.confirmando = null;
+          this.decir('');
+          this.pintar();
+        });
 
       this.filas.push({ marco, numero, titulo, detalle, enLaNube });
     }
@@ -84,9 +94,9 @@ export class SlotsScene extends Phaser.Scene {
       fontSize: '15px', color: COLORS.dim,
     }).setOrigin(0.5);
 
-    this.aviso = this.add.text(w / 2, h - 28, '', {
+    this.aviso = this.add.text(w / 2, TACTIL ? 474 : h - 28, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2,
-      fontSize: '14px', color: COLORS.ink,
+      fontSize: '14px', color: COLORS.ink, align: 'center', wordWrap: { width: TACTIL ? 700 : 1200 },
     }).setOrigin(0.5);
 
     this.teclas = this.input.keyboard.addKeys({

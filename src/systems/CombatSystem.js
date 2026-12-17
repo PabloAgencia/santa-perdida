@@ -36,6 +36,10 @@ export class CombatSystem {
     // demasiado en pegar otra vez.
     this.combo = 0;
     this.comboTimer = 0;
+    // LA SERIE: derecha, izquierda y remate. Va con cada pulsacion seguida,
+    // des o no des (el x2, x3 de arriba solo cuenta los que dan).
+    this.serie = 0;
+    this.serieTimer = 0;
   }
 
   get arma() {
@@ -105,10 +109,10 @@ export class CombatSystem {
   // sobre alguien), pero un clic en cualquier otro sitio dispara hacia ese
   // punto: a un coche, a un cristal, a lo que haya en la linea. Un clic sobre
   // una persona la elige a ella; sobre nada, es un tiro al punto.
-  objetivoDeClic(clic, arma) {
+  objetivoDeClic(clic, arma, margen = 28) {
     if (!clic) return null;
     let mejor = null;
-    let mejorDist = 28;
+    let mejorDist = margen;
     for (const { ente } of this.candidatos()) {
       const d = Phaser.Math.Distance.Between(ente.x, ente.y, clic.x, clic.y);
       if (d < mejorDist) { mejorDist = d; mejor = ente; }
@@ -125,7 +129,14 @@ export class CombatSystem {
   }
 
   atacar(player, enMovimiento, clic = null) {
-    if (this.espera > 0) return false;
+    if (this.espera > 0) {
+      // PULSADO UN PELO ANTES DE TIEMPO: en cuerpo a cuerpo se guarda un
+      // instante y sale en cuanto se puede. Aporreando el boton se perdian
+      // golpes y la serie se quedaba a medias.
+      if (this.arma.cuerpo) this.guardado = { clic, quedan: COMBATE.guardarGolpe };
+      return false;
+    }
+    this.guardado = null;
     const arma = this.arma;
 
     if (!GameState.puedeDisparar()) {
@@ -201,8 +212,18 @@ export class CombatSystem {
   }
 
   golpear(player, objetivo, arma) {
+    // cual toca de la serie. Con el bate o el cuchillo el arma va en la
+    // derecha, asi que el segundo golpe repite mano en vez de cambiar.
+    const paso = this.serie % 3;
+    const remate = paso === 2;
+    this.serie = remate ? 0 : this.serie + 1;
+    this.serieTimer = COMBATE.ventanaCombo;
+    const aDosPuños = arma.clave === 'puno' || arma.clave === 'americano';
+    // el remate tarda mas en recogerse: si no, seria pegar fuerte gratis
+    if (remate) this.espera *= COMBATE.remateEspera;
+
     // el brazo sale, pegues o falles: fallar tambien se ve
-    if (player.golpe) player.golpe();
+    if (player.golpe) player.golpe(paso === 1 && !aDosPuños ? 0 : paso);
 
     // el musculo se nota en los puños y en el bate, y el combo un poco mas:
     // cada golpe seguido sin fallar pega un 8% mas, hasta un tope de +32%
@@ -210,12 +231,14 @@ export class CombatSystem {
     // verdad, no solo se vea bonito.
     const bonusCombo = 1 + Math.min(this.combo, 4) * COMBATE.comboBonusPorGolpe;
     const extra = (GameState.atributo('musculo') / 100) * arma.dano * COMBATE.danoExtraPorMusculo;
-    const dano = (arma.dano + extra) * bonusCombo;
+    const dano = (arma.dano + extra) * bonusCombo * (remate ? COMBATE.remateDano : 1);
 
     if (objetivo && Phaser.Math.Distance.Between(objetivo.x, objetivo.y, player.x, player.y) <= arma.alcance) {
       this.aplicar(objetivo, dano, player, true);
+      if (remate) this.empujar(objetivo, player, COMBATE.remateEmpuje);
       GameState.subirAtributo('musculo', ENTRENAR.musculoPorGolpe);
-      if (!Audio.soltar('golpe', 0.7)) Audio.crash(0.18);
+      if (!Audio.soltar('golpe', remate ? 1 : 0.7)) Audio.crash(remate ? 0.3 : 0.18);
+      if (remate) this.scene.cameras.main.shake(90, 0.003);
       this.marcarGolpe(player);
       return true;
     }
@@ -379,6 +402,23 @@ export class CombatSystem {
       }
     }
     return { x: player.x + cos * arma.alcance, y: player.y + sin * arma.alcance, ente: null };
+  }
+
+  // el remate le saca del sitio, sin meterle en una pared
+  empujar(ente, player, px) {
+    if (ente.down || !ente.sprite) return;
+    const a = Math.atan2(ente.y - player.y, ente.x - player.x);
+    const r = ente.radius || 8;
+    for (let i = 0; i < px; i += 4) {
+      const nx = ente.x + Math.cos(a) * 4;
+      const ny = ente.y + Math.sin(a) * 4;
+      if (this.scene.map.isSolidBox(nx, ny, r, r)) return;
+      ente.x = nx;
+      ente.y = ny;
+    }
+    // y tarda mas en devolvertela
+    if (ente.attackCooldown !== undefined) ente.attackCooldown = Math.max(ente.attackCooldown, 1.1);
+    if (ente.recarga !== undefined) ente.recarga = Math.max(ente.recarga, 1.1);
   }
 
   aplicar(ente, dano, player, deCerca) {
@@ -551,11 +591,20 @@ export class CombatSystem {
 
   update(dt, player, aPie, vehiculo = null) {
     if (this.espera > 0) this.espera -= dt;
+    if (this.guardado) {
+      this.guardado.quedan -= dt;
+      if (!aPie || player.down || this.guardado.quedan <= 0 || !this.arma.cuerpo) this.guardado = null;
+      else if (this.espera <= 0) this.atacar(player, player.running, this.guardado.clic);
+    }
 
     // se tarda demasiado en pegar otra vez: el combo se corta solo
     if (this.comboTimer > 0) {
       this.comboTimer -= dt;
       if (this.comboTimer <= 0) this.combo = 0;
+    }
+    if (this.serieTimer > 0) {
+      this.serieTimer -= dt;
+      if (this.serieTimer <= 0) this.serie = 0;
     }
 
     // DESDE EL COCHE TAMBIEN SE FIJA, pero solo con un arma de una mano, que

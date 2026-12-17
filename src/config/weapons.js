@@ -208,6 +208,13 @@ export const COMBATE = {
   // se corta solo.
   comboBonusPorGolpe: 0.08,
   ventanaCombo: 1.1,
+  // LA SERIE: derecha, izquierda y REMATE. El tercero seguido pega mas, echa
+  // atras al otro y tarda un poco mas en recogerse.
+  // un golpe pulsado antes de tiempo espera esto como mucho (segundos)
+  guardarGolpe: 0.3,
+  remateDano: 1.6,
+  remateEmpuje: 16,
+  remateEspera: 1.5,
 };
 
 // HABILIDAD POR ARMA. Cada arma de fuego tiene su propio nivel (0-100) que

@@ -4061,3 +4061,25 @@ PENDIENTE AL CERRAR EL 19-NOV-2026 (por orden)
   que 'seguir' (aviso "Que se te escapa!" a 560 px, falla a 900 px, con los
   segundos de gracia del principio). Sitio: MissionSystem.update, case
   'romper'. Despues, repetir con el bot las misiones con 'romper' + huye.
+
+[HECHO 17-dic, v72] PUNTO 2b, COMBO, BRAZOS Y CONTROLES DE MOVIL.
+  - 2b: 'romper' con huye falla con "Se ha escapado" si se aleja. El bot pasa
+    las 7 misiones de ese tipo.
+  - COMBO de puñetazos: cada pulsacion seguida es derecha, izquierda y REMATE
+    (pega 1,6 veces, empuja y tarda algo mas en recogerse). Un golpe pulsado
+    un poco antes de tiempo se guarda 0,3 s y sale en cuanto se puede.
+  - BRAZOS para toda la gente de los interiores, las chicas de la calle y el
+    jugador dentro; las del club bailan y las que pasean miran a donde andan.
+  - MOVIL (pensando en la app de Play Store): capa tactil en src/core/Tactil.js
+    que manda las mismas teclas que el teclado, con una tabla de botones por
+    pantalla (tactilPantallas.js). Palanca flotante (al borde corre), volante,
+    GAS/FRENO/F. MANO, disparar manteniendo, menu de tres puntos, minimapa que
+    abre el mapa, textos "E para..." traducidos, pantallas acercadas para que
+    se lean, aviso de girar el movil, pantalla completa y pausa+guardado al
+    salir de la app. En tableta los botones de arriba van en la franja negra.
+    index.html con manifest, icono (iconos/) y sin zoom de pellizco.
+  - Prueba: node herramientas/probar-movil.cjs <carpeta> [ancho alto] (dedos
+    de verdad, capturas). Pasa entera en 844x390, 740x360, 932x430 y 1180x820.
+    En el ordenador se fuerza con ?tactil=1. Prueba de humo: sin errores.
+  PENDIENTE: empaquetar con Capacitor para Play Store (boton Atras de Android,
+  icono adaptable); quiza endurecer Marina y Barricadas (punto 3).

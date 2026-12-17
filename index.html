@@ -2,8 +2,18 @@
 <html lang="es" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- sin zoom con dos dedos: en el movil los dos pulgares estan siempre en
+     la pantalla, y pellizcar sin querer acercaba la pagina entera -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Santa Perdida</title>
+<!-- para instalarlo en el movil como una app (y, mas adelante, Play Store) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07080a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
 <style>
   /* Empotradas en el proyecto: el juego tiene que funcionar sin internet.
      Pricedown es de Ray Larabie, no de Rockstar. Anton queda de repuesto. */
@@ -31,8 +41,12 @@
     font-family: Consolas, "Courier New", monospace;
     color: #e6e1d4;
   }
-  #game { width: 100%; height: 100%; display: grid; place-items: center; }
+  /* el lienzo lo centra Phaser con sus margenes. Centrarlo tambien aqui lo
+     centraba DOS veces: en cualquier pantalla que no fuera 16:9 salia corrido */
+  #game { width: 100%; height: 100%; }
   canvas { display: block; touch-action: none; }
+  /* que un toque largo no abra el menu de copiar ni seleccione nada */
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   #boot {
     position: fixed; inset: 0;
     display: grid; place-content: center; justify-items: center; gap: 14px;

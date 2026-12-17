@@ -1,3 +1,5 @@
+import { TACTIL, acercar } from '../core/Tactil.js';
+import { panelControles } from '../core/panelControles.js';
 import { SaveSystem } from '../core/SaveSystem.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
@@ -17,6 +19,8 @@ export class PauseScene extends Phaser.Scene {
     const w = this.scale.width;
     const h = this.scale.height;
     Audio.menuOpen();
+    // en el movil las opciones tienen que caber debajo de un dedo
+    acercar(this, 444);
 
     this.add.image(0, 0, 'px').setOrigin(0, 0)
       .setDisplaySize(w, h).setTint(0x05060a).setAlpha(0.72);
@@ -60,7 +64,13 @@ export class PauseScene extends Phaser.Scene {
           this.pintar();
           Audio.menuMove();
         })
-        .on('pointerdown', () => this.elegir())
+        .on('pointerdown', () => {
+          if (this.panel) return;
+          // se elige LO QUE SE TOCA: con el dedo no hay "pasar por encima"
+          this.indice = i;
+          this.pintar();
+          this.elegir();
+        })
     );
 
     this.cursor = this.add.text(0, 0, '>', {
@@ -175,6 +185,7 @@ export class PauseScene extends Phaser.Scene {
 
     this.panel = this.add.container(w / 2, h / 2);
     const fondo = this.add.image(0, 0, 'px')
+      .setInteractive().on('pointerdown', () => this.verAtributos())
       .setDisplaySize(600, 360).setTint(0x0d1014).setAlpha(0.98);
     this.panel.add(fondo);
 
@@ -205,7 +216,7 @@ export class PauseScene extends Phaser.Scene {
       }).setOrigin(0, 0.5));
     });
 
-    this.panel.add(this.add.text(0, 148, 'Todo esto sube solo con lo que haces', {
+    this.panel.add(this.add.text(0, 164, 'Todo esto sube solo con lo que haces', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2,
       fontSize: '13px', color: COLORS.dim,
     }).setOrigin(0.5));
@@ -222,29 +233,7 @@ export class PauseScene extends Phaser.Scene {
       this.panel = null;
       return;
     }
-    const texto = [
-      'WASD / flechas    moverte y conducir',
-      'SHIFT             correr',
-      'E                 subir o bajar del coche',
-      'E en un marcador  hablar o entrar',
-      'F / raton         pegar o disparar',
-      'Q                 cambiar de objetivo',
-      'TAB               cambiar de arma',
-      'ESPACIO           freno de mano',
-      'J                 pedir otro encargo',
-      'K                 guardar',
-      'M                 sonido',
-      'ESC               pausa',
-    ].join('\n');
-
-    this.panel = this.add.container(this.scale.width / 2, this.scale.height / 2);
-    const fondo = this.add.image(0, 0, 'px')
-      .setDisplaySize(560, 300).setTint(0x0d1014).setAlpha(0.98);
-    const cuerpo = this.add.text(0, 0, texto, {
-      fontFamily: FONT, stroke: '#05060a', strokeThickness: 2,
-      fontSize: '16px', color: COLORS.ink, align: 'left', lineSpacing: 8,
-    }).setOrigin(0.5);
-    this.panel.add([fondo, cuerpo]);
+    this.panel = panelControles(this, () => this.controles());
   }
 
   alMenu() {

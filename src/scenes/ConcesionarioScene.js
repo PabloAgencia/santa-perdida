@@ -90,6 +90,7 @@ export class ConcesionarioScene extends Phaser.Scene {
     );
     this.px = this.jugador.x;
     this.py = this.jugador.y;
+    this.fisica.jugador(this.jugador);
 
     this.aviso = this.add.text(w / 2, h - 48, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.ink,

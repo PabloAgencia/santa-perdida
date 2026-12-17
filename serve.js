@@ -16,6 +16,7 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.ogg': 'audio/ogg',
   '.mp3': 'audio/mpeg',
+  '.webmanifest': 'application/manifest+json',
 };
 
 http.createServer((req, res) => {

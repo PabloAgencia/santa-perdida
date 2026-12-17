@@ -1,3 +1,5 @@
+import { TACTIL } from '../core/Tactil.js';
+import { panelControles } from '../core/panelControles.js';
 import { SaveSystem } from '../core/SaveSystem.js';
 import { Cloud } from '../core/Cloud.js';
 import { AccountUI } from '../core/AccountUI.js';
@@ -100,7 +102,13 @@ export class MenuScene extends Phaser.Scene {
           this.pintar();
           Audio.menuMove();
         })
-        .on('pointerdown', () => this.elegir())
+        .on('pointerdown', () => {
+          if (this.panel) return;
+          // se elige LO QUE SE TOCA: con el dedo no hay "pasar por encima"
+          this.indice = i;
+          this.pintar();
+          this.elegir();
+        })
     );
 
     // Triangulo dibujado, no el caracter '>'. Pricedown no trae el triangulo
@@ -307,28 +315,7 @@ export class MenuScene extends Phaser.Scene {
     }
     const w = this.scale.width;
     const h = this.scale.height;
-    const texto = [
-      'WASD / flechas    moverte y conducir',
-      'SHIFT             correr',
-      'E                 subir o bajar del coche',
-      'E en un marcador  hablar o entrar',
-      'F / raton         pegar o disparar',
-      'Q                 cambiar de objetivo',
-      'TAB               cambiar de arma',
-      'ESPACIO           freno de mano',
-      'J                 pedir otro encargo',
-      'K                 guardar',
-      'M                 sonido',
-      'ESC               pausa',
-    ].join('\n');
-
-    this.panel = this.add.container(w / 2, h / 2);
-    const fondo = this.add.image(0, 0, 'px')
-      .setDisplaySize(560, 300).setTint(0x0d1014).setAlpha(0.95);
-    const cuerpo = this.add.text(0, 0, texto, {
-      fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.ink, align: 'left', lineSpacing: 8,
-    }).setOrigin(0.5);
-    this.panel.add([fondo, cuerpo]);
+    this.panel = panelControles(this, () => this.verControles(), TACTIL ? 1.6 : 1);
   }
 
   update() {

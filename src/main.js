@@ -1,3 +1,4 @@
+import { Tactil } from './core/Tactil.js';
 import { BootScene } from './scenes/BootScene.js';
 import { MenuScene } from './scenes/MenuScene.js';
 import { CityScene } from './scenes/CityScene.js';
@@ -41,6 +42,7 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
+  input: { activePointers: 3 },   // en el movil, varios dedos a la vez
   render: {
     antialias: true,
     powerPreference: 'high-performance',
@@ -51,5 +53,7 @@ const game = new Phaser.Game({
     CinematicaScene, PersonajesScene, ClubScene, LocalScene, CasinoScene, RoboCasaScene,
   ],
 });
+
+Tactil.montar(game);
 
 window.SantaPerdida = { game };

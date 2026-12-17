@@ -304,6 +304,7 @@ export class MissionSystem {
     if (paso.tipo === 'aguantar' && !paso.oleadas) GameState.raiseWanted(1);
     this.activa.cerca = 0;
     this.activa.avisoCerca = false;
+    this.activa.avisoLejos = false;
 
     EventBus.emit(EVT.NOTIFY, { text: paso.texto, tone: 'objective' });
     // la accion del paso: oleadas, persecuciones, explosiones (EscenaMision)
@@ -424,23 +425,15 @@ export class MissionSystem {
         if (!this.blanco) { this.siguientePaso(); break; }
         this.aro.setPosition(this.blanco.vehicle.x, this.blanco.vehicle.y).setVisible(true);
         if (this.blanco.vehicle.hp <= 0) this.siguientePaso();
+        // el que huye se puede escapar, como en 'seguir'
+        else if (this.blanco.huyendo) this.seEscapa(dt, player, 'Se ha escapado');
         break;
 
       case 'seguir': {
         if (!this.blanco) { this.siguientePaso(); break; }
         this.aro.setPosition(this.blanco.vehicle.x, this.blanco.vehicle.y).setVisible(true);
-        // unos segundos de cortesia al empezar, para llegar hasta el
-        if (this.blanco.gracia > 0) { this.blanco.gracia -= dt; break; }
-        const d = Phaser.Math.Distance.Between(
-          this.blanco.vehicle.x, this.blanco.vehicle.y, player.x, player.y
-        );
-        if (d > 900) { this.fallar('Le has perdido'); break; }
-        if (d > 560 && !this.activa.avisoLejos) {
-          this.activa.avisoLejos = true;
-          EventBus.emit(EVT.NOTIFY, { text: 'Que se te escapa!', tone: 'danger' });
-        } else if (d < 450) {
-          this.activa.avisoLejos = false;
-        }
+        const d = this.seEscapa(dt, player, 'Le has perdido');
+        if (d === null) break;
         // `sigilo: true`: si te pegas demasiado, te ve (los seguimientos de
         // los GTA: ni muy lejos ni encima)
         if (paso.sigilo) {
@@ -459,6 +452,24 @@ export class MissionSystem {
         break;
       }
     }
+  }
+
+  // Avisa si el blanco se aleja y falla si lo pierdes. Devuelve la distancia,
+  // o null si todavia no cuenta (cortesia del principio) o ya se ha perdido.
+  seEscapa(dt, player, motivo) {
+    // unos segundos de cortesia al empezar, para llegar hasta el
+    if (this.blanco.gracia > 0) { this.blanco.gracia -= dt; return null; }
+    const d = Phaser.Math.Distance.Between(
+      this.blanco.vehicle.x, this.blanco.vehicle.y, player.x, player.y
+    );
+    if (d > 900) { this.fallar(motivo); return null; }
+    if (d > 560 && !this.activa.avisoLejos) {
+      this.activa.avisoLejos = true;
+      EventBus.emit(EVT.NOTIFY, { text: 'Que se te escapa!', tone: 'danger' });
+    } else if (d < 450) {
+      this.activa.avisoLejos = false;
+    }
+    return d;
   }
 
   // al ponerte a su lado te dice que puedes hablar con el, una sola vez

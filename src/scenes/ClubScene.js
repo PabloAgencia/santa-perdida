@@ -1,3 +1,4 @@
+import { TACTIL } from '../core/Tactil.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
 import { EventBus, EVT } from '../core/EventBus.js';
@@ -89,7 +90,7 @@ export class ClubScene extends Phaser.Scene {
         duration: 420 + i * 60, yoyo: true, repeat: -1, ease: 'Sine.inOut',
       });
       this.animarBaile(spr, clave, 260 + i * 40);
-      this.fisica.gente(spr);
+      this.fisica.gente(spr).baila = true;
       return spr;
     });
 
@@ -150,6 +151,7 @@ export class ClubScene extends Phaser.Scene {
       .setDepth(5);
     this.px = this.jugador.x;
     this.py = this.jugador.y;
+    this.fisica.jugador(this.jugador);
 
     this.aviso = this.add.text(w / 2, h - 48, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.ink,
@@ -163,7 +165,7 @@ export class ClubScene extends Phaser.Scene {
       upA: 'UP', downA: 'DOWN', leftA: 'LEFT', rightA: 'RIGHT',
       usar: 'E', salir: 'ESC', atacar: 'F',
     });
-    this.input.on('pointerdown', (p) => { if (p.leftButtonDown()) this.pegar(); });
+    this.input.on('pointerdown', (p) => { if (!TACTIL && p.leftButtonDown()) this.pegar(); });
 
     this.confirmacion = 0;
     this.saliendo = false;
@@ -208,6 +210,10 @@ export class ClubScene extends Phaser.Scene {
       if (r.caida) continue;
       r.t += dt;
       const recorrido = r.desde + (r.hasta - r.desde) * (Math.sin(r.t * 0.5) * 0.5 + 0.5);
+      // miran hacia donde andan: antes iban de lado, como cangrejos
+      const haciaDelante = Math.cos(r.t * 0.5) >= 0;
+      const mira = r.vertical ? (haciaDelante ? Math.PI / 2 : -Math.PI / 2) : (haciaDelante ? 0 : Math.PI);
+      r.spr.setRotation(Phaser.Math.Angle.RotateTo(r.spr.rotation, mira, 6 * dt));
       if (r.vertical) {
         r.spr.setPosition(r.fijaPx, s0.y + s0.h * recorrido);
       } else {

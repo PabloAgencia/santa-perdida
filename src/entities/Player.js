@@ -24,8 +24,14 @@ const PIERNA = 0.85;        // la pierna recorre algo menos que el brazo
 
 // Apuntar y pegar
 const SACA_BRAZO = 3.2;     // px que adelanta el brazo al apuntar
-const GOLPE_DURA = 0.16;    // s que dura el brazo estirado al pegar
-const GOLPE_SACA = 5.5;     // px que sale el brazo en el golpe
+// LOS TRES GOLPES DE LA SERIE (ver CombatSystem.golpear): derecha, izquierda y
+// el remate. `brazo` 1 = derecho, -1 = izquierdo. `saca` son los px que sale
+// el puño y `cuerpo` los que se echa el tronco detras de el.
+const GOLPES = [
+  { dura: 0.16, saca: 5.5, cuerpo: 0.4, brazo: 1 },
+  { dura: 0.16, saca: 5.5, cuerpo: 0.4, brazo: -1 },
+  { dura: 0.26, saca: 8.5, cuerpo: 2.4, brazo: 1 },
+];
 
 export class Player {
   constructor(scene, map, x, y) {
@@ -209,9 +215,20 @@ export class Player {
       : { angulo: anguloMundo, dosManos };
   }
 
-  // un golpe: el brazo sale del todo y vuelve. Lo llama el combate.
-  golpe() {
-    this.golpeando = GOLPE_DURA;
+  // un golpe: el brazo sale del todo y vuelve. Lo llama el combate, que es
+  // quien lleva la serie: 0 derecha, 1 izquierda, 2 el remate.
+  golpe(tipo = 0) {
+    this.golpeTipo = GOLPES[tipo] || GOLPES[0];
+    this.golpeando = this.golpeTipo.dura;
+  }
+
+  // el tronco (y lo que lleva encima) echado hacia delante, en px
+  echarCuerpo(px) {
+    if (px === (this.cuerpoEchado || 0)) return;
+    this.cuerpoEchado = px;
+    this.tronco.x = px;
+    this.detalle.x = px - 1;
+    this.chaleco.x = px;
   }
 
   // Coloca las cuatro piezas para un punto del ciclo de paso (-1 a 1).
@@ -227,6 +244,7 @@ export class Player {
       .setRotation(swing * GIRO_ADORNO * 0.6);
 
     if (this.golpeando > 0) return this.poseGolpe();
+    this.echarCuerpo(0);
     if (this.apuntando) return this.poseApuntar();
 
     this.brazoIzq.setPosition(this.hombroX + d, -this.hombroYArriba)
@@ -270,13 +288,20 @@ export class Player {
   // El puñetazo: un brazo sale del todo y el otro se echa atras, que es lo
   // que hace el cuerpo de verdad al pegar.
   poseGolpe() {
-    const t = this.golpeando / GOLPE_DURA;      // 1 al empezar, 0 al acabar
+    const g = this.golpeTipo || GOLPES[0];
+    const t = Math.min(1, this.golpeando / g.dura);      // 1 al empezar, 0 al acabar
     // sale de golpe y vuelve mas despacio: pegar es seco, recoger no
-    const fuera = Math.sin(t * Math.PI) * GOLPE_SACA;
-    this.brazoDer.setPosition(this.hombroX + fuera, this.hombroYAbajo)
-      .setRotation(-0.2 * (fuera / GOLPE_SACA));
-    this.brazoIzq.setPosition(this.hombroX - fuera * 0.5, -this.hombroYArriba)
-      .setRotation(0.1);
+    const k = Math.sin(t * Math.PI);
+    const fuera = k * g.saca;
+    this.echarCuerpo(k * g.cuerpo);
+    const der = g.brazo > 0;
+    const pega = der ? this.brazoDer : this.brazoIzq;
+    const recoge = der ? this.brazoIzq : this.brazoDer;
+    const yPega = der ? this.hombroYAbajo : -this.hombroYArriba;
+    const yRecoge = der ? -this.hombroYArriba : this.hombroYAbajo;
+    // el puño se cierra un poco hacia el centro, que es donde esta el otro
+    pega.setPosition(this.hombroX + fuera, yPega).setRotation(-g.brazo * 0.2 * k);
+    recoge.setPosition(this.hombroX - fuera * 0.5, yRecoge).setRotation(g.brazo * 0.1);
   }
 
   // El armario (HideoutScene) llama a GameState.ponerRopa directamente: esa
@@ -304,6 +329,8 @@ export class Player {
     if (input.right) dx += 1;
     if (input.up) dy -= 1;
     if (input.down) dy += 1;
+    // la palanca del movil va en cualquier direccion, no solo en ocho
+    if (input.eje) { dx = input.eje.x; dy = input.eje.y; }
 
     const moviendose = dx !== 0 || dy !== 0;
     const quiereCorrer = input.run && moviendose;
@@ -433,6 +460,7 @@ export class Player {
   iniciarRagdoll(anguloImpacto = this.angle + Math.PI, fuerza = 140) {
     if (this.ragdoll) return;
     this.golpeando = 0;
+    this.echarCuerpo(0);
     this.apuntando = null;
 
     this.ragdollCuerpo = piezaRagdoll(this.sprite, this.x, this.y, anguloImpacto, fuerza, this.angle);

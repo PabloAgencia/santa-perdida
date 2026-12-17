@@ -85,6 +85,7 @@ export class GimnasioScene extends Phaser.Scene {
       .setDepth(5);
     this.px = this.jugador.x;
     this.py = this.jugador.y;
+    this.fisica.jugador(this.jugador);
 
     // lo que llevas hoy del tope, siempre a la vista
     this.hoyTexto = this.add.text(s.x + 14, s.y + s.h - 14, '', {

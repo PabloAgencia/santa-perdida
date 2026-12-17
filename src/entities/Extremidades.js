@@ -62,6 +62,13 @@ export class Extremidades {
     this.colocar(x, y, angle, Math.sin(this.fase * Math.PI * 2) * this.amp, corriendo);
   }
 
+  // un puñetazo (los interiores): 0 derecha, 1 izquierda, 2 el remate
+  golpe(tipo = 0) {
+    this.golpeTipo = tipo;
+    this.golpeT = tipo === 2 ? 0.26 : 0.16;
+    this.golpeDura = this.golpeT;
+  }
+
   // x, y, angle: donde y hacia donde mira el cuerpo
   // swing: -1 a 1, el vaiven del paso
   colocar(x, y, angle, swing, corriendo = false) {
@@ -75,6 +82,14 @@ export class Extremidades {
       brazo.setRotation(angle + giro);
       brazo.setDepth(y + 0.1);
     };
+    if (this.golpeT > 0) {
+      const k = Math.sin((this.golpeT / this.golpeDura) * Math.PI);
+      const fuera = k * (this.golpeTipo === 2 ? 8.5 : 5.5);
+      const der = this.golpeTipo !== 1;
+      poner(this.izq, this.hombroX + (der ? -fuera * 0.5 : fuera), -this.arriba, der ? 0.1 : 0.2 * k);
+      poner(this.der, this.hombroX + (der ? fuera : -fuera * 0.5), this.abajo, der ? -0.2 * k : -0.1);
+      return;
+    }
     poner(this.izq, this.hombroX + d, -this.arriba, swing * GIRO_ADORNO);
     poner(this.der, this.hombroX - d, this.abajo, -swing * GIRO_ADORNO);
   }

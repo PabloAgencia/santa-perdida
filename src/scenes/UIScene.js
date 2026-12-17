@@ -1,3 +1,4 @@
+import { Tactil, TACTIL } from '../core/Tactil.js';
 import { EVT_RADIO } from '../systems/RadioSystem.js';
 import { Audio } from '../core/Audio.js';
 import { sinTildes } from '../config/personajes.js';
@@ -9,14 +10,23 @@ import { COLORS, TILE, BUSCA_MAXIMA } from '../config/balance.js';
 const FONT = 'Pricedown, Anton, Impact, sans-serif';
 const TITULO = 'Pricedown, Anton, Impact, sans-serif';
 
+const ZOOM_MOVIL = 1.35;
+
 export class UIScene extends Phaser.Scene {
   constructor() {
     super({ key: 'UIScene', active: false });
   }
 
   create() {
-    const w = this.scale.width;
-    const h = this.scale.height;
+    // EN EL MOVIL EL MARCADOR VA MAS GRANDE: la pantalla entera son siete
+    // centimetros y a su tamaño de siempre no se lee. Se acerca la camara del
+    // marcador y todo se coloca dentro del hueco que queda (this.W x this.H).
+    this.zoom = TACTIL ? ZOOM_MOVIL : 1;
+    this.W = this.scale.width / this.zoom;
+    this.H = this.scale.height / this.zoom;
+    this.cameras.main.setOrigin(0, 0).setZoom(this.zoom);
+    const w = this.W;
+    const h = this.H;
     this.cityCam = this.scene.get('CityScene').cameras.main;
     this.notices = [];
 
@@ -59,7 +69,7 @@ export class UIScene extends Phaser.Scene {
     for (let i = 0; i < 16; i++) {
       this.lucesNoche.push(this.add.image(0, 0, 'lamp').setBlendMode(Phaser.BlendModes.ADD).setVisible(false));
     }
-    this.relojTexto = this.add.text(16, 38, '', {
+    this.relojTexto = this.add.text(16, TACTIL ? 188 : 38, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 3, fontSize: '14px', color: '#a49c8a',
     }).setOrigin(0, 0);
 
@@ -91,7 +101,8 @@ export class UIScene extends Phaser.Scene {
     this.buildWanted(w);
     this.buildHealth(h);
 
-    this.vehiclePanel = this.add.container(w - 20, h - 72).setVisible(false);
+    // en el movil, al centro: las dos esquinas de abajo son de los pulgares
+    this.vehiclePanel = this.add.container(TACTIL ? w / 2 + 115 : w - 20, TACTIL ? h - 8 : h - 72).setVisible(false);
     const panelBg = this.add.image(0, 0, 'px')
       .setOrigin(1, 1)
       .setDisplaySize(230, 90)
@@ -130,13 +141,16 @@ export class UIScene extends Phaser.Scene {
       targets: [this.helpText, this.helpBg], alpha: 0.4, delay: 16000, duration: 2500,
     });
 
+    // la chuleta de teclas y las entregas sobran: aqui cada pixel cuenta
+    if (TACTIL) for (const o of [this.helpBg, this.helpText, this.deliveriesText]) o.setVisible(false);
+
     this.setMoney(GameState.money);
     this.deliveriesText.setText(`Entregas: ${GameState.stats.deliveries}`);
 
     this.buildBigMessage(w, h);
 
     // EL NOMBRE DEL BARRIO al entrar en uno, abajo a la derecha, y se va solo
-    this.distritoTexto = this.add.text(w - 26, h - 166, '', {
+    this.distritoTexto = this.add.text(TACTIL ? w / 2 + 150 : w - 26, TACTIL ? h - 130 : h - 166, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 6,
       fontSize: '38px', color: '#e6e1d4',
     }).setOrigin(1, 1).setAlpha(0).setDepth(50);
@@ -179,14 +193,14 @@ export class UIScene extends Phaser.Scene {
   // MAREJADA FM (RadioSystem): un rotulo abajo en el centro con la emisora y
   // la frase del locutor, que entra, se queda lo que tarda en leerse y se va
   buildRadio(w, h) {
-    this.radioCaja = this.add.container(w / 2, h - 118).setAlpha(0).setDepth(40);
+    this.radioCaja = this.add.container(w / 2, TACTIL ? 112 : h - 118).setAlpha(0).setDepth(40);
     this.radioFondo = this.add.image(0, 0, 'px').setTint(0x05060a).setAlpha(0.62);
     this.radioEmisora = this.add.text(0, -22, '', {
       fontFamily: FONT, fontSize: '14px', color: '#e8b54a', stroke: '#05060a', strokeThickness: 3,
     }).setOrigin(0.5);
     this.radioTexto = this.add.text(0, 6, '', {
       fontFamily: FONT, fontSize: '17px', color: '#f2efe6',
-      stroke: '#05060a', strokeThickness: 3, align: 'center', wordWrap: { width: Math.min(700, w - 80) },
+      stroke: '#05060a', strokeThickness: 3, align: 'center', wordWrap: { width: TACTIL ? 480 : Math.min(700, w - 80) },
     }).setOrigin(0.5, 0);
     this.radioCaja.add([this.radioFondo, this.radioEmisora, this.radioTexto]);
   }
@@ -195,7 +209,7 @@ export class UIScene extends Phaser.Scene {
     this.radioEmisora.setText((r.noticia ? 'ULTIMA HORA · ' : '') + r.emisora);
     this.radioTexto.setText(sinTildes(r.texto).replace(/[¿¡]/g, ''));
     const alto = this.radioTexto.height + 44;
-    this.radioFondo.setDisplaySize(Math.min(740, this.scale.width - 40), alto).setPosition(0, alto / 2 - 34);
+    this.radioFondo.setDisplaySize(TACTIL ? 510 : Math.min(740, this.scale.width - 40), alto).setPosition(0, alto / 2 - 34);
     this.tweens.killTweensOf(this.radioCaja);
     this.radioCaja.setAlpha(0);
     // lo que se tarda en leer: unas 14 letras por segundo, entre 6 y 14 s
@@ -216,13 +230,19 @@ export class UIScene extends Phaser.Scene {
     this.mapaAncho = city.map.w * this.mapaZoom;
     this.mapaAlto = city.map.h * this.mapaZoom;
 
-    const h = this.scale.height;
     this.mapX = 16;
-    this.mapY = h - 16 - this.mapaTam;
+    this.mapY = this.H - 16 - this.mapaTam;
+    if (TACTIL) {
+      // arriba a la izquierda, que abajo va la palanca. Tocarlo abre el grande.
+      this.mapaTam = 150;
+      this.mapX = 14;
+      this.mapY = 14;
+    }
 
-    this.add.image(this.mapX - 3, this.mapY - 3, 'px')
+    const marco = this.add.image(this.mapX - 3, this.mapY - 3, 'px')
       .setOrigin(0, 0).setDisplaySize(this.mapaTam + 6, this.mapaTam + 6)
       .setTint(0x05060a).setAlpha(0.8);
+    if (TACTIL) marco.setInteractive().on('pointerdown', () => Tactil.toque('M'));
 
     // el contenido va en un contenedor que se desplaza, recortado por la
     // mascara del recuadro
@@ -324,10 +344,11 @@ export class UIScene extends Phaser.Scene {
   }
 
   buildTerritory() {
-    this.territoryText = this.add.text(this.mapX, this.mapY - 17, '', {
+    const yTerritorio = TACTIL ? this.mapY + this.mapaTam + 6 : this.mapY - 17;
+    this.territoryText = this.add.text(this.mapX, yTerritorio, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '13px', color: COLORS.dim,
     }).setOrigin(0, 0);
-    this.guerraText = this.add.text(this.mapX, this.mapY - 34, '', {
+    this.guerraText = this.add.text(TACTIL ? this.mapX + 60 : this.mapX, TACTIL ? 188 : this.mapY - 34, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 3, fontSize: '14px', color: COLORS.danger,
     }).setOrigin(0, 0);
   }
@@ -375,7 +396,7 @@ export class UIScene extends Phaser.Scene {
   // Las barras y el arma, arriba a la derecha y con el mismo orden que en
   // San Andreas: arma arriba del todo, dinero, busca, chaleco y salud.
   buildHealth(h) {
-    const w = this.scale.width;
+    const w = this.W;
     const der = w - 16;
     const ANCHO = 150;
     const yChaleco = 126;
@@ -416,10 +437,11 @@ export class UIScene extends Phaser.Scene {
       .setOrigin(0, 0).setDisplaySize(ANCHO - 4, 5).setTint(0x6f9ad9).setVisible(false);
 
     // aviso de "E para...", encima del mapa de la esquina
-    this.accionTexto = this.add.text(16, h - 26, '', {
-      fontFamily: FONT, stroke: '#05060a', strokeThickness: 3, fontSize: '15px',
+    // (en el movil abajo en el centro y mas grande: el boton ACCION se enciende)
+    this.accionTexto = this.add.text(TACTIL ? w / 2 : 16, TACTIL ? h - 104 : h - 26, '', {
+      fontFamily: FONT, stroke: '#05060a', strokeThickness: 3, fontSize: TACTIL ? '18px' : '15px',
       color: COLORS.objective,
-    }).setOrigin(0, 1);
+    }).setOrigin(TACTIL ? 0.5 : 0, 1);
   }
   // coordenadas dentro del contenedor del mapa, no de la pantalla
   toMinimap(x, y) {
@@ -600,8 +622,9 @@ export class UIScene extends Phaser.Scene {
         if (l.x < v.x - M || l.x > v.right + M || l.y < v.y - M || l.y > v.bottom + M) continue;
         const img = this.lucesNoche[n++];
         const tam = 180 * cam.zoom;
-        img.setPosition((l.x - v.x) * cam.zoom + cam.x, (l.y - v.y) * cam.zoom + cam.y)
-          .setDisplaySize(tam, tam).setTint(l.color).setAlpha(noche * 0.75).setVisible(true);
+        const z = this.zoom;
+        img.setPosition(((l.x - v.x) * cam.zoom + cam.x) / z, ((l.y - v.y) * cam.zoom + cam.y) / z)
+          .setDisplaySize(tam / z, tam / z).setTint(l.color).setAlpha(noche * 0.75).setVisible(true);
       }
     }
     for (let i = n; i < this.lucesNoche.length; i++) this.lucesNoche[i].setVisible(false);
@@ -719,8 +742,8 @@ export class UIScene extends Phaser.Scene {
       return;
     }
     const ang = Math.atan2(target.y - view.centerY, target.x - view.centerX);
-    const w = this.scale.width;
-    const h = this.scale.height;
+    const w = this.W;
+    const h = this.H;
     const px = w / 2 + Math.cos(ang) * (w / 2 - 80);
     const py = h / 2 + Math.sin(ang) * (h / 2 - 80);
     this.arrow.setPosition(px, py).setRotation(ang + Math.PI / 2).setVisible(true);
@@ -757,7 +780,7 @@ export class UIScene extends Phaser.Scene {
   // el mapa ocupa la esquina de abajo y el marcador toda la derecha.
   layoutNotices() {
     this.notices.forEach((label, i) => {
-      label.setPosition(16, 44 + i * 24);
+      label.setPosition(16, (TACTIL ? 210 : 44) + i * 24);
     });
   }
 }

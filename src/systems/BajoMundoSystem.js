@@ -3,6 +3,7 @@ import { EventBus, EVT } from '../core/EventBus.js';
 import { Audio } from '../core/Audio.js';
 import { T } from '../config/city.js';
 import { TILE } from '../config/balance.js';
+import { Extremidades } from '../entities/Extremidades.js';
 
 // HISTORIA-SANTA-PERDIDA.txt, "EL BAJO MUNDO": las trabajadoras de El Duque
 // tambien se mueven por la calle, no solo dentro de El Terciopelo. Igual que
@@ -68,6 +69,9 @@ export class BajoMundoSystem {
       };
       g.spr = this.scene.add.image(p.x, p.y, `${clave}-0`).setDepth(p.y);
       g.sombra = this.scene.add.image(p.x, p.y + 3, 'shadow').setScale(0.3).setAlpha(0.4).setDepth(p.y - 1);
+      // los mismos brazos que los demas peatones
+      g.brazos = new Extremidades(this.scene, clave);
+      g.angulo = 0;
       this.gente.push(g);
     });
   }
@@ -114,13 +118,19 @@ export class BajoMundoSystem {
     for (const g of this.gente) {
       g.t += dt;
       g.x = g.x0 + Math.sin(g.t * 0.4) * 26;
+      // se da la vuelta en cada punta: antes volvia andando de espaldas
+      const vel = Math.cos(g.t * 0.4) * 0.4 * 26;
+      g.angulo = Phaser.Math.Angle.RotateTo(g.angulo, vel >= 0 ? 0 : Math.PI, 4 * dt);
       g.fotoT += dt;
       if (g.fotoT > 0.22) {
         g.fotoT = 0;
         g.fase = (g.fase + 1) % 4;
         g.spr.setTexture(`${g.clave}-${g.fase}`);
       }
-      g.spr.setPosition(g.x, g.y).setDepth(g.y);
+      g.spr.setPosition(g.x, g.y).setRotation(g.angulo).setDepth(g.y);
+      // andan muy despacio: se bracea algo mas de lo que tocaria, que si no
+      // parecen de palo
+      g.brazos.andar(g.x, g.y, g.angulo, dt, Math.abs(vel) * 3);
       g.sombra.setPosition(g.x, g.y + 3);
     }
 
@@ -161,6 +171,7 @@ export class BajoMundoSystem {
     if (!g) return null;
     g.spr.destroy();
     g.sombra.destroy();
+    g.brazos.destroy();
     this.gente.splice(this.gente.indexOf(g), 1);
     this.pasajera = g;
     this.cerca = null;

@@ -1,3 +1,4 @@
+import { TACTIL } from '../core/Tactil.js';
 import { COLORS } from '../config/balance.js';
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
@@ -36,7 +37,7 @@ export class MapaScene extends Phaser.Scene {
       .setDisplaySize(w, h).setTint(0x05060a).setAlpha(0.93);
 
     // el mapa, lo mas grande que quepa dejando sitio al titulo y la leyenda
-    const margen = 74;
+    const margen = TACTIL ? 52 : 74;
     const escala = Math.min((w - margen * 2) / city.map.w, (h - margen * 2) / city.map.h);
     this.ancho = city.map.w * escala;
     this.alto = city.map.h * escala;

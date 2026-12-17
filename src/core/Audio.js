@@ -36,6 +36,11 @@ class GameAudio {
     this.started = true;
   }
 
+  // al esconder el juego (te llaman, cambias de pestaña) se calla todo
+  dormir() {
+    if (this.ctx && this.ctx.state === 'running') this.ctx.suspend();
+  }
+
   resume() {
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
   }
