@@ -4083,3 +4083,24 @@ PENDIENTE AL CERRAR EL 19-NOV-2026 (por orden)
     En el ordenador se fuerza con ?tactil=1. Prueba de humo: sin errores.
   PENDIENTE: empaquetar con Capacitor para Play Store (boton Atras de Android,
   icono adaptable); quiza endurecer Marina y Barricadas (punto 3).
+
+======================================================================
+ESTADO A 17-DIC-2026 (v72) — LEER ESTO PRIMERO AL RETOMAR
+======================================================================
+HECHO: el juego esta completo y jugable de punta a punta: 60 misiones de
+historia con 5 finales, todo el arte dentro, la lista de 14 de IDEAS-2
+terminada, y desde v72 se juega entero en el movil (ver la entrada de arriba).
+Pruebas que pasan: bot de misiones (60/60), prueba de humo de todas las
+pantallas y probar-movil.cjs en 4 tamaños.
+
+PENDIENTE (por orden; lo que dice "Pablo decide" no se arranca solo)
+  1. PLAY STORE: empaquetar con Capacitor como Eldritch y Owlbury. Hace falta:
+     que el boton Atras de Android abra la pausa (y cierre menus), icono
+     adaptable, ficha de la tienda (capturas, textos, clasificacion por edad:
+     violencia) y probarlo en un movil Android de verdad.
+  2. Quiza endurecer "Marina toma el mando" y "Barricadas" (el bot las pasa
+     enteras; puede que sean faciles de mas).
+  3. MAPA (Pablo decide): aerodromo, tunel y costa irregular. Cada uno es una
+     tanda grande.
+  4. Ideas sueltas sin aprobar: nada urgente.
+
