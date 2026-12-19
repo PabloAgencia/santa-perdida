@@ -118,25 +118,40 @@ export const PintarCiudad = {
     return g;
   },
 
-  hornearZonaCalle(zx, zy) {
+  // Deja la imagen creada y apagada, con la lista de lo que falta por pintarle:
+  // en el movil pintarla entera en un cuadro era un tiron de 100 ms.
+  empezarZonaCalle(zx, zy) {
     const Z = ZONA_CALLE;
     // 2 px de solape con las vecinas por cada lado: con el suavizado de la
     // textura, el borde exacto dejaba una raya fina entre zona y zona
     const S = 2;
     const ox = zx * Z - S;
     const oy = zy * Z - S;
-    const rt = this.add.renderTexture(ox, oy, Z + S * 2, Z + S * 2).setOrigin(0, 0).setDepth(-1940);
+    const rt = this.add.renderTexture(ox, oy, Z + S * 2, Z + S * 2).setOrigin(0, 0).setDepth(-1940).setVisible(false);
+    rt.porPintar = [];
     // la zona y sus ocho vecinas: un trozo de calle asignado a la de al lado
     // puede asomar dentro de esta, y la imagen recorta lo que se sale
     for (const pasada of ['terreno', 'fondo', 'bordillo', 'asfalto', 'marcas']) {
       for (let dy = -1; dy <= 1; dy++) {
         for (let dx = -1; dx <= 1; dx++) {
           const g = this.callesG.get(`${pasada}|${zx + dx}|${zy + dy}`);
-          if (g) rt.draw(g, -ox, -oy);
+          if (g) rt.porPintar.push(g);
         }
       }
     }
     return rt;
+  },
+
+  // pinta lo que quepa en `ms`; devuelve si ya esta entera
+  seguirZonaCalle(rt, ms) {
+    const fin = performance.now() + ms;
+    while (rt.porPintar.length) {
+      rt.draw(rt.porPintar.shift(), -rt.x, -rt.y);
+      if (performance.now() >= fin) break;
+    }
+    if (rt.porPintar.length) return false;
+    rt.setVisible(true);
+    return true;
   },
 
   actualizarCalles() {
@@ -148,7 +163,7 @@ export const PintarCiudad = {
     // MUCHO UNA por fotograma (cada una cuesta unos 35 ms: tres de golpe al
     // cruzar una esquina eran un tiron). Primero la que tiene la camara
     // encima, luego las demas.
-    const M = 560;
+    const M = 760;
     const x0 = Math.floor((v.x - M) / Z); const x1 = Math.floor((v.right + M) / Z);
     const y0 = Math.floor((v.y - M) / Z); const y1 = Math.floor((v.bottom + M) / Z);
     const clave = `${x0},${x1},${y0},${y1}`;
@@ -156,22 +171,29 @@ export const PintarCiudad = {
     this.callesEncendidas = clave;
     const faltan = [];
     for (let zy = y0; zy <= y1; zy++) {
-      for (let zx = x0; zx <= x1; zx++) if (!this.callesRT.has(`${zx},${zy}`)) faltan.push([zx, zy]);
+      for (let zx = x0; zx <= x1; zx++) {
+        const rt = this.callesRT.get(`${zx},${zy}`);
+        if (!rt || rt.porPintar.length) faltan.push([zx, zy]);
+      }
     }
     const cx = v.centerX / Z; const cy = v.centerY / Z;
     faltan.sort((a, b) => Math.hypot(a[0] + 0.5 - cx, a[1] + 0.5 - cy) - Math.hypot(b[0] + 0.5 - cx, b[1] + 0.5 - cy));
-    // al arrancar (o tras un salto largo, que deja la camara en un sitio sin
-    // nada horneado) se hacen las que se ven de una vez: ahi hay fundido
-    const deGolpe = !faltan.length ? 0 : faltan.filter(([zx, zy]) => {
-      const vx0 = Math.floor(v.x / Z); const vx1 = Math.floor(v.right / Z);
-      const vy0 = Math.floor(v.y / Z); const vy1 = Math.floor(v.bottom / Z);
-      return zx >= vx0 && zx <= vx1 && zy >= vy0 && zy <= vy1;
-    }).length;
-    const cuantas = deGolpe >= 2 ? deGolpe : 1;
-    for (const [zx, zy] of faltan.slice(0, cuantas)) {
-      this.callesRT.set(`${zx},${zy}`, this.hornearZonaCalle(zx, zy));
+    // lo que YA se ve se acaba en el acto (al arrancar o tras un salto largo,
+    // que hay fundido); lo demas, a ratitos de 2 ms antes de que entre en pantalla
+    const vx0 = Math.floor(v.x / Z); const vx1 = Math.floor(v.right / Z);
+    const vy0 = Math.floor(v.y / Z); const vy1 = Math.floor(v.bottom / Z);
+    let quedan = faltan.length;
+    let rato = 2;
+    for (const [zx, zy] of faltan) {
+      const seVe = zx >= vx0 && zx <= vx1 && zy >= vy0 && zy <= vy1;
+      if (!seVe && rato <= 0) break;
+      const k = `${zx},${zy}`;
+      if (!this.callesRT.has(k)) this.callesRT.set(k, this.empezarZonaCalle(zx, zy));
+      const t0 = performance.now();
+      if (this.seguirZonaCalle(this.callesRT.get(k), seVe ? Infinity : rato)) quedan--;
+      rato -= performance.now() - t0;
     }
-    this.callesCompletas = faltan.length <= cuantas;
+    this.callesCompletas = quedan === 0;
     // las que quedan a mas de una zona de lo que se ve, fuera
     for (const [k, rt] of this.callesRT) {
       const [zx, zy] = k.split(',').map(Number);

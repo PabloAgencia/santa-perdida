@@ -1,3 +1,4 @@
+import { montarRecorte } from '../core/Recorte.js';
 import { Tactil, TACTIL } from '../core/Tactil.js';
 import { SaltosSystem } from '../systems/SaltosSystem.js';
 import { TiempoSystem } from '../systems/TiempoSystem.js';
@@ -65,6 +66,7 @@ export class CityScene extends Phaser.Scene {
   }
 
   create() {
+    montarRecorte(this);   // solo se dibuja lo que se ve
     // CITY es la ciudad de antes (cuadricula); CIUDAD_GRANDE la nueva
     this.map = new CityMap(CIUDAD_GRANDE).generate();
     this.vehicles = [];

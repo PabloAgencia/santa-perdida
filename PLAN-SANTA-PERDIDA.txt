@@ -4121,3 +4121,15 @@ PENDIENTE (por orden; lo que dice "Pablo decide" no se arranca solo)
   policia, interiores, misiones (se pueden reusar los datos de missions.js),
   y modelos mejores. Es una prueba: el juego que se publica sigue siendo el
   cenital.
+
+======================================================================
+60 FPS EN EL MOVIL (19-dic-2026) — A MEDIAS, PUBLICADO EN v73   [OPUS]
+======================================================================
+Medidor: node herramientas/medir-movil.cjs 6 [perfil]   (procesador frenado x6)
+HECHO: src/core/Recorte.js (no dibuja lo que no se ve: de 874 a unas 130
+dibujadas; parado de 42 a 53-60 fps), costados del cuerpo guardados
+(Extremidades.js), calles horneadas a ratitos de 2 ms (PintarCiudad.js).
+FALTA: cruzando la ciudad sigue a unos 41 fps con tirones de 50-100 ms.
+Sospecha: los Graphics de edificios visibles se recalculan en cada cuadro
+(hornearlos como las calles). Despues: probar-escenas.cjs, probar-movil.cjs,
+subir VERSION y publicar.

@@ -20,6 +20,8 @@ const ANDANDO = 2.2;
 const CORRIENDO = 3.4;
 const GIRO_ADORNO = 0.12;
 
+const COSTADOS = new Map();
+
 export class Extremidades {
   // `base` es el prefijo de las texturas del cuerpo (ped-3, gang-roja,
   // officer, swat). De ahi se saca el color y lo ancho que es.
@@ -37,7 +39,10 @@ export class Extremidades {
 
     // los hombros van JUSTO POR FUERA de la silueta: por dentro el brazo
     // queda tapado por el cuerpo y no se ve nada (le paso al jugador)
-    const costados = costadosDelCuerpo(scene, `${base}-0`, ancho * 0.6);
+    // leer los pixeles del cuerpo es caro y sale siempre lo mismo: una vez por tipo
+    const ficha = `${base}|${ancho}`;
+    if (!COSTADOS.has(ficha)) COSTADOS.set(ficha, costadosDelCuerpo(scene, `${base}-0`, ancho * 0.6));
+    const costados = COSTADOS.get(ficha);
     this.hombroX = -2;
     this.arriba = costados.arriba + 0.6;
     this.abajo = costados.abajo + 0.6;
