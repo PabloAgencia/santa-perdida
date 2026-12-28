@@ -5,7 +5,7 @@ import { Cloud } from '../core/Cloud.js';
 import { Audio } from '../core/Audio.js';
 import { COLORS, SAVE } from '../config/balance.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // Pantalla de partidas: tres ranuras, cada una con lo suyo. Si hay cuenta,
 // tambien se ve cual de ellas esta guardada en la nube.

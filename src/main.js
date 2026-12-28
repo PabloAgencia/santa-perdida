@@ -24,7 +24,7 @@ import { RoboCasaScene } from './scenes/RoboCasaScene.js';
 // cargada antes de arrancar, los titulos salen con la de repuesto y ya no se
 // corrigen solos.
 try {
-  await document.fonts.load('64px Pricedown');
+  await document.fonts.load('64px Bungee');
   await document.fonts.load('64px Anton');
   await document.fonts.ready;
 } catch {

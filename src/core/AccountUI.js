@@ -24,7 +24,7 @@ const CSS = `
 }
 /* en un movil apaisado no hay alto: se aprieta y, si no cabe, se desliza */
 #cuenta-caja h2 {
-  font-family: Pricedown, Anton, Impact, sans-serif;
+  font-family: Bungee, Anton, Impact, sans-serif;
   font-size: 32px; font-weight: 400; letter-spacing: .04em;
   color: #e8b54a; margin-bottom: 4px;
 }
@@ -40,7 +40,7 @@ const CSS = `
 #cuenta-caja button {
   flex: 1; min-width: 120px; padding: 11px 10px;
   background: #1d232b; border: 1px solid #2f3742; color: #e6e1d4;
-  font-family: Pricedown, Anton, Impact, sans-serif; font-size: 17px;
+  font-family: Bungee, Anton, Impact, sans-serif; font-size: 17px;
   letter-spacing: .03em; cursor: pointer;
 }
 #cuenta-caja button:hover { border-color: #e8b54a; color: #e8b54a; }
@@ -55,7 +55,7 @@ const CSS = `
 #cuenta-caja .comparar div {
   flex: 1; background: #171b21; border: 1px solid #2a2f38; padding: 10px; font-size: 12px; line-height: 1.7;
 }
-#cuenta-caja .comparar b { color: #e8b54a; font-family: Pricedown, Anton, sans-serif; font-size: 15px; }
+#cuenta-caja .comparar b { color: #e8b54a; font-family: Bungee, Anton, sans-serif; font-size: 15px; }
 /* al final: si va antes que las normas generales, las pisan ellas */
 @media (max-height: 480px) {
   #cuenta-caja { width: min(96vw, 640px); padding: 8px 18px; }

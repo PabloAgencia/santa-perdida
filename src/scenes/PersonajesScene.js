@@ -4,7 +4,7 @@ import { PERSONAJES, COLOR_BANDA, NOMBRE_BANDA, sinTildes } from '../config/pers
 import { texturaRetrato } from '../world/retratos.js';
 import { CINEMATICAS } from '../config/cinematicas.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 const TEXTO = 'Georgia, "Times New Roman", serif';
 
 // LOS PERSONAJES (desde la pausa). Pablo: "dales nombres y personalidad...

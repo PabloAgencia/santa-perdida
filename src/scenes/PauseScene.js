@@ -6,7 +6,7 @@ import { Audio } from '../core/Audio.js';
 import { COLORS } from '../config/balance.js';
 import { EventBus, EVT } from '../core/EventBus.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // Menu de pausa. Se abre con ESC mientras juegas y sirve para guardar, empezar
 // de cero o volver al menu principal sin tener que recargar la pagina.

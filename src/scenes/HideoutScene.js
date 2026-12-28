@@ -8,9 +8,9 @@ import { ROPA } from '../config/aspecto.js';
 import { FACTIONS } from '../config/factions.js';
 import { FisicaInterior } from '../world/interior.js';
 
-// Pablo lo quiere todo en Pricedown, sin excepciones
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
-const TITULO = 'Pricedown, Anton, Impact, sans-serif';
+// Pablo lo quiere todo en Bungee, sin excepciones
+const FONT = 'Bungee, Anton, Impact, sans-serif';
+const TITULO = 'Bungee, Anton, Impact, sans-serif';
 
 // Interior del escondite: una habitacion pequeña con un punto de guardado,
 // al estilo de los pisos francos de GTA.

@@ -2,7 +2,7 @@ import { acercar } from '../core/Tactil.js';
 import { COLORS } from '../config/balance.js';
 import { Audio } from '../core/Audio.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 const COLOR_ETIQUETA = {
   'MUY BUENA': '#8fd694',

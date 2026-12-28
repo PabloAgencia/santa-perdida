@@ -47,7 +47,7 @@ export class GruaSystem {
     const x = this.base.px;
     const y = this.base.py - this.base.ph / 2 - 8;
     this.cartel = this.scene.add.text(x, y, `SE COMPRAN\n${nombres}`, {
-      fontFamily: 'Pricedown, Anton, Impact, sans-serif', fontSize: '12px',
+      fontFamily: 'Bungee, Anton, Impact, sans-serif', fontSize: '12px',
       color: '#f5f1e6', stroke: '#05060a', strokeThickness: 4, align: 'center',
     }).setOrigin(0.5, 1).setDepth(6.2);
     this.placa = this.scene.add.image(x, y - this.cartel.height / 2, 'px')

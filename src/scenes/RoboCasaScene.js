@@ -6,7 +6,7 @@ import { ROBO } from '../config/robos.js';
 import { texturaDelJugador } from '../world/personArt.js';
 import { FisicaInterior } from '../world/interior.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // UNA CASA POR DENTRO, DE NOCHE (los robos, config/robos.js).
 //

@@ -1,11 +1,11 @@
 // EL PANEL DE LOS CONTROLES, el mismo en el menu y en la pausa (estaba escrito
 // dos veces). Va en DOS COLUMNAS de verdad: alineandolo con espacios salia
-// torcido, porque en Pricedown cada letra mide distinto.
+// torcido, porque en Bungee cada letra mide distinto.
 import { COLORS } from '../config/balance.js';
 import { TACTIL } from './Tactil.js';
 import { CONTROLES_TACTIL } from './textosTactil.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 const CONTROLES_TECLADO = [
   ['WASD / FLECHAS', 'moverte y conducir'],

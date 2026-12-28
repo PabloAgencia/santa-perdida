@@ -8,7 +8,7 @@ import { NEGOCIOS, claveNegocio } from '../config/negocios.js';
 import { VEHICLE_KEYS } from '../config/vehicles.js';
 import { TOTAL_MEDALLAS } from '../systems/ColeccionablesSystem.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // A partir de aqui las entregas (que son infinitas, sin tope natural)
 // cuentan el 100% para el progreso. Numero a ojo, se ajusta sin tocar nada

@@ -6,7 +6,7 @@ import { COLORS, PLAYER } from '../config/balance.js';
 import { texturaDelJugador } from '../world/personArt.js';
 import { FisicaInterior } from '../world/interior.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // EL TERCIOPELO POR DENTRO (HISTORIA-SANTA-PERDIDA.txt, "EL BAJO MUNDO").
 // La entrada ya se ha pagado en la puerta (CityScene.usarLocalCerca). Aqui

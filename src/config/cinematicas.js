@@ -12,7 +12,7 @@
 // por codigo. Si un plano no trae fondo, se queda el del anterior.
 //
 // LOS TEXTOS LLEVAN TILDES: el dialogo va en una fuente que las tiene
-// (Georgia). Los `titulo` van en Pricedown, que NO las tiene: ahi, sin.
+// (Georgia). Los `titulo` van en Bungee, que NO las tiene: ahi, sin.
 //
 // COHERENCIA (pedido de Pablo, 4-oct: "que siga un hilo, los personajes, la
 // historia de cada uno y su personalidad"). Todo sale de

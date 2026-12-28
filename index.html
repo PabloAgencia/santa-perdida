@@ -16,15 +16,15 @@
 <link rel="apple-touch-icon" href="iconos/icono-192.png">
 <style>
   /* Empotradas en el proyecto: el juego tiene que funcionar sin internet.
-     Pricedown es de Ray Larabie, no de Rockstar. Anton queda de repuesto. */
+     Bungee (David Jonathan Ross), licencia libre SIL OFL: fonts/bungee-OFL.txt.
+     Anton queda de repuesto. */
   @font-face {
-    font-family: 'Pricedown';
-    /* pricedown-limpia.otf = la misma fuente SIN ligaduras ni kerning: con ellos
-       la L, M, N, Q, R y otras sacaban un rabo largo que se enlazaba con la
-       letra siguiente. Hecha con fontTools a partir de pricedown.otf. */
-    src: url('fonts/pricedown-limpia.otf?v=2') format('opentype');
+    font-family: 'Bungee';
+    src: url('fonts/bungee.ttf') format('truetype');
     font-weight: 400;
     font-display: block;
+    /* es mucho mas ancha que la anterior: asi los textos siguen cabiendo */
+    size-adjust: 76%;
   }
   @font-face {
     font-family: 'Anton';
@@ -55,7 +55,7 @@
     z-index: 10;
   }
   #boot h1 {
-    font-family: Pricedown, Anton, Impact, sans-serif;
+    font-family: Bungee, Anton, Impact, sans-serif;
     font-size: clamp(34px, 8vw, 78px);
     letter-spacing: .16em;
     font-weight: 400;

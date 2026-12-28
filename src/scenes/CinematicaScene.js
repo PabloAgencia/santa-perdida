@@ -5,7 +5,7 @@ import { GameState } from '../core/GameState.js';
 import { texturaRetrato } from '../world/retratos.js';
 import { cumpleTodas } from '../core/condiciones.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 const TEXTO = 'Georgia, "Times New Roman", serif';
 
 // LAS CINEMATICAS (config/cinematicas.js): el prologo y lo que te cuentan

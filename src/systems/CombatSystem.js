@@ -280,7 +280,7 @@ export class CombatSystem {
     const COLORES = ['#e6e1d4', '#f2d06b', '#e8b54a', '#e8834a', '#d9584a'];
     const color = COLORES[Math.min(this.combo - 2, COLORES.length - 1)];
     const texto = this.scene.add.text(player.x, player.y - 30, `x${this.combo}`, {
-      fontFamily: 'Pricedown, Anton, Impact, sans-serif',
+      fontFamily: 'Bungee, Anton, Impact, sans-serif',
       stroke: '#05060a', strokeThickness: 4,
       fontSize: `${Math.min(18 + this.combo * 2, 34)}px`,
       color,

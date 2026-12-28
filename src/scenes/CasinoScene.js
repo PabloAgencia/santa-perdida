@@ -12,7 +12,7 @@ import { VideoPoker } from '../casino/poker.js';
 import { Caballos } from '../casino/caballos.js';
 import { Tragaperras } from '../casino/tragaperras.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // EL CASINO FORTUNA POR DENTRO (APUNTES H2). Antes el casino era solo un
 // negocio que se compraba en la acera: no habia ni un juego. Ahora se entra

@@ -6,8 +6,8 @@ import { VEHICLE_KEYS, VEHICLES } from '../config/vehicles.js';
 import { texturaDelJugador } from '../world/personArt.js';
 import { FisicaInterior } from '../world/interior.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
-const TITULO = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
+const TITULO = 'Bungee, Anton, Impact, sans-serif';
 
 // EL CONCESIONARIO POR DENTRO. Antes esto eran seis coches aparcados en la
 // acera; ahora es un salon con la gama entera, como pidio Pablo: se entra

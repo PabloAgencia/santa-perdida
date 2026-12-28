@@ -6,9 +6,9 @@ import { EventBus, EVT } from '../core/EventBus.js';
 import { GameState } from '../core/GameState.js';
 import { COLORS, TILE, BUSCA_MAXIMA } from '../config/balance.js';
 
-// Pablo lo quiere todo en Pricedown, sin excepciones
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
-const TITULO = 'Pricedown, Anton, Impact, sans-serif';
+// Pablo lo quiere todo en Bungee, sin excepciones
+const FONT = 'Bungee, Anton, Impact, sans-serif';
+const TITULO = 'Bungee, Anton, Impact, sans-serif';
 
 const ZOOM_MOVIL = 1.35;
 

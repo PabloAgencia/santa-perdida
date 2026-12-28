@@ -7,9 +7,9 @@ import { Audio } from '../core/Audio.js';
 import { COLORS } from '../config/balance.js';
 import { VERSION } from '../config/version.js';
 
-// Pablo lo quiere todo en Pricedown, sin excepciones
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
-const TITULO = 'Pricedown, Anton, Impact, sans-serif';
+// Pablo lo quiere todo en Bungee, sin excepciones
+const FONT = 'Bungee, Anton, Impact, sans-serif';
+const TITULO = 'Bungee, Anton, Impact, sans-serif';
 
 export class MenuScene extends Phaser.Scene {
   constructor() {
@@ -111,7 +111,7 @@ export class MenuScene extends Phaser.Scene {
         })
     );
 
-    // Triangulo dibujado, no el caracter '>'. Pricedown no trae el triangulo
+    // Triangulo dibujado, no el caracter '>'. Bungee no trae el triangulo
     // relleno (el navegador lo sacaria de otra fuente y desentona), y un '>'
     // al lado de letras tan gordas se queda en nada.
     this.cursor = this.add.triangle(0, 0, 0, 0, 0, 20, 17, 10, 0xe8b54a)

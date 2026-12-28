@@ -5,7 +5,7 @@
 export const CSS_TACTIL = `
 #tactil { position: fixed; inset: 0; z-index: 20; pointer-events: none; touch-action: none;
   --izq: env(safe-area-inset-left, 0px); --der: env(safe-area-inset-right, 0px); --aba: env(safe-area-inset-bottom, 0px);
-  font-family: Pricedown, Anton, Impact, sans-serif; -webkit-user-select: none; user-select: none;
+  font-family: Bungee, Anton, Impact, sans-serif; -webkit-user-select: none; user-select: none;
   -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #tactil * { touch-action: none; }
 #tactil .zona { position: absolute; left: 0; bottom: 0; width: 46%; height: 62%; pointer-events: auto; }
@@ -55,7 +55,7 @@ export const CSS_TACTIL = `
 #tactil .menu button { height: max(48px, calc(15*var(--u))); }
 #girar { position: fixed; inset: 0; z-index: 40; background: #07080a; color: #e8b54a; display: none;
   place-content: center; justify-items: center; gap: 46px; text-align: center; padding: 0 24px;
-  font-family: Pricedown, Anton, Impact, sans-serif; font-size: 30px; }
+  font-family: Bungee, Anton, Impact, sans-serif; font-size: 30px; }
 #girar.si { display: grid; }
 #girar i { width: 64px; height: 112px; border: 5px solid #e8b54a; border-radius: 12px; animation: girar 2.2s ease-in-out infinite; }
 @keyframes girar { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }

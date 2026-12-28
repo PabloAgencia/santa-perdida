@@ -7,7 +7,7 @@ import {
   factorDispersion, factorCadencia, nivelHabilidad,
 } from '../config/weapons.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // EL CAMPO DE TIRO de la armeria (IDEAS-3, punto 2). Se llega desde el
 // mostrador, se paga la ronda y se dispara a dianas que salen y se esconden.

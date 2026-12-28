@@ -12,8 +12,8 @@ import { Audio } from '../core/Audio.js';
 // incluida), asi que salir a mitad de una mano nunca regala ni quita nada
 // raro: lo apostado ya no esta en el bolsillo.
 
-export const FONT = 'Pricedown, Anton, Impact, sans-serif';
-// los palos de la baraja no estan en Pricedown
+export const FONT = 'Bungee, Anton, Impact, sans-serif';
+// los palos de la baraja no estan en Bungee
 export const FONT_PALOS = 'Arial, Helvetica, sans-serif';
 export const ORO = 0xd4af37;
 export const PROFUNDIDAD = 5000;

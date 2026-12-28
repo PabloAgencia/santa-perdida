@@ -4,7 +4,7 @@ import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
 import { FACTIONS } from '../config/factions.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // El mapa entero, el que se abre con M. La ciudad se queda congelada detras.
 // Aqui no hay zoom ni scroll: de un vistazo tienes que saber donde estas, por

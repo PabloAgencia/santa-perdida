@@ -5,7 +5,7 @@ import { COLORS, PLAYER, GIMNASIO } from '../config/balance.js';
 import { texturaDelJugador } from '../world/personArt.js';
 import { FisicaInterior } from '../world/interior.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // EL GIMNASIO POR DENTRO (SISTEMA-PERSONAJE.txt, punto 4). La cuota ya se ha
 // pagado en la puerta. Tres maquinas, cada una un minijuego de 15 segundos:

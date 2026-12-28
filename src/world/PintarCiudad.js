@@ -726,7 +726,7 @@ export const PintarCiudad = {
           .setDepth(-1040);
         this.add
           .text(b.px, b.py, 'ESCONDITE', {
-            fontFamily: 'Pricedown, Anton, sans-serif', stroke: '#05060a', strokeThickness: 2,
+            fontFamily: 'Bungee, Anton, sans-serif', stroke: '#05060a', strokeThickness: 2,
             fontSize: '13px',
             color: '#e8c9a0',
           })
@@ -1011,7 +1011,7 @@ export const PintarCiudad = {
         // el letrero grande de la "P"
         block(L.px, L.py - L.ph / 2 - 20, 40, 40, 0x1a2a4a, -1206);
         this.add.text(L.px, L.py - L.ph / 2 - 20, 'P', {
-          fontFamily: 'Pricedown, Anton, Impact, sans-serif', fontSize: '28px', color: '#f2efe6',
+          fontFamily: 'Bungee, Anton, Impact, sans-serif', fontSize: '28px', color: '#f2efe6',
         }).setOrigin(0.5).setDepth(-1205);
       } else if (L.type === 'poligono') {
         block(L.px, L.py, L.pw, L.ph, 0x3a3a35, -1215);   // el patio, tierra y asfalto
@@ -1137,7 +1137,7 @@ export const PintarCiudad = {
 
       this.add
         .text(L.px, L.py + L.ph / 2 + 22, L.label.toUpperCase(), {
-          fontFamily: 'Pricedown, Anton, sans-serif', stroke: '#05060a', strokeThickness: 2,
+          fontFamily: 'Bungee, Anton, sans-serif', stroke: '#05060a', strokeThickness: 2,
           fontSize: '15px',
           color: '#b9b2a0',
         })

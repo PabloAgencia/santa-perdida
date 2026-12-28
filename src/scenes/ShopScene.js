@@ -7,7 +7,7 @@ import { ARMAS } from '../config/weapons.js';
 import { texturaDelJugador } from '../world/personArt.js';
 import { TIRO, armasDeTiro } from './TiroScene.js';
 
-const FONT = 'Pricedown, Anton, Impact, sans-serif';
+const FONT = 'Bungee, Anton, Impact, sans-serif';
 
 // El chaleco no es un arma, pero se compra en el mismo sitio y es lo que
 // cambia mas la pelea: con 100 de blindaje aguantas el doble.

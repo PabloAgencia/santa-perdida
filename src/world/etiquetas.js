@@ -12,7 +12,7 @@
 // propio de cada sitio no se pierde: se queda en una rayita fina debajo.
 export function etiquetaFlotante(scene, x, y, texto, color, tam = 13) {
   const t = scene.add.text(x, y, texto, {
-    fontFamily: 'Pricedown, Anton, Impact, sans-serif',
+    fontFamily: 'Bungee, Anton, Impact, sans-serif',
     fontSize: `${tam}px`,
     color: '#f5f1e6',
     align: 'center',
