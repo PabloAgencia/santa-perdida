@@ -168,8 +168,10 @@ export class PauseScene extends Phaser.Scene {
     if (this.panel) {
       this.panel.destroy();
       this.panel = null;
+      this.items.forEach((t) => t.setVisible(true));
       return;
     }
+    this.items.forEach((t) => t.setVisible(false));
     const w = this.scale.width;
     const h = this.scale.height;
     const a = GameState.atributos;
@@ -231,8 +233,10 @@ export class PauseScene extends Phaser.Scene {
     if (this.panel) {
       this.panel.destroy();
       this.panel = null;
+      this.items.forEach((t) => t.setVisible(true));
       return;
     }
+    this.items.forEach((t) => t.setVisible(false));
     this.panel = panelControles(this, () => this.controles());
   }
 

@@ -36,6 +36,10 @@ export class MissionSystem {
     this.escena = new EscenaMision(scene, map);
     this.reintento = null;
     this.crearDadores();
+
+    // un cierre que se quedo a medias (se salio del juego justo al cumplir)
+    const pendiente = MISSIONS.find((m) => m.id === GameState.flags.cierrePendiente);
+    if (pendiente) this.lanzarCierre(pendiente, 2500);
   }
 
   // ---------- quien da las misiones ----------
@@ -542,31 +546,37 @@ export class MissionSystem {
     this.refrescarDadores();
 
     // EL CIERRE (CINEMATICAS['<id>:fin']): lo que pasa justo despues, con su
-    // golpe de efecto o su eleccion. Sale un momento despues del cartel de
-    // "MISION CUMPLIDA" y la partida se guarda al acabar, que una decision
-    // no se pierda por cerrar el juego.
-    const cierre = CINEMATICAS[`${def.id}:fin`];
-    if (cierre && this.scene.verCinematica) {
-      this.hablando = true;
-      this.scene.time.delayedCall(2200, () => {
-        this.scene.verCinematica(cierre, () => {
-          // el final de la historia: el epilogo comun, que cambia segun el
-          // camino y quien haya muerto (CINEMATICAS.epilogo)
-          if (def.epilogo && CINEMATICAS.epilogo) {
-            GameState.flags.historiaAcabada = true;
-            this.scene.verCinematica(CINEMATICAS.epilogo, () => {
-              this.hablando = false;
-              this.refrescarDadores();
-              SaveSystem.save();
-            });
-            return;
-          }
-          this.hablando = false;
-          this.refrescarDadores();
-          SaveSystem.save();
-        });
-      });
+    // golpe de efecto o su eleccion. Se apunta como pendiente y se guarda YA,
+    // para que salir en ese momento no se coma una decision de la historia.
+    if (CINEMATICAS[`${def.id}:fin`]) {
+      GameState.flags.cierrePendiente = def.id;
+      SaveSystem.save();
+      this.lanzarCierre(def, 2200);
     }
+  }
+
+  lanzarCierre(def, espera) {
+    const cierre = CINEMATICAS[`${def.id}:fin`];
+    if (!cierre || !this.scene.verCinematica) return;
+    this.hablando = true;
+    const terminar = () => {
+      delete GameState.flags.cierrePendiente;
+      this.hablando = false;
+      this.refrescarDadores();
+      SaveSystem.save();
+    };
+    this.scene.time.delayedCall(espera, () => {
+      this.scene.verCinematica(cierre, () => {
+        // el final de la historia: el epilogo comun, que cambia segun el
+        // camino y quien haya muerto (CINEMATICAS.epilogo)
+        if (def.epilogo && CINEMATICAS.epilogo) {
+          GameState.flags.historiaAcabada = true;
+          this.scene.verCinematica(CINEMATICAS.epilogo, terminar);
+          return;
+        }
+        terminar();
+      });
+    });
   }
 
   fallar(motivo) {
@@ -585,7 +595,11 @@ export class MissionSystem {
     this.activa = null;
     this.objetivo = null;
 
-    if (FACTIONS[def.faccion]) GameState.changeFaction(def.faccion, -4);
+    // fallar resta, pero nunca tanto como para que la banda retire el encargo
+    if (FACTIONS[def.faccion]) {
+      const margen = GameState.factionRep(def.faccion) - (def.minRep ?? -100);
+      GameState.changeFaction(def.faccion, -Math.min(4, Math.max(0, margen)));
+    }
     EventBus.emit(EVT.BIG_MESSAGE, {
       title: 'MISION FALLIDA',
       subtitle: `${motivo}  ·  R para reintentar`,

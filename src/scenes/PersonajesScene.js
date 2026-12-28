@@ -84,19 +84,16 @@ export class PersonajesScene extends Phaser.Scene {
   pintarLista() {
     this.filas = this.lista.map((id, i) => {
       const p = PERSONAJES[id];
-      const y = 130 + i * 40;
-      const fondo = this.add.image(170, y, 'px').setDisplaySize(260, 34).setTint(0x12161b)
+      const y = 128 + i * Math.min(40, 580 / this.lista.length);
+      const fondo = this.add.image(170, y, 'px').setDisplaySize(260, 27).setTint(0x12161b)
         .setInteractive({ useHandCursor: true })
         .on('pointerdown', () => this.elegir(i))
         .on('pointerover', () => { if (this.indice !== i) this.elegir(i); });
-      const raya = this.add.image(44, y, 'px').setDisplaySize(5, 30).setTint(COLOR_BANDA[p.banda] || 0x8a8578);
-      const mote = this.add.text(58, y - 8, sinTildes(p.alias).toUpperCase(), {
+      const raya = this.add.image(44, y, 'px').setDisplaySize(5, 23).setTint(COLOR_BANDA[p.banda] || 0x8a8578);
+      const mote = this.add.text(58, y, sinTildes(p.alias).toUpperCase(), {
         fontFamily: FONT, fontSize: '16px', color: '#f2efe6', stroke: '#05060a', strokeThickness: 2,
       }).setOrigin(0, 0.5);
-      const nombre = this.add.text(58, y + 9, p.nombre, {
-        fontFamily: TEXTO, fontStyle: 'italic', fontSize: '12px', color: '#a49c8a',
-      }).setOrigin(0, 0.5);
-      return { fondo, raya, mote, nombre };
+      return { fondo, raya, mote };
     });
   }
 

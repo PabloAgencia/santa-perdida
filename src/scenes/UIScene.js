@@ -171,7 +171,15 @@ export class UIScene extends Phaser.Scene {
     this.onHud = (d) => this.updateHud(d);
     this.onMoney = (d) => this.setMoney(d.money);
     this.onNotify = (n) => this.notify(n);
-    this.onBig = (m) => this.showBigMessage(m);
+    this.onBig = (m) => {
+      // muerto o detenido: fuera la radio y los avisos, que se cruzaban
+      if (m.title === 'ESTAS MUERTO' || m.title === 'TE HAN DETENIDO') {
+        this.tweens.killTweensOf(this.radioCaja);
+        this.radioCaja.setAlpha(0);
+        for (const n of this.notices.splice(0)) { this.tweens.killTweensOf(n); n.destroy(); }
+      }
+      this.showBigMessage(m);
+    };
     EventBus.on(EVT.HUD_TICK, this.onHud);
     EventBus.on(EVT.MONEY_CHANGED, this.onMoney);
     EventBus.on(EVT.NOTIFY, this.onNotify);
@@ -438,10 +446,10 @@ export class UIScene extends Phaser.Scene {
 
     // aviso de "E para...", encima del mapa de la esquina
     // (en el movil abajo en el centro y mas grande: el boton ACCION se enciende)
-    this.accionTexto = this.add.text(TACTIL ? w / 2 : 16, TACTIL ? h - 104 : h - 26, '', {
-      fontFamily: FONT, stroke: '#05060a', strokeThickness: 3, fontSize: TACTIL ? '18px' : '15px',
+    this.accionTexto = this.add.text(w / 2, TACTIL ? h - 104 : h - 18, '', {
+      fontFamily: FONT, stroke: '#05060a', strokeThickness: 3, fontSize: TACTIL ? '20px' : '18px',
       color: COLORS.objective,
-    }).setOrigin(TACTIL ? 0.5 : 0, 1);
+    }).setOrigin(0.5, 1);
   }
   // coordenadas dentro del contenedor del mapa, no de la pantalla
   toMinimap(x, y) {
@@ -699,9 +707,7 @@ export class UIScene extends Phaser.Scene {
         : d.guerraCerca ? `E para desafiar a ${d.guerraCerca}`
         : d.concesionarioCerca ? 'E para entrar en el concesionario'
         : d.maquinaCerca ? 'E para comprar algo de comer'
-        : d.pasandoElRato ? 'Un buen rato...'
-        : d.sitioPrivadoCerca ? 'E para parar aqui'
-        : d.trabajadoraCerca ? `E: "¿Quieres pasar un buen rato?" · ${d.trabajadoraCerca.precio} €` : ''
+        : ''
     );
     if (d.arma) {
       this.armaIcono.setTexture(`icono-${d.arma.clave}`).setVisible(true);
@@ -780,7 +786,7 @@ export class UIScene extends Phaser.Scene {
   // el mapa ocupa la esquina de abajo y el marcador toda la derecha.
   layoutNotices() {
     this.notices.forEach((label, i) => {
-      label.setPosition(16, (TACTIL ? 210 : 44) + i * 24);
+      label.setPosition(16, (TACTIL ? 222 : 64) + i * 24);
     });
   }
 }

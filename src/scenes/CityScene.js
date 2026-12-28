@@ -20,7 +20,6 @@ import { FactionSystem } from '../systems/FactionSystem.js';
 import { MissionSystem } from '../systems/MissionSystem.js';
 import { PickupSystem } from '../systems/PickupSystem.js';
 import { ColeccionablesSystem } from '../systems/ColeccionablesSystem.js';
-import { BajoMundoSystem, PRECIO_BUEN_RATO } from '../systems/BajoMundoSystem.js';
 import { ShopSystem } from '../systems/ShopSystem.js';
 import { PisoSystem } from '../systems/PisoSystem.js';
 import { LocalSystem } from '../systems/LocalSystem.js';
@@ -67,6 +66,13 @@ export class CityScene extends Phaser.Scene {
 
   create() {
     montarRecorte(this);   // solo se dibuja lo que se ve
+    // la escena se REUTILIZA al volver del menu: todo lo que se crea "solo si
+    // no existe" hay que olvidarlo, o apunta a capas ya destruidas y se cuelga
+    this.capas = this.capasObj = this.callesG = this.callesRT = null;
+    this.techosPorBarrio = this.techosPuestos = this.callesEncendidas = null;
+    this.callesCompletas = false;
+    this.enTaller = false;
+    this.entrando = false;
     // CITY es la ciudad de antes (cuadricula); CIUDAD_GRANDE la nueva
     this.map = new CityMap(CIUDAD_GRANDE).generate();
     this.vehicles = [];
@@ -84,6 +90,19 @@ export class CityScene extends Phaser.Scene {
     this.drawLandmarks();
 
     const loaded = SaveSystem.load();
+    this.guiaInicial();
+
+    const guardarAlSalir = (e) => {
+      if (e.type === 'visibilitychange' && !document.hidden) return;
+      if (this.respawning || !this.player || this.player.ragdoll) return;
+      SaveSystem.save();
+    };
+    document.addEventListener('visibilitychange', guardarAlSalir);
+    window.addEventListener('pagehide', guardarAlSalir);
+    this.events.once('shutdown', () => {
+      document.removeEventListener('visibilitychange', guardarAlSalir);
+      window.removeEventListener('pagehide', guardarAlSalir);
+    });
 
     this.player = new Player(this, this.map, 0, 0);
     this.jobs = new JobSystem(this, this.map);
@@ -97,7 +116,6 @@ export class CityScene extends Phaser.Scene {
     this.missions = new MissionSystem(this, this.map, this.net);
     this.pickups = new PickupSystem(this, this.map);
     this.coleccionables = new ColeccionablesSystem(this, this.map);
-    this.bajoMundo = new BajoMundoSystem(this, this.map);
 
     // Los que "son tuyos" y tienen que salir SIEMPRE en el mismo edificio
     // entre cargas (piso, negocio, guerra de territorio) van primero, y cada
@@ -173,6 +191,7 @@ export class CityScene extends Phaser.Scene {
 
     if (loaded && GameState.vehicles.length > 0) {
       for (const v of GameState.vehicles) {
+        if (v.hp <= 0) continue;
         // F4: una partida guardada con el mapa de antes podia dejar el coche
         // dentro de una pared (el mapa ha cambiado varias veces): se le busca
         // sitio libre en la calle mas cercana
@@ -512,8 +531,16 @@ export class CityScene extends Phaser.Scene {
     // aparcados por LocalSystem (ambulancia, patrulla de la comisaria)
     // tampoco, que ese sistema los recrea siempre igual al cargar (si se
     // guardaran, se duplicarian cada carga)
-    GameState.vehicles = this.vehicles
-      .filter((v) => !v.ai && !v.deLocal)
+    // Fuera la chatarra (explotaba otra vez al cargar) y los coches de las
+    // escenas y misiones. De los abandonados, solo los de al lado.
+    const conducido = this.drivingVehicle;
+    const validos = this.vehicles.filter((v) => v === conducido ||
+      (!v.ai && !v.deLocal && !v.deEscena && !v.esBlanco && !v.deCarrera && !v.quemado && v.hp > 0));
+    const lejania = (v) => Phaser.Math.Distance.Between(v.x, v.y, this.player.x, this.player.y);
+    const cerca = new Set(validos.filter((v) => !v.deTuyo && v !== conducido)
+      .sort((a, b) => lejania(a) - lejania(b)).slice(0, 14));
+    GameState.vehicles = validos
+      .filter((v) => v === conducido || v.deTuyo || cerca.has(v))
       .map((v) => v.serialize());
   }
 
@@ -524,7 +551,7 @@ export class CityScene extends Phaser.Scene {
     let bestDist = PLAYER.enterRange;
     for (const v of this.vehicles) {
       // un chasis quemado no se conduce: es chatarra en mitad de la calle
-      if (v.quemado) continue;
+      if (v.quemado || v.esBlanco || v.deCarrera) continue;
       const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, v.x, v.y);
       if (d < bestDist) {
         bestDist = d;
@@ -633,9 +660,6 @@ export class CityScene extends Phaser.Scene {
   exitVehicle() {
     const v = this.drivingVehicle;
     if (!v) return;
-    // si te bajas con la pasajera del bajo mundo a medio camino, se acabo:
-    // no se queda esperando en un coche sin nadie al volante
-    this.bajoMundo.cancelar();
     const spot = v.findExitSpot();
     v.occupied = false;
     v.encendido = false;
@@ -687,8 +711,7 @@ export class CityScene extends Phaser.Scene {
         if (
           !this.robos.usar() &&
           !this.entrarEnPisoCerca() && !this.entregarEnGruaCerca() &&
-          !this.venderEnDesguaceCerca() && !this.empezarCarreraCerca() &&
-          !this.pasarBuenRatoCerca()
+          !this.venderEnDesguaceCerca() && !this.empezarCarreraCerca()
         ) this.exitVehicle();
       } else if (
         // el robo va primero: con algo en brazos el E solo sirve para la furgoneta
@@ -716,8 +739,10 @@ export class CityScene extends Phaser.Scene {
     }
 
     if (Phaser.Input.Keyboard.JustDown(k.save)) {
-      SaveSystem.save();
-      EventBus.emit(EVT.NOTIFY, { text: 'Partida guardada', tone: 'dim' });
+      const ok = SaveSystem.save();
+      EventBus.emit(EVT.NOTIFY, ok
+        ? { text: 'Partida guardada', tone: 'dim' }
+        : { text: 'No se puede guardar en este navegador', tone: 'danger' });
     }
 
     // ---- pelea ----
@@ -819,7 +844,6 @@ export class CityScene extends Phaser.Scene {
     this.checkPlayerHarm(dt);
     this.pickups.update(dt, this.player, !!this.drivingVehicle);
     this.coleccionables.update(this.player, !!this.drivingVehicle);
-    this.bajoMundo.update(dt, this.drivingVehicle);
     this.shops.update(this.player, !!this.drivingVehicle);
     this.pisos.update(this.player, !!this.drivingVehicle);
     this.locales.update(this.player, !!this.drivingVehicle);
@@ -1184,6 +1208,7 @@ export class CityScene extends Phaser.Scene {
   // del coche, en el taller) y LocalSystem resuelve que pasa. La comisaria
   // no tiene accion (accion: 'ninguna'), asi que no consume el E.
   usarLocalCerca() {
+    if (this.entrando) return true;
     const local = this.locales && this.locales.cerca;
     if (!local || local.cfg.accion === 'ninguna') return false;
 
@@ -1341,39 +1366,6 @@ export class CityScene extends Phaser.Scene {
     return true;
   }
 
-  // "PASAR UN BUEN RATO" (BajoMundoSystem, HISTORIA-SANTA-PERDIDA.txt): dos
-  // pasos, como pidio Pablo. Primero se recoge en la calle (sube al coche,
-  // no se ve nada raro, solo desaparece de la acera); despues hay que
-  // llevarla a uno de los sitios privados marcados en la ciudad, y alli es
-  // donde se cobra de verdad, poco a poco mientras pasan los segundos
-  // (`BajoMundoSystem.tickSesion`). Con la policia detras no vale ninguno de
-  // los dos pasos.
-  pasarBuenRatoCerca() {
-    if (this.bajoMundo.sesion) return true;   // ya en marcha, el E no hace nada mas
-
-    if (this.bajoMundo.sitioCerca) {
-      if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'No hay tiempo para eso ahora', tone: 'danger' });
-        return true;
-      }
-      const resultado = this.bajoMundo.empezar();
-      if (resultado) EventBus.emit(EVT.NOTIFY, { text: resultado.texto, tone: resultado.tono });
-      return true;
-    }
-
-    if (this.bajoMundo.cerca) {
-      if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'No hay tiempo para eso ahora', tone: 'danger' });
-        return true;
-      }
-      const resultado = this.bajoMundo.recoger();
-      if (resultado) EventBus.emit(EVT.NOTIFY, { text: resultado.texto, tone: resultado.tono });
-      return true;
-    }
-
-    return false;
-  }
-
   // el mapa entero: se congela la ciudad y se abre encima, como la pausa
   abrirMapa() {
     this.captureState();
@@ -1402,6 +1394,7 @@ export class CityScene extends Phaser.Scene {
 
   // menu de pausa: la ciudad se congela y se abre por encima
   abrirPausa() {
+    if (this.respawning) return;
     this.captureState();
     Audio.engine(false, 0, false);
     Audio.skid(0);
@@ -1605,18 +1598,24 @@ export class CityScene extends Phaser.Scene {
     if (!puerta) return;
     const b = puerta.edificio;
     const lado = b ? Math.atan2(puerta.y - b.py, puerta.x - b.px) : 0;
-    const x = puerta.x + Math.cos(lado) * 46;
-    const y = puerta.y + Math.sin(lado) * 46;
-
-    if (
-      this.map.isSolidBox(x, y, 34, 34) ||
-      this.vehicles.some((v) => Phaser.Math.Distance.Between(v.x, v.y, x, y) < 70)
-    ) {
-      EventBus.emit(EVT.NOTIFY, {
-        text: 'La puerta esta ocupada, aparta algo y prueba otra vez', tone: 'danger',
-      });
-      return;
+    // ya esta pagado: hay que entregarlo si o si. Primero en la puerta, luego
+    // alrededor, y en ultimo caso en la calle libre mas cercana
+    const libre = (px, py) => !this.map.isSolidBox(px, py, 34, 34) &&
+      !this.vehicles.some((v) => Phaser.Math.Distance.Between(v.x, v.y, px, py) < 70);
+    let sitio = null;
+    for (const r of [46, 90, 140, 200]) {
+      for (const giro of [0, 0.6, -0.6, 1.2, -1.2, Math.PI / 2, -Math.PI / 2]) {
+        const px = puerta.x + Math.cos(lado + giro) * r;
+        const py = puerta.y + Math.sin(lado + giro) * r;
+        if (libre(px, py)) { sitio = { x: px, y: py }; break; }
+      }
+      if (sitio) break;
     }
+    if (!sitio) {
+      const d = (s) => Phaser.Math.Distance.Between(s.x, s.y, puerta.x, puerta.y);
+      sitio = this.map.roadSpots.filter((s) => libre(s.x, s.y)).sort((a, b) => d(a) - d(b))[0] || puerta;
+    }
+    const { x, y } = sitio;
     const v = new Vehicle(this, this.map, compra.tipo, x, y, lado + Math.PI / 2, {
       color: compra.color, deTuyo: true,
     });
@@ -1632,12 +1631,14 @@ export class CityScene extends Phaser.Scene {
     Audio.engine(false, 0, false);
     Audio.skid(0);
     this.captureState();
+    this.entrando = true;
     this.cameras.main.fadeOut(360, 0, 0, 0);
     this.time.delayedCall(380, () => {
       this.scene.pause();
       this.scene.setVisible(false);
       this.scene.pause('UIScene');
       this.scene.setVisible(false, 'UIScene');
+      this.entrando = false;
       this.scene.launch(sceneKey, datos);
       this.cameras.main.fadeIn(1, 0, 0, 0);
     });
@@ -1706,7 +1707,26 @@ export class CityScene extends Phaser.Scene {
     if (this.justiciero.disponible(this.drivingVehicle)) {
       return { objective: this.justiciero.objectiveText(), remaining: null, target: null };
     }
+    // QUIEN EMPIEZA: sin ninguna mision hecha, la flecha le lleva al primer
+    // contacto en vez de soltarle en la ciudad con un "busca un encargo"
+    if (!this.jobs.job && !Object.keys(GameState.flags.misiones || {}).length) {
+      const lejos = (d) => Phaser.Math.Distance.Between(d.x, d.y, this.player.x, this.player.y);
+      const d = [...this.missions.dadores].sort((a, b) => lejos(a) - lejos(b))[0];
+      if (d) return { objective: 'Sigue la flecha: tu primer encargo', remaining: null, target: d };
+    }
     return { objective: this.jobs.objectiveText(), remaining: this.jobs.remainingTime(), target: this.jobs.target };
+  }
+
+  // lo basico, una sola vez por partida
+  guiaInicial() {
+    if (GameState.flags.guiaVista || Object.keys(GameState.flags.misiones || {}).length) return;
+    const pasos = TACTIL
+      ? ['Pulgar izquierdo para andar', 'ACCION para subir a un coche y hablar', 'Entra en el haz de luz para aceptar trabajos']
+      : ['WASD para andar, SHIFT para correr', 'E para subir a un coche y hablar', 'M abre el mapa, ESC la pausa'];
+    pasos.forEach((text, i) => this.time.delayedCall(1500 + i * 3200, () => {
+      GameState.flags.guiaVista = true;
+      EventBus.emit(EVT.NOTIFY, { text, tone: 'objective' });
+    }));
   }
 
   // el aviso de reserva y el de deposito vacio, una vez por tramo
@@ -1799,9 +1819,6 @@ export class CityScene extends Phaser.Scene {
         : null,
       aliento: this.drivingVehicle ? 1 : this.player.alientoRatio,
       maquinaCerca: !!this.pickups.cercaDeMaquina && !this.drivingVehicle,
-      trabajadoraCerca: this.drivingVehicle && this.bajoMundo.cerca ? { precio: PRECIO_BUEN_RATO } : null,
-      sitioPrivadoCerca: this.drivingVehicle && this.bajoMundo.sitioCerca,
-      pasandoElRato: !!this.bajoMundo.sesion,
       arma: this.drivingVehicle ? null : {
         clave: GameState.armaActual,
         nombre: ARMAS[GameState.armaActual].nombre,

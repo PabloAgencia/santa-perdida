@@ -28,9 +28,9 @@ const SPAWN_MIN = 260;
 const SPAWN_MAX = 900;
 const DESPAWN = 1500;
 // LA GENTE DE LA CALLE: ped-0 a ped-11 (los dibujados y sus fotos) y, si
-// existen, ped-16 a ped-27 (los del 4-oct-2026). Los ped-12 a ped-15 NO:
-// son las trabajadoras de El Terciopelo y viven dentro del club.
-const PIELES_POSIBLES = [...Array(12).keys(), ...Array.from({ length: 12 }, (_, i) => 16 + i)];
+// existen, ped-16 a ped-27 (los del 4-oct-2026). Los ped-12 a ped-15 salen
+// tambien, como una persona mas.
+const PIELES_POSIBLES = [...Array(28).keys()];
 let pielesCalle = null;
 function pielAlAzar(scene) {
   if (!pielesCalle) pielesCalle = PIELES_POSIBLES.filter((n) => scene.textures.exists(`ped-${n}-0`));

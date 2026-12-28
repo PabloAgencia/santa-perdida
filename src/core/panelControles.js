@@ -18,7 +18,10 @@ const CONTROLES_TECLADO = [
   ['ESPACIO', 'freno de mano'],
   ['J', 'pedir otro encargo'],
   ['K', 'guardar'],
-  ['M', 'sonido'],
+  ['M', 'mapa'],
+  ['N', 'sonido'],
+  ['P', 'progreso'],
+  ['L', 'libreta de precios'],
   ['ESC', 'pausa'],
 ];
 

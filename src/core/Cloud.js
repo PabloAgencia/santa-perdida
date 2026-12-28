@@ -75,7 +75,9 @@ class CloudSave {
     }
     if (!r.ok) {
       const msg = (datos && (datos.msg || datos.message || datos.error_description)) || `Error ${r.status}`;
-      throw new Error(this.traducir(msg));
+      const error = new Error(this.traducir(msg));
+      error.status = r.status;
+      throw error;
     }
     return datos;
   }
@@ -200,8 +202,9 @@ class CloudSave {
         body: JSON.stringify({ refresh_token: this.sesion.refresh_token }),
       });
       return this.guardarDeLaRespuesta(datos);
-    } catch {
-      this.salir();
+    } catch (e) {
+      // solo se cierra si el servidor rechaza el permiso, no por falta de red
+      if (e.status >= 400 && e.status < 500 && e.status !== 429) this.salir();
       return false;
     }
   }
@@ -217,10 +220,26 @@ class CloudSave {
 
   // Cada ranura viaja por su cuenta: subir la 2 no toca la 1 ni la 3.
   async subir(ranura = 1, forzar = false) {
-    if (!this.conectado || this.subiendo) return false;
-    if (!forzar && Date.now() - this.ultimaSubida < ESPERA_ENTRE_SUBIDAS) return false;
+    if (!this.conectado) return false;
+    // foto de la partida AHORA: despues puede haberse cargado otra
+    const estado = JSON.parse(JSON.stringify(GameState.serialize()));
+    const espera = ESPERA_ENTRE_SUBIDAS - (Date.now() - this.ultimaSubida);
+    if (this.subiendo || (!forzar && espera > 0)) {
+      // no se tira: se sube la ultima en cuanto toque
+      this.pendientes = this.pendientes || {};
+      const yaEnCola = ranura in this.pendientes;
+      this.pendientes[ranura] = estado;
+      if (!yaEnCola) {
+        setTimeout(() => {
+          const e = this.pendientes[ranura];
+          delete this.pendientes[ranura];
+          if (e) this.subirEstado(ranura, e).catch(() => {});
+        }, Math.max(2000, espera));
+      }
+      return false;
+    }
     if (!(await this.renovarSiHaceFalta())) return false;
-    return this.subirEstado(ranura, GameState.serialize());
+    return this.subirEstado(ranura, estado);
   }
 
   async subirEstado(ranura, estado) {
@@ -272,6 +291,7 @@ class CloudSave {
   }
 
   async borrarRanura(ranura) {
+    if (this.pendientes) delete this.pendientes[ranura];
     if (!this.conectado) return false;
     if (!(await this.renovarSiHaceFalta())) return false;
     await this.pedir(

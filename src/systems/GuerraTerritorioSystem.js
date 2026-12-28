@@ -81,6 +81,10 @@ export class GuerraTerritorioSystem {
 
   iniciar(punto) {
     if (this.activo) return false;
+    if (GameState.flags.territorios?.[punto.faction]) {
+      EventBus.emit(EVT.NOTIFY, { text: 'Este territorio ya te respeta', tone: 'dim' });
+      return false;
+    }
     this.activo = { faction: punto.faction, oleada: 0, vivos: [], pausaTimer: 0, punto };
     EventBus.emit(EVT.NOTIFY, {
       text: `Guerra por el territorio de ${FACTIONS[punto.faction].name}`, tone: 'danger',
@@ -133,6 +137,7 @@ export class GuerraTerritorioSystem {
     const faction = this.activo.faction;
     GameState.addMoney(RECOMPENSA, 'territorio');
     GameState.changeFaction(faction, 999);
+    GameState.flags.territorios = { ...GameState.flags.territorios, [faction]: true };
     Audio.notes([262, 330, 392, 523.25], 0.14, 'triangle', 0.12);
     EventBus.emit(EVT.BIG_MESSAGE, { title: 'TERRITORIO GANADO', subtitle: FACTIONS[faction].name });
     EventBus.emit(EVT.NOTIFY, {

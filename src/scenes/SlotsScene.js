@@ -186,7 +186,9 @@ export class SlotsScene extends Phaser.Scene {
   }
 
   async mirarLaNube() {
+    this.mirando = false;
     if (!Cloud.conectado) return;
+    this.mirando = true;
     this.aviso.setColor(COLORS.dim);
     this.aviso.setText('Mirando que tienes en tu cuenta...');
     try {
@@ -197,6 +199,7 @@ export class SlotsScene extends Phaser.Scene {
       this.aviso.setColor(COLORS.danger);
       this.aviso.setText('No se ha podido hablar con tu cuenta. Se juega igual.');
     }
+    this.mirando = false;
   }
 
   decir(texto, color = COLORS.ink) {
@@ -219,6 +222,15 @@ export class SlotsScene extends Phaser.Scene {
     // "Nueva partida" sobre una ranura ocupada NUNCA la carga ni la pisa en
     // silencio: pide confirmar antes de borrarla.
     if (this.modo === 'nueva' && SaveSystem.hasSave(n)) return this.nuevaAqui();
+    if (!SaveSystem.hasSave(n) && this.mirando) {
+      this.decir('Un momento, estoy mirando tu cuenta...', COLORS.dim);
+      return;
+    }
+    if (!SaveSystem.hasSave(n) && this.nube && this.nube[n] && this.confirmando !== `pisar${n}`) {
+      this.confirmando = `pisar${n}`;
+      this.decir(`En tu cuenta hay una partida en la ranura ${n}. T para traerla, o ENTER otra vez para empezar de cero y BORRARLA`, COLORS.danger);
+      return;
+    }
     Audio.menuSelect();
     SaveSystem.usarRanura(n);
 

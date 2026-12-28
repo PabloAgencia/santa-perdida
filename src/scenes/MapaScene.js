@@ -119,7 +119,9 @@ export class MapaScene extends Phaser.Scene {
   // importante.
   etiqueta(x, y, texto) {
     const alto = 15;
-    const ancho = texto.length * 7;
+    const ancho = texto.length * 8;
+    // que no se salga del mapa por la derecha
+    x = Math.min(x, this.x0 + this.ancho - ancho - 4);
 
     for (let intento = 0; intento < 5; intento++) {
       const py = y + intento * alto;
@@ -229,13 +231,6 @@ export class MapaScene extends Phaser.Scene {
       }
     }
 
-    // LOS SITIOS PRIVADOS de BajoMundoSystem: pedido explicito de Pablo,
-    // "que se marque". Siempre visibles, como el resto de sitios fijos de
-    // la ciudad.
-    for (const s of city.bajoMundo ? city.bajoMundo.sitios : []) {
-      this.marca(s.x, s.y, 0xc060a0, 'Sitio privado', 8);
-    }
-
     // los sitios que se ven desde lejos si salen desde el principio: son
     // justo para orientarse
     for (const L of city.map.cfg.landmarks || []) {
@@ -259,7 +254,7 @@ export class MapaScene extends Phaser.Scene {
       .setDisplaySize(20, 20).setTint(0xf2efe6).setRotation(ang + Math.PI / 2);
 
     if (sinDescubrir > 0) {
-      this.add.text(this.x0 + this.ancho, this.y0 - 22,
+      this.add.text(this.x0 + this.ancho, this.y0 + this.alto + 36,
         `Te quedan ${sinDescubrir} armerias por encontrar`, {
           fontFamily: FONT, stroke: '#05060a', strokeThickness: 3,
           fontSize: '14px', color: '#9aa3ad',

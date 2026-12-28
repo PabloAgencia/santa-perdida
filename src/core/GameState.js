@@ -634,6 +634,8 @@ class GameStateClass {
       if (typeof p.plazas !== 'number') p.plazas = 0;
     }
     this.flags = data.flags ?? {};
+    this.cooldownVentaCoche = 0;
+    this.perdiendoBusca = 0;
     // partidas de antes del reloj: arrancan a media mañana, como una nueva
     this.minutoDelDia = data.minutoDelDia ?? 9 * 60;
     this.dia = data.dia ?? 1;

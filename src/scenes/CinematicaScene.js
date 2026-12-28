@@ -109,6 +109,17 @@ export class CinematicaScene extends Phaser.Scene {
     return cumpleTodas(p.solo);
   }
 
+  apuntar(p) {
+    if (p.muere) {
+      GameState.flags.muertos = GameState.flags.muertos || {};
+      for (const id of [].concat(p.muere)) GameState.flags.muertos[id] = true;
+    }
+    if (p.marca && !p.opciones) {
+      GameState.flags.decisiones = GameState.flags.decisiones || {};
+      GameState.flags.decisiones[p.marca] = true;
+    }
+  }
+
   siguiente() {
     this.indice++;
     while (this.indice < this.planos.length && !this.cumple(this.planos[this.indice])) this.indice++;
@@ -120,14 +131,7 @@ export class CinematicaScene extends Phaser.Scene {
     this.planoActual = p;
     // un plano tambien puede apuntar algo solo por verse: una muerte que no
     // se elige (`muere`) o como acaba la historia (`marca`)
-    if (p.muere) {
-      GameState.flags.muertos = GameState.flags.muertos || {};
-      for (const id of [].concat(p.muere)) GameState.flags.muertos[id] = true;
-    }
-    if (p.marca && !p.opciones) {
-      GameState.flags.decisiones = GameState.flags.decisiones || {};
-      GameState.flags.decisiones[p.marca] = true;
-    }
+    this.apuntar(p);
     if (p.fondo && p.fondo !== this.fondoActual) this.ponerFondo(p.fondo);
     // si la cinematica empieza sin decorado, el primero que aparezca en ella
     // (o la ciudad): nunca un fondo negro
@@ -261,11 +265,14 @@ export class CinematicaScene extends Phaser.Scene {
   saltar() {
     if (this.eleccion) return;
     for (let j = this.indice + 1; j < this.planos.length; j++) {
-      if (this.planos[j].opciones && this.cumple(this.planos[j])) {
+      const p = this.planos[j];
+      if (!this.cumple(p)) continue;
+      if (p.opciones) {
         this.indice = j - 1;
         this.siguiente();
         return;
       }
+      this.apuntar(p);   // lo saltado tambien ha pasado
     }
     this.acabar();
   }

@@ -25,6 +25,7 @@ import { RoboCasaScene } from './scenes/RoboCasaScene.js';
 // corrigen solos.
 try {
   await document.fonts.load('64px Bungee');
+  await document.fonts.load('64px Bungee', '7');
   await document.fonts.load('64px Anton');
   await document.fonts.ready;
 } catch {
