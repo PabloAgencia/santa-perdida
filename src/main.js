@@ -1,3 +1,4 @@
+import { montarIdioma } from './i18n/i18n.js';
 import { TACTIL } from './core/Tactil.js';
 import { Tactil } from './core/Tactil.js';
 import { BootScene } from './scenes/BootScene.js';
@@ -33,6 +34,8 @@ try {
 } catch {
   /* sin la fuente se usa la de repuesto y el juego sigue */
 }
+
+montarIdioma();
 
 // EN EL MOVIL LA PANTALLA ES PEQUEÑA: la letra menuda se agranda un 25 %
 if (TACTIL) {

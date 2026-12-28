@@ -1,3 +1,4 @@
+import { IDIOMA, cambiarIdioma } from '../i18n/i18n.js';
 import { TACTIL } from '../core/Tactil.js';
 import { panelControles } from '../core/panelControles.js';
 import { SaveSystem } from '../core/SaveSystem.js';
@@ -182,6 +183,8 @@ export class MenuScene extends Phaser.Scene {
     }
     opciones.push({ id: 'cuenta', label: this.etiquetaCuenta(), accion: () => this.verCuenta() });
     opciones.push({ id: 'controles', label: 'CONTROLES', accion: () => this.verControles() });
+    // el nombre va en el idioma al que se cambia, para que se entienda
+    opciones.push({ id: 'idioma', label: IDIOMA === 'en' ? 'ESPAÑOL' : 'ENGLISH', accion: () => cambiarIdioma() });
     return opciones;
   }
 

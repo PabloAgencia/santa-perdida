@@ -1,3 +1,4 @@
+import { tr } from '../i18n/i18n.js';
 import { TACTIL } from '../core/Tactil.js';
 import { Audio } from '../core/Audio.js';
 import { PERSONAJES, COLOR_BANDA } from '../config/personajes.js';
@@ -165,7 +166,7 @@ export class CinematicaScene extends Phaser.Scene {
       this.texto.setPosition(W / 2, H - FRANJA - 120).setFontStyle('italic').setOrigin(0.5, 0)
         .setWordWrapWidth(W - 260).setAlign('center');
     }
-    this.escribiendo = { completo: p.texto, letras: 0, t: 0, voz: quien ? quien.voz : null };
+    this.escribiendo = { completo: tr(p.texto), letras: 0, t: 0, voz: quien ? quien.voz : null };
     this.texto.setText('');
   }
 
