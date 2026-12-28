@@ -433,7 +433,7 @@ export class CombatSystem {
       this.soltarLoQueLlevaba(ente);
       this.destrozar(ente);
       // cargarse a alguien delante de testigos tiene su precio
-      this.scene.police.denunciar(ente.x, ente.y, ente.esPolicia ? 3 : 1);
+      if (!ente.ladron) this.scene.police.denunciar(ente.x, ente.y, ente.esPolicia ? 3 : 1);
 
       // CARGARSE AGENTES ESCALA. `reportarCrimen` PONE un nivel minimo, no
       // suma: sin esto te quedabas clavado en 3 por muchos que te llevaras

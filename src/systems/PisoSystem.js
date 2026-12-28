@@ -161,7 +161,7 @@ export class PisoSystem {
 
   textoCartel(piso) {
     if (GameState.esDueno(piso.clave)) return 'TU PISO';
-    return `SE VENDE\n${piso.precio} $`;
+    return `SE VENDE\n${piso.precio} €`;
   }
 
   // se llama al comprar: el cartel y el aro cambian de color en el sitio

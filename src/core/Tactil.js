@@ -414,7 +414,13 @@ class ControlesTactiles {
     // arriba van ahi, en fila, y no tapan el dinero ni el arma
     requestAnimationFrame(() => {
       const r = this.game.canvas.getBoundingClientRect();
-      this.arriba.classList.toggle('franja', r.top >= Math.max(44, 12 * u) + 3 * u);
+      const franja = r.top >= Math.max(44, 12 * u) + 3 * u;
+      this.arriba.classList.toggle('franja', franja);
+      // PANTALLA 16:9 SIN FRANJAS: en la calle, los botones de pausa y menu
+      // caian encima del dinero. Se corren a la izquierda, en fila.
+      const margen = window.innerWidth - r.right;
+      this.arriba.classList.toggle('corrido', !franja && margen < Math.max(44, 12 * u) + 3 * u);
+      this.arriba.style.setProperty('--corrido', `${margen + r.width * 0.19}px`);
     });
 
     const dePie = H > W;

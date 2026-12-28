@@ -4,6 +4,7 @@ import { FACTIONS, ZONE_OWNER } from '../config/factions.js';
 import { shade } from '../core/color.js';
 import { StreetLamp } from '../entities/StreetLamp.js';
 import { LANE_OFFSET } from './RoadNetwork.js';
+import { dibujosVerdes } from './vegetacion.js';
 
 // lado de la zona de dibujo, en pixeles
 const ZONA_DIBUJO = 2048;
@@ -741,13 +742,12 @@ export const PintarCiudad = {
 
     const w = this.map.w;
     const h = this.map.h;
-    const tex = this.textures.createCanvas('minimap', w, h);
+    const P = 6;   // pixeles por casilla: con 1 se veia borroso al acercarlo
+    const tex = this.textures.createCanvas('minimap', w * P, h * P);
     const ctx = tex.getContext();
-    const img = ctx.createImageData(w, h);
 
     for (let ty = 0; ty < h; ty++) {
       for (let tx = 0; tx < w; tx++) {
-        const i = (ty * w + tx) * 4;
         const tile = this.map.getTile(tx, ty);
         let c;
         // Con mas contraste que antes: en un mapa pequeño lo unico que
@@ -775,15 +775,23 @@ export const PintarCiudad = {
           ];
         }
 
-        img.data[i] = c[0];
-        img.data[i + 1] = c[1];
-        img.data[i + 2] = c[2];
-        img.data[i + 3] = 255;
+        ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+        ctx.fillRect(tx * P, ty * P, P, P);
+
+        // el contorno de cada edificio, para distinguir las manzanas
+        if (this.map.isSolidTile(tx, ty) && tile !== T.WATER) {
+          const libre = (x, y) => x >= 0 && y >= 0 && x < w && y < h && !this.map.isSolidTile(x, y);
+          ctx.fillStyle = 'rgba(190,180,160,0.45)';
+          if (libre(tx, ty - 1)) ctx.fillRect(tx * P, ty * P, P, 1);
+          if (libre(tx, ty + 1)) ctx.fillRect(tx * P, ty * P + P - 1, P, 1);
+          if (libre(tx - 1, ty)) ctx.fillRect(tx * P, ty * P, 1, P);
+          if (libre(tx + 1, ty)) ctx.fillRect(tx * P + P - 1, ty * P, 1, P);
+        }
       }
     }
 
-    ctx.putImageData(img, 0, 0);
     tex.refresh();
+    tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
   },
 
   drawLandmarks() {
@@ -1419,6 +1427,53 @@ export const PintarCiudad = {
         macizo(x, y, 4.5);
       }
       puestos++;
+    }
+    return puestos;
+  },
+
+  // VIDA EN LO VERDE. Las manzanas de cesped y la arena eran una alfombra
+  // lisa: arboles, matorrales, flores, mesas de picnic, piscinas en las zonas
+  // de casas y sombrillas en la playa. Son imagenes (no dibujos) metidas en
+  // las capas por zonas, para que en el movil no cuesten casi nada.
+  drawVegetacion() {
+    dibujosVerdes(this);
+    const liso = (tx, ty, r) => {
+      for (let y = ty - r; y <= ty + r; y++) {
+        for (let x = tx - r; x <= tx + r; x++) {
+          if (!this.map.inBounds(x, y) || this.map.isSolidTile(x, y)) return false;
+          if (this.map.roadMask[this.map.idx(x, y)] === 1) return false;
+          const t = this.map.getTile(x, y);
+          if (t !== T.GRASS && t !== T.SAND) return false;
+        }
+      }
+      return true;
+    };
+    let puestos = 0;
+    for (let ty = 2; ty < this.map.h - 2; ty += 3) {
+      for (let tx = 2; tx < this.map.w - 2; tx += 3) {
+        const rnd = buildingRng(tx * 13 + 7, ty * 17 + 3);
+        if (rnd() > 0.82) continue;
+        const cx = tx + Math.floor(rnd() * 3) - 1;
+        const cy = ty + Math.floor(rnd() * 3) - 1;
+        if (!liso(cx, cy, 1)) continue;
+        const x = cx * TILE + TILE / 2 + (rnd() - 0.5) * 18;
+        const y = cy * TILE + TILE / 2 + (rnd() - 0.5) * 18;
+        const amplio = liso(cx, cy, 2);
+        const zona = this.map.zoneAt(x, y);
+        const d = rnd();
+        let clave;
+        if (this.map.getTile(cx, cy) === T.SAND) clave = d < 0.4 && amplio ? 'veg-sombrilla' : 'veg-roca';
+        else if (d < 0.34) clave = amplio ? 'veg-arbol' : 'veg-arbusto';
+        else if (d < 0.5) clave = 'veg-arbusto';
+        else if (d < 0.72) clave = 'veg-flores';
+        else if (d < 0.8) clave = 'veg-roca';
+        else if (d < 0.9) clave = amplio ? 'veg-mesa' : 'veg-flores';
+        else clave = amplio && zona === 'residencial' ? 'veg-piscina' : 'veg-arbusto';
+        const img = this.add.image(x, y, clave).setDepth(-875);
+        if (clave === 'veg-arbol' || clave === 'veg-arbusto') img.setScale(0.8 + rnd() * 0.5);
+        this.capaObjetos(-875, x, y).add(img);
+        puestos++;
+      }
     }
     return puestos;
   },

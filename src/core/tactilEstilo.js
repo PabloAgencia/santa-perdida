@@ -48,6 +48,7 @@ export const CSS_TACTIL = `
 #tactil .fila button.vivo, #tactil .lado button.vivo { background: #e8b54a; color: #16191d; text-shadow: none; }
 #tactil .fila button.on, #tactil .lado button.on, #tactil .arriba button.on { background: #ffe3a0; color: #16191d; text-shadow: none; }
 #tactil .arriba.franja { flex-direction: row; top: calc(1.5*var(--u) + env(safe-area-inset-top, 0px)); }
+#tactil .arriba.corrido:has(.cuadrado) { flex-direction: row; right: var(--corrido); }
 #tactil .arriba button.cuadrado { width: max(44px, calc(12*var(--u))); padding: 0; background: rgba(5,6,10,.5); }
 #tactil .arriba button.cuadrado span { font-size: max(16px, calc(5.4*var(--u))); }
 #tactil .menu { position: absolute; z-index: 5; inset: 0; pointer-events: auto; background: rgba(5,6,10,.66); display: none; place-content: center; grid-template-columns: repeat(2, minmax(34vw, auto)); gap: calc(3*var(--u)); }

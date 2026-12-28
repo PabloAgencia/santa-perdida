@@ -132,6 +132,11 @@ export class PoliceSystem {
       if (p.down || p.enCoche) continue;
       if (Phaser.Math.Distance.Between(p.x, p.y, x, y) > TESTIGO_VE) continue;
       if (!this.lineOfSight(p.x, p.y, x, y)) continue;
+      // NO TODO EL MUNDO LLAMA: la mitad mira para otro lado. Decide el primero
+      // que lo ve, y cada persona es siempre igual (chivato o no); si se
+      // siguiera preguntando al resto, en una calle llena llamaria alguien fijo
+      p.chivato ??= Math.random() < 0.5;
+      if (!p.chivato) return false;
       this.avisos = this.avisos || [];
       if (!this.avisos.some((a) => a.testigo === p)) {
         const aviso = { testigo: p, t: 3, x, y, nivel: nivelMinimo };
@@ -254,17 +259,7 @@ export class PoliceSystem {
       this.lastKnown = { x: player.x, y: player.y };
     }
 
-    if (GameState.wanted > 0) {
-      this.sinVer = algunoVe ? 0 : this.sinVer + dt;
-      // cuanto mas alta la busca, mas cuesta despegarselos
-      if (this.sinVer >= nivel().despegar) {
-        this.sinVer = 0;
-        GameState.setWanted(GameState.wanted - 1);
-      }
-    } else {
-      this.sinVer = 0;
-      this.lastKnown = null;
-    }
+    this.buscar(dt, player, algunoVe);
 
     // Los cortes de calle y el furgon ya no van atados a "wanted >= 3": lo
     // dice la tabla. Los cortes entran en 3 y el furgon en 4, y ademas los
@@ -283,6 +278,50 @@ export class PoliceSystem {
     }
 
     this.checkArrest(player, playerVehicle, dt);
+  }
+
+  // LA ZONA DE BUSQUEDA, COMO EN GTA IV. La policia peina un circulo alrededor
+  // de donde te vio por ultima vez (se ve en el minimapa). Si sales de el sin
+  // que te vean, se acaban TODAS las estrellas; si te escondes dentro, bajan de
+  // una en una y mas despacio.
+  buscar(dt, player, algunoVe) {
+    this.teVen = algunoVe;
+    this.evadiendo = 0;
+    if (GameState.wanted <= 0) {
+      this.sinVer = 0;
+      this.fuera = 0;
+      this.lastKnown = null;
+      this.zona = null;
+      return;
+    }
+    if (!this.lastKnown) this.lastKnown = { x: player.x, y: player.y };
+    this.zona = { x: this.lastKnown.x, y: this.lastKnown.y, r: 300 + GameState.wanted * 90 };
+    if (algunoVe) {
+      this.sinVer = 0;
+      this.fuera = 0;
+      return;
+    }
+    const salido = Phaser.Math.Distance.Between(player.x, player.y, this.zona.x, this.zona.y) > this.zona.r;
+    if (salido) {
+      const hace = 3 + GameState.wanted * 1.5;
+      this.fuera = (this.fuera || 0) + dt;
+      this.evadiendo = Math.max(0.01, hace - this.fuera);
+      if (this.fuera >= hace) {
+        this.fuera = 0;
+        this.sinVer = 0;
+        this.evadiendo = 0;
+        GameState.setWanted(0);
+        this.zona = null;
+        EventBus.emit(EVT.NOTIFY, { text: 'Has despistado a la policía', tone: 'money' });
+      }
+      return;
+    }
+    this.fuera = 0;
+    this.sinVer += dt;
+    if (this.sinVer >= nivel().despegar * 2) {
+      this.sinVer = 0;
+      GameState.setWanted(GameState.wanted - 1);
+    }
   }
 
   // a nivel 3 te cortan la calle por delante
@@ -949,6 +988,9 @@ export class PoliceSystem {
     for (let i = this.units.length - 1; i >= 0; i--) this.removeUnit(i);
     if (this.helicoptero) this.helicoptero.destruir();
     this.sinVer = 0;
+    this.fuera = 0;
+    this.evadiendo = 0;
+    this.zona = null;
     this.lastKnown = null;
   }
 }

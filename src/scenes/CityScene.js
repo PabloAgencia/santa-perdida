@@ -48,6 +48,7 @@ import { Audio } from '../core/Audio.js';
 import { PintarCiudad } from '../world/PintarCiudad.js';
 import { DanoVehiculos } from '../systems/DanoVehiculos.js';
 import { DiaNocheSystem } from '../systems/DiaNocheSystem.js';
+import { SucesosSystem } from '../systems/SucesosSystem.js';
 import { EncuentroSystem } from '../systems/EncuentroSystem.js';
 import { MercadoSystem } from '../systems/MercadoSystem.js';
 import { CarreraSystem } from '../systems/CarreraSystem.js';
@@ -152,6 +153,7 @@ export class CityScene extends Phaser.Scene {
     this.saltos = new SaltosSystem(this, this.net);
     this.events.once('shutdown', () => this.radio.destroy());
     this.encuentros = new EncuentroSystem(this, this.map);
+    this.sucesos = new SucesosSystem(this, this.map);
     this.combat = new CombatSystem(this);
     this.lentoHasta = 0;
     this.premios = new PremiosSystem(this);
@@ -238,6 +240,7 @@ export class CityScene extends Phaser.Scene {
 
     this.drawStreetLights();
     this.drawStreetProps();
+    this.drawVegetacion();
     this.drawHideoutMarker();
     this.setupCamera();
     this.setupInput();
@@ -457,7 +460,7 @@ export class CityScene extends Phaser.Scene {
       // uno solo ya daba 2. Ahora es el mismo criterio que un tiro delante de
       // testigos (`reportarCrimen`, ver CombatSystem): un atropello no es mas
       // grave que eso. Uno que no mata no avisa a nadie.
-      if (fatal) this.police.denunciar(pedestrian.x, pedestrian.y, 1);
+      if (fatal && !pedestrian.ladron) this.police.denunciar(pedestrian.x, pedestrian.y, 1);
       Audio.crash(Math.min(0.7, speed / 400));
       this.cameras.main.shake(fatal ? 180 : 110, fatal ? 0.005 : 0.003);
       EventBus.emit(EVT.NOTIFY, {
@@ -844,6 +847,7 @@ export class CityScene extends Phaser.Scene {
     this.factions.update(dt, this.player.x, this.player.y);
     this.missions.update(dt, this.player, this.drivingVehicle);
     this.encuentros.update(dt, this.player, !!this.drivingVehicle);
+    this.sucesos.update(dt, this.player, !!this.drivingVehicle);
     this.resolvePlayerVsVehicles();
     this.updateLamps();
     this.checkPlayerHarm(dt);
@@ -1442,7 +1446,7 @@ export class CityScene extends Phaser.Scene {
       const que = this.pisos.comprar(piso);
       if (que === 'sin-dinero') {
         EventBus.emit(EVT.NOTIFY, {
-          text: `${piso.nombre}: ${piso.precio} $. No te llega`, tone: 'danger',
+          text: `${piso.nombre}: ${piso.precio} €. No te llega`, tone: 'danger',
         });
       } else if (que === 'comprado') {
         Audio.notes([392, 523.25, 659.25], 0.1);
@@ -1687,6 +1691,9 @@ export class CityScene extends Phaser.Scene {
         target: this.encuentros.target,
       };
     }
+    if (this.sucesos.activo) {
+      return { objective: this.sucesos.objectiveText(), remaining: this.sucesos.remainingTime(), target: this.sucesos.target };
+    }
     if (this.jobs.active) {
       return { objective: this.jobs.objectiveText(), remaining: this.jobs.remainingTime(), target: this.jobs.target };
     }
@@ -1834,8 +1841,11 @@ export class CityScene extends Phaser.Scene {
       mission: this.missions.estado() || this.carreras.estado(),
       siguiente: this.carreras.siguientePunto(),
       police: this.police.units.map((u) => ({ x: u.vehicle.x, y: u.vehicle.y })),
+      zonaBusca: this.police.zona,
+      teVen: this.police.teVen,
+      evadiendo: this.police.evadiendo,
       enemigos: this.enemigosEnMapa(),
-      contactos: this.missions.puntos().concat(this.encuentros.puntos()),
+      contactos: this.missions.puntos().concat(this.encuentros.puntos(), this.sucesos.puntos()),
       diaNoche: this.diaNoche.velo(),
       lluvia: this.tiempo.intensidad,
     });

@@ -1,3 +1,4 @@
+import { montarMinimapa, moverMinimapa } from './minimapa.js';
 import { tr } from '../i18n/i18n.js';
 import { Tactil, TACTIL } from '../core/Tactil.js';
 import { EVT_RADIO } from '../systems/RadioSystem.js';
@@ -201,7 +202,7 @@ export class UIScene extends Phaser.Scene {
   // MAREJADA FM (RadioSystem): un rotulo abajo en el centro con la emisora y
   // la frase del locutor, que entra, se queda lo que tarda en leerse y se va
   buildRadio(w, h) {
-    this.radioCaja = this.add.container(w / 2, TACTIL ? 112 : h - 118).setAlpha(0).setDepth(40);
+    this.radioCaja = this.add.container(w / 2, TACTIL ? 142 : h - 118).setAlpha(0).setDepth(40);
     this.radioFondo = this.add.image(0, 0, 'px').setTint(0x05060a).setAlpha(0.62);
     this.radioEmisora = this.add.text(0, -22, '', {
       fontFamily: FONT, fontSize: '14px', color: '#e8b54a', stroke: '#05060a', strokeThickness: 3,
@@ -227,91 +228,9 @@ export class UIScene extends Phaser.Scene {
     Audio.notes(r.noticia ? [659.25, 523.25, 659.25] : [523.25, 659.25], 0.07, 'triangle', 0.05);
   }
 
-  // EL MINIMAPA. Antes era la ciudad entera encogida en una esquina: con el
-  // mapa al doble no se distinguia una calle de otra. Ahora es un recuadro
-  // con zoom que te sigue, como el de los GTA, y el mapa entero se abre con M.
-  buildMinimap(w) {
-    const city = this.scene.get('CityScene');
-    this.world = { w: city.map.pixelWidth, h: city.map.pixelHeight };
-    this.mapaTam = 176;
-    this.mapaZoom = 4.4;                       // pixeles de mapa por casilla
-    this.mapaAncho = city.map.w * this.mapaZoom;
-    this.mapaAlto = city.map.h * this.mapaZoom;
-
-    this.mapX = 16;
-    this.mapY = this.H - 16 - this.mapaTam;
-    if (TACTIL) {
-      // arriba a la izquierda, que abajo va la palanca. Tocarlo abre el grande.
-      this.mapaTam = 150;
-      this.mapX = 14;
-      this.mapY = 14;
-    }
-
-    const marco = this.add.image(this.mapX - 3, this.mapY - 3, 'px')
-      .setOrigin(0, 0).setDisplaySize(this.mapaTam + 6, this.mapaTam + 6)
-      .setTint(0x05060a).setAlpha(0.8);
-    if (TACTIL) marco.setInteractive().on('pointerdown', () => Tactil.toque('M'));
-
-    // el contenido va en un contenedor que se desplaza, recortado por la
-    // mascara del recuadro
-    this.mapaMundo = this.add.container(this.mapX, this.mapY);
-    this.mapaImg = this.add.image(0, 0, 'minimap')
-      .setOrigin(0, 0).setDisplaySize(this.mapaAncho, this.mapaAlto).setAlpha(0.95);
-    this.mapaMundo.add(this.mapaImg);
-
-    const recorte = this.make.graphics({ add: false });
-    recorte.fillStyle(0xffffff);
-    recorte.fillRect(this.mapX, this.mapY, this.mapaTam, this.mapaTam);
-    this.mapaMundo.setMask(recorte.createGeometryMask());
-
-    this.mapTarget = this.add.image(0, 0, 'px')
-      .setDisplaySize(9, 9).setTint(0xe8b54a).setRotation(Math.PI / 4).setVisible(false);
-    // en las carreras, el punto de control de despues del que toca: mas
-    // pequeño y apagado, para ver por donde sigue la ruta (como en San Andreas)
-    this.mapSiguiente = this.add.image(0, 0, 'px')
-      .setDisplaySize(6, 6).setTint(0xe8b54a).setAlpha(0.5).setRotation(Math.PI / 4).setVisible(false);
-    this.mapPolice = [];
-    this.mapContactos = [];
-    this.mapPlayer = this.add.image(0, 0, 'arrow')
-      .setDisplaySize(13, 13).setTint(0xf2efe6);
-    this.mapaMundo.add([this.mapSiguiente, this.mapTarget, this.mapPlayer]);
-
-    // Las armerias salen en el mapa solo cuando las has descubierto. Se
-    // crean todas y se enseñan o no: asi no hay que rehacer nada al
-    // encontrar una.
-    this.puntosTienda = [];
-    for (const t of city.shops ? city.shops.tiendas : []) {
-      const q = this.toMinimap(t.x, t.y);
-      const conIcono = this.textures.exists('marca-armeria');
-      const punto = this.add.image(q.x, q.y, conIcono ? 'marca-armeria' : 'px')
-        .setDisplaySize(conIcono ? 13 : 7, conIcono ? 13 : 7)
-        .setVisible(GameState.conoce(t.clave));
-      if (!conIcono) punto.setTint(0x7fd08a);
-      punto.clave = t.clave;
-      this.puntosTienda.push(punto);
-      this.mapaMundo.add(punto);
-    }
-
-    // los puntos de referencia si se ven desde el principio: para eso estan
-    for (const L of city.map.cfg.landmarks || []) {
-      const q = this.toMinimap((L.x + L.w / 2) * 32, (L.y + L.h / 2) * 32);
-      this.mapaMundo.add(
-        this.add.image(q.x, q.y, 'px').setDisplaySize(6, 6).setTint(0xc8a465).setAlpha(0.9)
-      );
-    }
-    if (city.hideoutDoor) {
-      const q = this.toMinimap(city.hideoutDoor.x, city.hideoutDoor.y);
-      const casa = this.textures.exists('marca-casa');
-      const marca = this.add.image(q.x, q.y, casa ? 'marca-casa' : 'px')
-        .setDisplaySize(casa ? 15 : 8, casa ? 15 : 8);
-      if (!casa) marca.setTint(0xe8b54a).setAlpha(0.9);
-      this.mapaMundo.add(marca);
-    }
-
-    this.add.text(this.mapX + this.mapaTam - 2, this.mapY - 17, 'M mapa', {
-      fontFamily: FONT, stroke: '#05060a', strokeThickness: 3,
-      fontSize: '13px', color: COLORS.dim,
-    }).setOrigin(1, 0);
+  // EL MINIMAPA vive en minimapa.js: redondo, como el de los GTA
+  buildMinimap() {
+    montarMinimapa(this);
   }
   // SEIS ESTRELLAS. Eran tres, y con seis niveles se quedaban cortas: pasabas
   // de 3 a 6 y el HUD decia lo mismo. Se han hecho un poco mas pequeñas y mas
@@ -452,124 +371,21 @@ export class UIScene extends Phaser.Scene {
     }).setOrigin(0.5, 1);
   }
   // coordenadas dentro del contenedor del mapa, no de la pantalla
-  toMinimap(x, y) {
-    return {
-      x: (x / this.world.w) * this.mapaAncho,
-      y: (y / this.world.h) * this.mapaAlto,
-    };
-  }
-
   updateMinimap(d) {
-    const p = this.toMinimap(d.player.x, d.player.y);
-
-    // el mapa se desplaza para llevarte en el centro, y se frena en los
-    // bordes para no enseñar el vacio de fuera de la ciudad
-    const medio = this.mapaTam / 2;
-    const ox = Phaser.Math.Clamp(medio - p.x, this.mapaTam - this.mapaAncho, 0);
-    const oy = Phaser.Math.Clamp(medio - p.y, this.mapaTam - this.mapaAlto, 0);
-    this.mapaMundo.setPosition(this.mapX + ox, this.mapY + oy);
-
-    this.mapPlayer.setPosition(p.x, p.y).setRotation((d.player.angle || 0) + Math.PI / 2);
-
-    for (const punto of this.puntosTienda) {
-      if (!punto.visible && GameState.conoce(punto.clave)) punto.setVisible(true);
-    }
-
-    if (d.target) {
-      const t = this.toMinimap(d.target.x, d.target.y);
-      this.mapTarget.setPosition(t.x, t.y).setVisible(true);
-    } else {
-      this.mapTarget.setVisible(false);
-    }
-    if (d.siguiente) {
-      const s = this.toMinimap(d.siguiente.x, d.siguiente.y);
-      this.mapSiguiente.setPosition(s.x, s.y).setVisible(true);
-    } else {
-      this.mapSiguiente.setVisible(false);
-    }
-
-    const contactos = d.contactos || [];
-    while (this.mapContactos.length < contactos.length) {
-      const trabajo = this.textures.exists('marca-trabajo');
-      const punto = this.add.image(0, 0, trabajo ? 'marca-trabajo' : 'px')
-        .setDisplaySize(trabajo ? 13 : 8, trabajo ? 13 : 8);
-      punto.conIcono = trabajo;
-      this.mapContactos.push(punto);
-      this.mapaMundo.add(punto);
-    }
-    this.mapContactos.forEach((punto, i) => {
-      if (i < contactos.length) {
-        const q = this.toMinimap(contactos[i].x, contactos[i].y);
-        punto.setPosition(q.x, q.y).setVisible(true);
-        if (!punto.conIcono) punto.setTint(contactos[i].color);
-      } else {
-        punto.setVisible(false);
-      }
-    });
-
-    // los enemigos: puntos rojos (los coches, algo mas grandes)
-    const enemigos = d.enemigos || [];
-    this.mapEnemigos = this.mapEnemigos || [];
-    while (this.mapEnemigos.length < enemigos.length) {
-      const dot = this.add.image(0, 0, 'px').setTint(0xe8463a);
-      this.mapEnemigos.push(dot);
-      this.mapaMundo.add(dot);
-    }
-    this.mapEnemigos.forEach((dot, i) => {
-      if (i < enemigos.length) {
-        const q = this.toMinimap(enemigos[i].x, enemigos[i].y);
-        const t = enemigos[i].coche ? 8 : 5;
-        dot.setPosition(q.x, q.y).setDisplaySize(t, t).setVisible(true);
-      } else {
-        dot.setVisible(false);
-      }
-    });
-
-    const police = d.police || [];
-    while (this.mapPolice.length < police.length) {
-      const dot = this.add.image(0, 0, 'px').setDisplaySize(7, 7).setTint(0x5aa8e8);
-      this.mapPolice.push(dot);
-      this.mapaMundo.add(dot);
-    }
-    this.mapPolice.forEach((dot, i) => {
-      if (i < police.length) {
-        const q = this.toMinimap(police[i].x, police[i].y);
-        dot.setPosition(q.x, q.y).setVisible(true);
-      } else {
-        dot.setVisible(false);
-      }
-    });
+    moverMinimapa(this, d);
   }
   updateWanted(level, perdiendo = false) {
+    // El parpadeo va con el reloj: antes se rehacia una animacion en cada
+    // fotograma y no llegaba a verse.
+    const pulso = 0.3 + 0.7 * Math.abs(Math.sin(this.time.now / 220));
     this.wantedPips.forEach((pip, i) => {
       const puesta = i < level;
+      // todas parpadean si se estan yendo (te han perdido de vista o taller);
+      // con la busca casi al maximo, parpadea la ultima
+      const late = puesta && (perdiendo || (level >= BUSCA_MAXIMA - 1 && i === level - 1));
       pip.setTint(puesta ? 0xf2d06b : 0x2a2f36);
-      pip.setAlpha(puesta ? 1 : 0.45);
+      pip.setAlpha(puesta ? (late ? pulso : 1) : 0.45);
     });
-
-    if (this.latido) { this.latido.stop(); this.latido = null; }
-
-    // SALIENDO DEL TALLER: todas las estrellas puestas parpadean juntas
-    // mientras se estan yendo solas. Manda sobre el parpadeo normal de la
-    // ultima: aqui lo que importa es "se esta perdiendo", no "vas al limite".
-    if (perdiendo && level > 0) {
-      const puestas = this.wantedPips.slice(0, level);
-      this.latido = this.tweens.add({
-        targets: puestas, alpha: { from: 1, to: 0.25 },
-        duration: 260, yoyo: true, repeat: -1,
-      });
-      return;
-    }
-
-    // LA ULTIMA PARPADEA. Con seis estrellas encima hace falta que se note
-    // que estas en lo mas alto y no en un nivel cualquiera.
-    const ultima = this.wantedPips[level - 1];
-    if (ultima && level >= BUSCA_MAXIMA - 1) {
-      this.latido = this.tweens.add({
-        targets: ultima, alpha: { from: 1, to: 0.35 },
-        duration: 320, yoyo: true, repeat: -1,
-      });
-    }
   }
 
   // la vida máxima sube con el musculo, asi que la barra se mide contra ella
@@ -687,7 +503,7 @@ export class UIScene extends Phaser.Scene {
     d = Object.assign({}, d, { target: destino });
     this.updateArrow(destino);
     this.updateMinimap(d);
-    this.updateWanted(d.wanted || 0, !!d.perdiendoBusca);
+    this.updateWanted(d.wanted || 0, !!d.perdiendoBusca || (d.wanted > 0 && d.teVen === false));
     this.updateHealth(d.health ?? 100, d.healthMax ?? 100);
     this.updateBlindaje(d.blindaje ?? 0);
     this.updateAliento(d.aliento ?? 1);
