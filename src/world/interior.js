@@ -49,7 +49,7 @@ export class FisicaInterior {
     const ARRIBA = 46;
     const ABAJO = 54;
     const alto = sala.h + ARRIBA + ABAJO;
-    cameras.main.setZoom(Math.min(1280 / (sala.w + 40), 720 / alto))
+    cameras.main.setZoom(Math.min(1280 / (sala.w + 40 + 2 * (this.scene.margenLados || 0)), 720 / alto))
       .centerOn(sala.x + sala.w / 2, sala.y - ARRIBA + alto / 2);
     if (aviso) aviso.setPosition(sala.x + sala.w / 2, sala.y + sala.h + 38).setFontSize(19).setDepth(4000);
   }

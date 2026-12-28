@@ -43,8 +43,15 @@ function frase(s, hondo) {
   if (Object.hasOwn(EN, s)) return EN[s];
   const gritada = s === s.toUpperCase();
   if (gritada && mayus.has(s)) return mayus.get(s);
+  // primero linea a linea: cada una se traduce por su cuenta
+  if (s.includes('\n')) return s.split('\n').map((p) => tr(p, hondo)).join('\n');
+  // "<  Pistola  >" y las barras de datos separadas por varios espacios
+  const flechas = s.match(/^(<\s+)(.*?)(\s+>)$/);
+  if (flechas) return flechas[1] + tr(flechas[2], hondo + 1) + flechas[3];
   const conPunto = casar(s, hondo, gritada, (p) => p.junta);
   if (conPunto !== null) return conPunto;
+  if (/ {2}\d+ a 1$/.test(s)) return s.replace(/ a 1$/, ' to 1');
+  if (/\S {3,}\S/.test(s) && !Object.hasOwn(EN, s)) return s.split(/( {3,})/).map((p, i) => (i % 2 ? p : tr(p, hondo + 1))).join('');
   // trozos unidos con · o saltos de linea, y las flechas de los menus
   const partes = s.split(/(\n|\s*·\s*)/);
   if (partes.length > 1) return partes.map((p, i) => (i % 2 ? p : tr(p, hondo + 1))).join('');
@@ -52,6 +59,8 @@ function frase(s, hondo) {
   if (marca) return marca[1] + tr(marca[2], hondo + 1);
   const entero = casar(s, hondo, gritada, (p) => !p.junta);
   if (entero !== null) return entero;
+  // las cuotas de los caballos: "1. Rayo de Lunes  2 a 1"
+  if (/\d a 1$/.test(s)) return s.replace(/ a 1$/, ' to 1');
   // "DERRAPE +12   x2" o "Derrapa 5 veces (2/5)": se traduce lo de delante
   const cola = s.match(/^(.*?[^\d\s])(\s+(?:[+x]\d|\(\d|\d+\/\d).*)$/);
   if (cola) return tr(cola[1], hondo + 1) + cola[2];
@@ -111,7 +120,12 @@ export function cambiarIdioma(game) {
   document.documentElement.lang = IDIOMA;
   hechas.clear();
   const repintar = (lista) => lista.forEach((o) => {
-    if (o.type === 'Text' && o.textoEs !== undefined) o.setText(o.textoEs);
+    if (o.type === 'Text') {
+      // en el movil el original en español es `textoCrudo` (ver textosTactil.js)
+      const es = o.textoCrudo ?? o.textoEs;
+      o.textoCrudo = undefined;
+      if (es !== undefined) o.setText(es);
+    }
     if (o.list) repintar(o.list);
   });
   game.scene.scenes.forEach((s) => s.children && repintar(s.children.list));

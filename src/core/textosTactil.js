@@ -1,3 +1,4 @@
+import { tr, IDIOMA } from '../i18n/i18n.js';
 // LOS TEXTOS EN EL MOVIL. Por todo el juego hay avisos que nombran teclas
 // ("E para entrar en la armeria", "R para reintentar"). En un telefono no hay
 // teclas, hay botones con nombre, asi que se traducen AQUI, en un solo sitio,
@@ -27,9 +28,34 @@ const CAMBIOS = [
   [/ {2}\[[A-Z0-9]+\]$/, ''],          // los botones del casino: "TIRAR  [ENTER]"
 ];
 
-export function textoTactil(t) {
-  if (typeof t !== 'string' || t.length < 3) return t;
+// lo mismo, para cuando el juego va en ingles (primero se traduce y luego se adapta)
+const CHULETA_EN = /^Arrows|^LEFT\/RIGHT|^(M|L|P) or ESC|^M map$/;
+const CAMBIOS_EN = [
+  [/^E: "/, '"'],
+  [/^E for a drink/, 'Get a drink'],
+  [/^E (?:to )?(.)/, (_, c) => c.toUpperCase()],
+  [/^SPACE when/, 'Hit PUNCH when'],
+  [/^Alternate A and D, keep the rhythm/, 'Both buttons, one then the other, keep the rhythm'],
+  [/ {2,3}· {2,3}ESC to quit$/, ''],
+  [/click: HOLD AT GUNPOINT/, 'PUNCH: HOLD AT GUNPOINT'],
+  [/R to retry/, 'Tap RETRY'],
+  [/^J (to|for) /, 'Tap JOB $1 '],
+  [/Press N \(or ENTER\) again/, 'Tap again'],
+  [/Press( [BT])? again/, 'Tap again'],
+  [/Click to shoot/, 'Tap where you want to shoot'],
+  [/BET {2}· {2}LEFT\/RIGHT ARROWS/, 'BET'],
+  [/ \((or )?1-[56]\)/, ''],
+  [/ {2}\[[A-Z0-9]+\]$/, ''],
+];
+
+export function textoTactil(crudo) {
+  if (typeof crudo !== 'string' || crudo.length < 3) return tr(crudo);
+  const t = tr(crudo);
   if (CHULETA.test(t)) return '';
+  if (IDIOMA === 'en') {
+    if (CHULETA_EN.test(t)) return '';
+    return CAMBIOS_EN.reduce((s, [de, a]) => s.replace(de, a), t);
+  }
   // "E para entrar..." pasa a "Entrar...": el boton que se enciende es ACCION
   let s = t.replace(/^E para (.)/, (_, c) => c.toUpperCase());
   for (const [de, a] of CAMBIOS) s = s.replace(de, a);

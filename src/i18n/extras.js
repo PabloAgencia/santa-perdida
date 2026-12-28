@@ -26,6 +26,8 @@ export const EXTRAS = {
   'E para comprar {0} · {1} €': 'E to buy {0} · {1} €',
   '{0} coche detrás': '{0} car behind you', '{0} coches detrás': '{0} cars behind you',
   'LOGRO': 'ACHIEVEMENT', 'RETO HECHO': 'DARE DONE',
+  '{0}. {1}  {2} a 1': '{0}. {1}  {2} to 1', 'Gana {0} ({1} a 1). Pierdes {2} €': '{0} wins ({1} to 1). You lose {2} €',
+  'moverte': 'move', 'correr': 'run',
   'coche': 'car', 'coches': 'cars', 'calle': 'street', 'escopeta': 'shotgun', 'pistola': 'pistol', 'ayer': 'yesterday',
   'la comisaria': 'the police station', 'el hospital': 'the hospital', 'bronce': 'bronze', 'ninguna': 'none',
 };

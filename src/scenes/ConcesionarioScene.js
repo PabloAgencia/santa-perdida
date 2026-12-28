@@ -23,6 +23,7 @@ export class ConcesionarioScene extends Phaser.Scene {
     const w = this.scale.width;
     const h = this.scale.height;
     this.sala = { x: w / 2 - 380, y: h / 2 - 180, w: 760, h: 340 };
+    this.margenLados = 90;   // en el movil, hueco a los lados: la palanca tapaba coches
     Audio.menuOpen();
 
     this.add.image(0, 0, 'px').setOrigin(0, 0)

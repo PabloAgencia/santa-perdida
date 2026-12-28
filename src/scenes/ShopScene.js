@@ -52,7 +52,7 @@ export class ShopScene extends Phaser.Scene {
     this.pintarLocal();
 
     // en el movil, cerca del mostrador y de la lista
-    acercar(this, 458, 640, 491);
+    acercar(this, 540, 640, 352);   // el local entero: antes cortaba el rotulo y las armas
     this.indice = 0;
     this.items = [];
     this.fondoLista = null;
