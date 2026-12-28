@@ -1,6 +1,7 @@
 import { Tactil, TACTIL } from '../core/Tactil.js';
 import { EVT_RADIO } from '../systems/RadioSystem.js';
 import { Audio } from '../core/Audio.js';
+import { montarCelebraciones } from './celebrar.js';
 import { sinTildes } from '../config/personajes.js';
 import { EventBus, EVT } from '../core/EventBus.js';
 import { GameState } from '../core/GameState.js';
@@ -169,7 +170,6 @@ export class UIScene extends Phaser.Scene {
     EventBus.on(EVT.DISTRITO, this.onDistrito);
 
     this.onHud = (d) => this.updateHud(d);
-    this.onMoney = (d) => this.setMoney(d.money);
     this.onNotify = (n) => this.notify(n);
     this.onBig = (m) => {
       // muerto o detenido: fuera la radio y los avisos, que se cruzaban
@@ -181,17 +181,16 @@ export class UIScene extends Phaser.Scene {
       this.showBigMessage(m);
     };
     EventBus.on(EVT.HUD_TICK, this.onHud);
-    EventBus.on(EVT.MONEY_CHANGED, this.onMoney);
     EventBus.on(EVT.NOTIFY, this.onNotify);
     EventBus.on(EVT.BIG_MESSAGE, this.onBig);
     this.onRadio = (r) => this.mostrarRadio(r);
     EventBus.on(EVT_RADIO, this.onRadio);
     this.buildRadio(w, h);
+    montarCelebraciones(this);
 
     this.events.once('shutdown', () => {
       EventBus.off(EVT_RADIO, this.onRadio);
       EventBus.off(EVT.HUD_TICK, this.onHud);
-      EventBus.off(EVT.MONEY_CHANGED, this.onMoney);
       EventBus.off(EVT.NOTIFY, this.onNotify);
       EventBus.off(EVT.BIG_MESSAGE, this.onBig);
       EventBus.off(EVT.DISTRITO, this.onDistrito);

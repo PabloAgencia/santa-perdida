@@ -114,6 +114,7 @@ export class SaltosSystem {
     }
     Audio.crash(0.5);
     this.scene.cameras.main.shake(160, 0.004);
+    this.scene.premios.sumar('SALTO', 20);
     GameState.flags.saltos = GameState.flags.saltos || {};
     if (!GameState.flags.saltos[s.r.id]) {
       GameState.flags.saltos[s.r.id] = true;

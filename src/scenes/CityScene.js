@@ -15,6 +15,7 @@ import { RoadNetwork } from '../world/RoadNetwork.js';
 import { TrafficSystem } from '../systems/TrafficSystem.js';
 import { TrafficLights } from '../systems/TrafficLights.js';
 import { NPCSystem } from '../systems/NPCSystem.js';
+import { PremiosSystem } from '../systems/PremiosSystem.js';
 import { PoliceSystem } from '../systems/PoliceSystem.js';
 import { FactionSystem } from '../systems/FactionSystem.js';
 import { MissionSystem } from '../systems/MissionSystem.js';
@@ -152,6 +153,8 @@ export class CityScene extends Phaser.Scene {
     this.events.once('shutdown', () => this.radio.destroy());
     this.encuentros = new EncuentroSystem(this, this.map);
     this.combat = new CombatSystem(this);
+    this.lentoHasta = 0;
+    this.premios = new PremiosSystem(this);
     this.danos = new DanoVehiculos(this);
     this.hurtCooldown = 0;
     this.buildMinimapTexture();
@@ -678,7 +681,8 @@ export class CityScene extends Phaser.Scene {
     const dtReal = Math.min(delta / 1000, 0.05);
     // un salto unico va a camara lenta (el salto en si cuenta en tiempo real)
     if (this.saltos) this.saltos.update(dtReal, this.drivingVehicle);
-    const dt = this.saltos && this.saltos.camaraLenta ? dtReal * 0.4 : dtReal;
+    const lento = (this.saltos && this.saltos.camaraLenta) || this.time.now < this.lentoHasta;
+    const dt = lento ? dtReal * 0.4 : dtReal;
     const k = this.keys;
     GameState.avanzarCooldownVenta(dt);
     if (GameState.avanzarPerdidaBusca(dt)) {
@@ -831,6 +835,7 @@ export class CityScene extends Phaser.Scene {
     }
 
     resolveVehicleCollisions(this.vehicles);
+    this.premios.update(dt);
     this.npcs.update(
       dt, this.player.x, this.player.y, this.vehicles, this.player,
       !this.drivingVehicle, this.drivingVehicle
