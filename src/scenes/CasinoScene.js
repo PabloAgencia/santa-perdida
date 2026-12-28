@@ -388,7 +388,7 @@ export class CasinoScene extends Phaser.Scene {
   textoDespacho() {
     const n = this.negocio;
     if (!GameState.esDueno(n.clave)) return `E para comprar el casino · ${n.cfg.precio.toLocaleString('es-ES')} €`;
-    if (n.ataque) return 'Te estan atacando el casino: sal a defenderlo';
+    if (n.ataque) return 'Te están atacando el casino: sal a defenderlo';
     const caja = Math.round(GameState.caja(n.clave));
     return caja > 0 ? `E para cobrar la caja del casino · ${caja} €` : 'La caja del casino esta vacia';
   }

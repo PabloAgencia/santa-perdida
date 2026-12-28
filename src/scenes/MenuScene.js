@@ -49,7 +49,7 @@ export class MenuScene extends Phaser.Scene {
         fontFamily: TITULO, stroke: '#05060a', strokeThickness: 10, fontSize: '76px', color: '#e8b54a',
       }).setOrigin(0.5);
 
-      this.add.text(w / 2, h * 0.3 + 52, 'aqui nadie pregunta de donde vienes', {
+      this.add.text(w / 2, h * 0.3 + 52, 'aquí nadie pregunta de donde vienes', {
         fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.dim,
       }).setOrigin(0.5);
 

@@ -124,10 +124,10 @@ export class TiroScene extends Phaser.Scene {
       `Ronda de ${TIRO.duracion} segundos · ${TIRO.precio} € · balas del campo`,
       medalla
         ? `Mejor medalla con esta arma: ${medalla.nombre}`
-        : `Sin medalla con esta arma todavia. Bronce da ${TIRO.medallas[0].premio} €, oro ${TIRO.medallas[2].premio} €`,
+        : `Sin medalla con esta arma todavía. Bronce da ${TIRO.medallas[0].premio} €, oro ${TIRO.medallas[2].premio} €`,
       hoy >= TIRO.topeHabilidadDia
         ? 'Hoy ya has entrenado bastante esta arma: puedes tirar, pero no sube'
-        : 'Clic para disparar. Cuanto mas al centro de la diana, mas puntos',
+        : 'Clic para disparar. Cuanto más al centro de la diana, más puntos',
     ];
     this.textoAyuda.setText(lineas.join('\n'));
     this.pie.setText('IZQUIERDA/DERECHA cambiar de arma  ·  ENTER empezar  ·  ESC salir');
@@ -311,7 +311,7 @@ export class TiroScene extends Phaser.Scene {
       premio > 0 ? `Premio por primera vez: +${premio} €` : null,
       this.ganadoHabilidad > 0.005
         ? `${this.arma.nombre}: habilidad +${this.ganadoHabilidad.toFixed(1)}`
-        : 'Hoy esta arma ya no sube mas',
+        : 'Hoy esta arma ya no sube más',
     ].filter(Boolean);
     this.textoArma.setVisible(true).setText('RONDA TERMINADA');
     this.textoNivel.setVisible(true).setText(lineas[1]).setColor(medalla ? medalla.color : COLORS.dim);
@@ -320,7 +320,7 @@ export class TiroScene extends Phaser.Scene {
     const nivel = nivelHabilidad(GameState.habilidad(this.clave));
     if (nivel > this.nivelInicial) {
       EventBus.emit(EVT.NOTIFY, {
-        text: `${this.arma.nombre}: ya eres ${HABILIDAD.nombres[nivel]}. Dispara mas junto y mas rapido`,
+        text: `${this.arma.nombre}: ya eres ${HABILIDAD.nombres[nivel]}. Dispara más junto y más rápido`,
         tone: 'money',
       });
     }

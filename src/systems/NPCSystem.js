@@ -143,7 +143,7 @@ export class NPCSystem {
       this.turnoGolpe = ESPERA_ENTRE_GOLPES;
       p.attackCooldown = 1.35;
       GameState.damage(ATTACK_DAMAGE, 'paliza');
-      EventBus.emit(EVT.NOTIFY, { text: 'Te estan dando', tone: 'danger' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Te están dando', tone: 'danger' });
     }
   }
 

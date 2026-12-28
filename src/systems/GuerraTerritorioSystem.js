@@ -151,7 +151,7 @@ export class GuerraTerritorioSystem {
   // a depender de la reputacion real, como cualquier otro de su banda.
   cancelar() {
     for (const p of this.activo.vivos) p.guerraTerritorio = false;
-    EventBus.emit(EVT.NOTIFY, { text: 'Te has alejado: la guerra se acaba aqui', tone: 'dim' });
+    EventBus.emit(EVT.NOTIFY, { text: 'Te has alejado: la guerra se acaba aquí', tone: 'dim' });
     this.activo = null;
   }
 }

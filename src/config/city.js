@@ -154,7 +154,7 @@ export const CITY = {
     // REPARTO 27-sep: antes en col3/fila10, pegado a la carcel. Ahora en la
     // esquina opuesta de la (enorme) zona industrial, lejos del estadio y de
     // donde estaba la carcel.
-    { type: 'poligono', label: 'Poligono Industrial', x: 274, y: 208, w: 17, h: 11 },
+    { type: 'poligono', label: 'Polígono Industrial', x: 274, y: 208, w: 17, h: 11 },
     // otro tramo de la franja de arena/puerto, al este de la playa y antes
     // del faro (comprobado: solo naves del puerto, nada especial)
     { type: 'aeropuerto', label: 'Aerodromo Santa Perdida', x: 210, y: 234, w: 85, h: 19 },

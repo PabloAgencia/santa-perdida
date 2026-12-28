@@ -143,9 +143,9 @@ class Cuenta {
   pintarFuera() {
     this.caja.innerHTML = `
       <h2>TU CUENTA</h2>
-      <p class="pie">Con una cuenta, tu partida se guarda tambien fuera de este
+      <p class="pie">Con una cuenta, tu partida se guarda también fuera de este
       navegador y puedes seguirla en otro sitio. Sin cuenta el juego funciona
-      igual, guardando aqui.</p>
+      igual, guardando aquí.</p>
       <form id="cuenta-form" autocomplete="on">
         <label for="cuenta-email">Correo</label>
         <input id="cuenta-email" name="email" type="email" autocomplete="username" required>
@@ -190,7 +190,7 @@ class Cuenta {
         </div>
       </form>
       <div id="cuenta-aviso"></div>
-      <div class="fila"><button type="button" id="cuenta-atras">ATRAS</button></div>
+      <div class="fila"><button type="button" id="cuenta-atras">ATRÁS</button></div>
     `;
     this.caja.querySelector('#cuenta-form-olv').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -213,7 +213,7 @@ class Cuenta {
       // A proposito no se dice si ese correo tiene cuenta o no: asi nadie
       // puede usar esta pantalla para averiguar quien esta registrado.
       this.bloquear(false);
-      this.aviso('Si ese correo tiene cuenta, ya va en camino. Mira tambien el spam.', 'bien');
+      this.aviso('Si ese correo tiene cuenta, ya va en camino. Mira también el spam.', 'bien');
     } catch (err) {
       this.bloquear(false);
       this.aviso(err.message, 'mal');
@@ -279,11 +279,11 @@ class Cuenta {
       Tus tres partidas se suben solas cada vez que guardas.</p>
       <div id="cuenta-ranuras" class="comparar"></div>
       <div class="fila">
-        <button type="button" class="principal" id="cuenta-subir">SUBIR LAS DE AQUI</button>
+        <button type="button" class="principal" id="cuenta-subir">SUBIR LAS DE AQUÍ</button>
         <button type="button" id="cuenta-bajar">VER LAS DE LA NUBE</button>
       </div>
       <div class="fila">
-        <button type="button" id="cuenta-salir">CERRAR SESION</button>
+        <button type="button" id="cuenta-salir">CERRAR SESIÓN</button>
         <button type="button" class="peligro" id="cuenta-borrar">BORRAR CUENTA</button>
       </div>
       <div id="cuenta-aviso"></div>
@@ -332,7 +332,7 @@ class Cuenta {
   // esta en los dos sitios NO se toca: eso lo decide el jugador en la
   // pantalla de partidas, viendo las dos.
   async sincronizar() {
-    this.aviso('Poniendo al dia tus partidas...');
+    this.aviso('Poniendo al día tus partidas...');
     try {
       const nube = (await Cloud.bajarTodas()) || {};
       const subidas = [];
@@ -359,7 +359,7 @@ class Cuenta {
       const partes = [];
       if (subidas.length) partes.push(`subida${subidas.length > 1 ? 's' : ''} la ${subidas.join(' y la ')}`);
       if (bajadas.length) partes.push(`traida${bajadas.length > 1 ? 's' : ''} la ${bajadas.join(' y la ')}`);
-      if (!partes.length && !enDisputa.length) partes.push('no habia nada que mover');
+      if (!partes.length && !enDisputa.length) partes.push('no había nada que mover');
 
       let texto = `Listo: ${partes.join(', ')}.`;
       if (enDisputa.length) {
@@ -401,7 +401,7 @@ class Cuenta {
       const nube = await Cloud.bajarTodas();
       this.pintarRanuras(nube);
       this.aviso(
-        subidas.length ? `Subidas las partidas ${subidas.join(', ')}` : 'No tienes ninguna partida aqui',
+        subidas.length ? `Subidas las partidas ${subidas.join(', ')}` : 'No tienes ninguna partida aquí',
         subidas.length ? 'bien' : 'mal'
       );
     } catch (err) {
@@ -418,7 +418,7 @@ class Cuenta {
       this.aviso(
         cuantas
           ? `Tienes ${cuantas} partida${cuantas > 1 ? 's' : ''} en tu cuenta. Para traerte una, ve a TUS PARTIDAS y pulsa T encima de ella.`
-          : 'Todavia no tienes ninguna partida guardada en tu cuenta',
+          : 'Todavía no tienes ninguna partida guardada en tu cuenta',
         cuantas ? 'bien' : 'mal'
       );
     } catch (err) {

@@ -96,7 +96,7 @@ export class EscenaMision {
       e.enemigos.push(enemigo);
     }
     EventBus.emit(EVT.NOTIFY, {
-      text: (o.total || 3) > 1 ? `Vienen mas · oleada ${e.oleada} de ${o.total || 3}` : 'Vienen a por ti',
+      text: (o.total || 3) > 1 ? `Vienen más · oleada ${e.oleada} de ${o.total || 3}` : 'Vienen a por ti',
       tone: 'danger',
     });
     Audio.notes([196, 185, 174.6], 0.12, 'sawtooth', 0.06);
@@ -221,7 +221,7 @@ export class EscenaMision {
       partes.push(`oleada ${e.oleada}/${e.paso.oleadas.total || 3}${vivos ? ' · quedan ' + vivos : ''}`);
     }
     const coches = e.persecutores.filter((q) => q.v.hp > 0).length;
-    if (coches) partes.push(`${coches} ${coches === 1 ? 'coche' : 'coches'} detras`);
+    if (coches) partes.push(`${coches} ${coches === 1 ? 'coche' : 'coches'} detrás`);
     return partes.length ? '  ·  ' + partes.join('  ·  ') : '';
   }
 

@@ -316,7 +316,7 @@ export const CINEMATICAS = {
   ],
 
   'la-foto-de-teresa': [
-    { fondo: 'ciudad', quien: 'teresa', texto: 'Con lo que me trajiste publico mañana. Pero un artículo sin foto no vale nada.' },
+    { fondo: 'ciudad', quien: 'teresa', texto: 'Con lo que me trajiste público mañana. Pero un artículo sin foto no vale nada.' },
     { quien: 'teresa', texto: 'Necesito una imagen: Anzures con alguien de las tres bandas. Un apretón de manos, un café, lo que sea.' },
     { quien: 'teresa', texto: 'Toma, es la cámara de mi padre. Se enfoca sola. También graba sonido, por si acaso. Tú no toques nada.' },
     { quien: 'teresa', texto: 'Y si te ven, tú no me conoces.' },
@@ -363,7 +363,7 @@ export const CINEMATICAS = {
     { solo: 'sacau-cae', quien: 'marina', texto: '¡Sacau!' },
     { solo: 'sacau-cae', quien: 'ferro', texto: 'Ya lo ves, Cero. Así se hacen las cosas. Y el puerto, desde esta noche, es mío.' },
     { solo: 'sacau-cae', quien: 'consul', texto: 'Hija... recoja lo que pueda. Desde esta noche soy un invitado en mi propio puerto.' },
-    { fondo: 'ciudad', titulo: 'SIN VUELTA ATRAS', sub: 'En Los Amarres, ya no hay marcha atrás' },
+    { fondo: 'ciudad', titulo: 'SIN VUELTA ATRÁS', sub: 'En Los Amarres, ya no hay marcha atrás' },
   ],
 
   'el-trato': [
@@ -388,7 +388,7 @@ export const CINEMATICAS = {
   ],
 
   'se-sabe': [
-    { fondo: 'ciudad', quien: 'teresa', texto: 'Publico a las seis. Con foto. Hay quien sabrá leerla y quien la romperá sin mirar.' },
+    { fondo: 'ciudad', quien: 'teresa', texto: 'Público a las seis. Con foto. Hay quien sabrá leerla y quien la romperá sin mirar.' },
     { quien: 'teresa', texto: 'Quiero que antes de las seis los tres jefes tengan un ejemplar en la mano. Uno para El Cónsul, otro para Chispa y otro para la Doña.' },
     { solo: 'grabado', quien: 'teresa', texto: 'Y con la grabación que me trajiste, nadie podrá decir que me lo he inventado.' },
     { solo: '!grabado', quien: 'teresa', texto: 'Sin grabación, es mi palabra contra la de ellos. Pero la foto vale por mil palabras.' },
@@ -802,7 +802,7 @@ export const CINEMATICAS = {
   // EPILOGO — UN AÑO DESPUES (sale detras del final de cada camino)
   // =====================================================================
   epilogo: [
-    { fondo: 'ciudad', titulo: 'UN AÑO DESPUES', sub: 'Santa Perdida' },
+    { fondo: 'ciudad', titulo: 'UN AÑO DESPUÉS', sub: 'Santa Perdida' },
     { solo: 'final-amarres', fondo: 'muelle', texto: 'Marina Roig manda en el puerto. Los barcos vuelven a entrar con luces. Lo que llevan dentro, eso no ha cambiado tanto.' },
     { solo: 'final-amarres', texto: 'En el despacho del muelle hay una foto de su padre. Debajo, una sola palabra: «socio».' },
     { solo: 'final-rompiente', fondo: 'barrio', texto: 'Los Rompientes siguen en pie. En la barricada principal hay un mural de tres metros: un chaval de veintitrés años con una sonrisa de pillo. Debajo pone «CHISPA».' },

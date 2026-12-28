@@ -45,20 +45,20 @@ export const PISOS = {
   },
   comercial: {
     nombre: 'Estudio sobre la tienda',
-    descripcion: 'Entrada por el callejon de atras.',
+    descripcion: 'Entrada por el callejon de atrás.',
     precio: 5000,
     plazas: 2,
     lamina: 'interior-piso-estudio',
   },
   industrial: {
-    nombre: 'Nave en el poligono',
+    nombre: 'Nave en el polígono',
     descripcion: 'Fria y vacia, pero caben coches.',
     precio: 7500,
     plazas: 3,
     lamina: 'interior-piso-nave',
   },
   puerto: {
-    nombre: 'Almacen del puerto',
+    nombre: 'Almacén del puerto',
     descripcion: 'Huele a gasoil. El porton da directo al muelle.',
     precio: 11000,
     plazas: 4,
@@ -66,7 +66,7 @@ export const PISOS = {
   },
   centro: {
     nombre: 'Apartamento del Centro',
-    descripcion: 'Lo mas caro de Santa Perdida, y se nota.',
+    descripcion: 'Lo más caro de Santa Perdida, y se nota.',
     precio: 16000,
     plazas: 4,
     lamina: 'interior-piso-centro',
@@ -81,7 +81,7 @@ export const PISOS = {
 // PisoSystem.colocarAtico() aparte del bucle de siempre.
 export const PISO_ATICO = {
   nombre: 'Atico de la Torre Sombra',
-  descripcion: 'Toda la ciudad a los pies. El mas caro con diferencia.',
+  descripcion: 'Toda la ciudad a los pies. El más caro con diferencia.',
   precio: 28000,
   plazas: 5,
   lamina: 'interior-piso-atico',

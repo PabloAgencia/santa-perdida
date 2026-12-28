@@ -686,7 +686,7 @@ export class CityScene extends Phaser.Scene {
     const k = this.keys;
     GameState.avanzarCooldownVenta(dt);
     if (GameState.avanzarPerdidaBusca(dt)) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Te has librado de la policia', tone: 'money' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Te has librado de la policía', tone: 'money' });
     }
 
     // acabas de morir: el mundo se congela un instante mientras el cuerpo
@@ -1066,7 +1066,7 @@ export class CityScene extends Phaser.Scene {
     EventBus.emit(EVT.BIG_MESSAGE, {
       title: busted ? 'TE HAN DETENIDO' : 'ESTAS MUERTO',
       subtitle: busted
-        ? `Sales de comisaria sin armas. Fianza: ${fee} €`
+        ? `Sales de comisaría sin armas. Fianza: ${fee} €`
         : `Despiertas en el hospital sin armas. Te cobran ${fee} €`,
     });
 
@@ -1198,7 +1198,7 @@ export class CityScene extends Phaser.Scene {
   entrarEnLaArmeria() {
     if (!this.shops || !this.shops.cerca) return false;
     if (GameState.wanted > 0) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no te abren', tone: 'danger' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no te abren', tone: 'danger' });
       return true;
     }
     Audio.engine(false, 0, false);
@@ -1221,7 +1221,7 @@ export class CityScene extends Phaser.Scene {
     // como en un piso o el concesionario. La cuota se cobra en la puerta.
     if (local.cfg.accion === 'gimnasio') {
       if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no puedes entrar', tone: 'danger' });
+        EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no puedes entrar', tone: 'danger' });
         return true;
       }
       if (!GameState.canAfford(local.cfg.precio)) {
@@ -1242,7 +1242,7 @@ export class CityScene extends Phaser.Scene {
     // parados en la puerta.
     if (local.cfg.accion === 'club') {
       if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no te dejan pasar', tone: 'danger' });
+        EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no te dejan pasar', tone: 'danger' });
         return true;
       }
       if (!GameState.canAfford(local.cfg.precio)) {
@@ -1262,7 +1262,7 @@ export class CityScene extends Phaser.Scene {
     // no se cobra nada: entrar es gratis.
     if (SE_ENTRA.includes(local.cfg.clave)) {
       if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no puedes entrar', tone: 'danger' });
+        EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no puedes entrar', tone: 'danger' });
         return true;
       }
       this.interiorDoor = { x: local.x, y: local.y, edificio: local.edificio };
@@ -1311,7 +1311,7 @@ export class CityScene extends Phaser.Scene {
     // la caja se hace dentro, en el despacho (CasinoScene).
     if (n.clave === claveNegocio('casino')) {
       if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no te dejan pasar', tone: 'danger' });
+        EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no te dejan pasar', tone: 'danger' });
         return true;
       }
       this.interiorDoor = { x: n.x, y: n.y, edificio: n.edificio };
@@ -1342,7 +1342,7 @@ export class CityScene extends Phaser.Scene {
   iniciarGuerraCerca() {
     if (!this.guerra || !this.guerra.cerca) return false;
     if (GameState.wanted > 0) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no es buen momento', tone: 'danger' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no es buen momento', tone: 'danger' });
       return true;
     }
     this.guerra.iniciar(this.guerra.cerca);
@@ -1355,7 +1355,7 @@ export class CityScene extends Phaser.Scene {
     if (!this.concesionario || !this.concesionario.cerca) return false;
 
     if (GameState.wanted > 0) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no puedes entrar', tone: 'danger' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no puedes entrar', tone: 'danger' });
       return true;
     }
     this.interiorDoor = { x: this.concesionario.puerta.x, y: this.concesionario.puerta.y, edificio: this.concesionario.puerta.edificio };
@@ -1418,7 +1418,7 @@ export class CityScene extends Phaser.Scene {
     if (d > 60) return false;
 
     if (GameState.wanted > 0) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no puedes entrar', tone: 'danger' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no puedes entrar', tone: 'danger' });
       return true;
     }
 
@@ -1455,7 +1455,7 @@ export class CityScene extends Phaser.Scene {
     }
 
     if (GameState.wanted > 0) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no puedes entrar', tone: 'danger' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no puedes entrar', tone: 'danger' });
       return true;
     }
     this.interiorDoor = { x: piso.x, y: piso.y, edificio: piso.edificio };
@@ -1726,7 +1726,7 @@ export class CityScene extends Phaser.Scene {
   guiaInicial() {
     if (GameState.flags.guiaVista || Object.keys(GameState.flags.misiones || {}).length) return;
     const pasos = TACTIL
-      ? ['Pulgar izquierdo para andar', 'ACCION para subir a un coche y hablar', 'Entra en el haz de luz para aceptar trabajos']
+      ? ['Pulgar izquierdo para andar', 'ACCIÓN para subir a un coche y hablar', 'Entra en el haz de luz para aceptar trabajos']
       : ['WASD para andar, SHIFT para correr', 'E para subir a un coche y hablar', 'M abre el mapa, ESC la pausa'];
     pasos.forEach((text, i) => this.time.delayedCall(1500 + i * 3200, () => {
       GameState.flags.guiaVista = true;

@@ -95,7 +95,7 @@ export class GimnasioScene extends Phaser.Scene {
     this.aviso = this.add.text(w / 2, h - 48, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '16px', color: COLORS.ink,
     }).setOrigin(0.5);
-    this.add.text(w / 2, h - 24, 'WASD para moverte  ·  E en una maquina o en la puerta', {
+    this.add.text(w / 2, h - 24, 'WASD para moverte  ·  E en una máquina o en la puerta', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 2, fontSize: '13px', color: COLORS.dim,
     }).setOrigin(0.5);
 
@@ -328,7 +328,7 @@ export class GimnasioScene extends Phaser.Scene {
       this.aviso.setText('Por hoy ya has entrenado bastante. Vuelve mañana');
     } else {
       this.aviso.setColor('#8a8578');
-      this.aviso.setText('No ha contado ninguna. Otra vez, con mas ritmo');
+      this.aviso.setText('No ha contado ninguna. Otra vez, con más ritmo');
     }
     this.confirmacion = 3;
     this.jugador.setTexture(texturaDelJugador(this, 0, GameState));

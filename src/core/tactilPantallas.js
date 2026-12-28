@@ -28,7 +28,7 @@ function aPie(s) {
     || !!(s.encuentros && s.encuentros.actual && s.encuentros.actual.dentro);
   const b = [
     { tecla: 'F', sitio: 'a', icono: `icono-${arma.clave}`, texto: arma.cuerpo ? 'PEGAR' : 'DISPARAR', repite: !arma.cuerpo },
-    { tecla: 'E', sitio: 'b', texto: 'ACCION', vivo: hay },
+    { tecla: 'E', sitio: 'b', texto: 'ACCIÓN', vivo: hay },
     { tecla: 'TAB', sitio: 'c', texto: 'ARMA' },
   ];
   if (s.combat.objetivo) b.push({ tecla: 'Q', sitio: 'd', texto: 'OBJETIVO' });
@@ -43,7 +43,7 @@ function alVolante(s) {
     { tecla: 'W', sitio: 'a', texto: 'GAS', clase: 'gas' },
     { tecla: 'S', sitio: 'b', texto: 'FRENO', clase: 'freno' },
     { tecla: 'SPACE', sitio: 'c', texto: 'F. MANO' },
-    { tecla: 'E', sitio: 'd', texto: hay ? 'ACCION' : 'BAJAR', vivo: hay },
+    { tecla: 'E', sitio: 'd', texto: hay ? 'ACCIÓN' : 'BAJAR', vivo: hay },
   ];
   // el disparo va a la IZQUIERDA: el pulgar derecho no puede soltar el gas
   if (!arma.cuerpo && !arma.dosManos) {
@@ -60,7 +60,7 @@ function alVolante(s) {
 function interior(s) {
   const pega = !!(s.keys && s.keys.atacar);
   const b = [{
-    tecla: 'E', sitio: pega ? 'b' : 'a', texto: 'ACCION',
+    tecla: 'E', sitio: pega ? 'b' : 'a', texto: 'ACCIÓN',
     vivo: !!(s.aviso && s.aviso.text && !(s.confirmacion > 0)),
   }];
   if (pega) {
@@ -150,7 +150,7 @@ export const PANTALLAS = {
     const nueva = s.modo === 'nueva';
     const b = [{
       tecla: 'ENTER', sitio: 'fila', vivo: true,
-      texto: hay ? (nueva ? 'EMPEZAR DE CERO' : 'SEGUIR') : 'EMPEZAR AQUI',
+      texto: hay ? (nueva ? 'EMPEZAR DE CERO' : 'SEGUIR') : 'EMPEZAR AQUÍ',
     }];
     if (hay && !nueva) b.push({ tecla: 'N', sitio: 'fila', texto: 'DE CERO' });
     if (hay) b.push({ tecla: 'B', sitio: 'fila', texto: 'BORRAR' });

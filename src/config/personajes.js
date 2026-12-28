@@ -255,4 +255,3 @@ export const NOMBRE_BANDA = {
 };
 
 // Bungee no tiene tildes: para las placas y los titulos
-export const sinTildes = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, (m, i, s) => (s[i - 1] === 'n' || s[i - 1] === 'N') && m === '̃' ? m : '').normalize('NFC');

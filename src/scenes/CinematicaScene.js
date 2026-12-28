@@ -1,6 +1,6 @@
 import { TACTIL } from '../core/Tactil.js';
 import { Audio } from '../core/Audio.js';
-import { PERSONAJES, COLOR_BANDA, sinTildes } from '../config/personajes.js';
+import { PERSONAJES, COLOR_BANDA } from '../config/personajes.js';
 import { GameState } from '../core/GameState.js';
 import { texturaRetrato } from '../world/retratos.js';
 import { cumpleTodas } from '../core/condiciones.js';
@@ -175,7 +175,7 @@ export class CinematicaScene extends Phaser.Scene {
     this.retrato.setVisible(conCara);
     this.marcoRetrato.setVisible(conCara);
     this.placa.setVisible(conCara);
-    this.nombre.setText(conCara ? sinTildes(quien.alias).toUpperCase() : '');
+    this.nombre.setText(conCara ? quien.alias.toUpperCase() : '');
     // si el mote ya es su nombre (Marina), no se repite
     this.nombreReal.setText(conCara && quien.alias !== quien.nombre.split(' ')[0] ? quien.nombre : '');
     // apuntado como conocido: sale en la pantalla de PERSONAJES (PauseScene)

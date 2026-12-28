@@ -68,7 +68,7 @@ export const INTERIORES = {
     muebles: [
       // la cocina del fondo: freidoras y planchas
       { tipo: 'cocina', x: 320, y: 38, w: 600, h: 46 },
-      { tipo: 'cartel', x: 200, y: 12, w: 120, h: 22, texto: 'MENU', color: 0xe8b54a, solido: false },
+      { tipo: 'cartel', x: 200, y: 12, w: 120, h: 22, texto: 'MENÚ', color: 0xe8b54a, solido: false },
       { tipo: 'cartel', x: 440, y: 12, w: 120, h: 22, texto: 'CUBO x12', color: 0xd9384a, solido: false },
       // el mostrador corrido
       { tipo: 'mostrador', x: 320, y: 120, w: 380, h: 30, color: 0xd9384a },

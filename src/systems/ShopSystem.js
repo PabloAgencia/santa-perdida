@@ -98,7 +98,7 @@ export class ShopSystem {
 
       // pasar por delante basta para que quede marcada en el mapa
       if (d < DESCUBRE && GameState.descubrir(t.clave)) {
-        EventBus.emit(EVT.NOTIFY, { text: 'Nuevo sitio: armeria', tone: 'objective' });
+        EventBus.emit(EVT.NOTIFY, { text: 'Nuevo sitio: armería', tone: 'objective' });
         EventBus.emit(EVT.STATS_CHANGED, { descubierto: t.clave });
       }
       if (!enCoche && d < ALCANCE) this.cerca = t;

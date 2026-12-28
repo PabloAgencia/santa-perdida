@@ -131,7 +131,7 @@ export class Ruleta extends Mesa {
     this.bloqueaApuesta = true;
     this.bGirar.setActivo(false);
     this.resultadoTxt.setText('');
-    this.decir(`${this.apuesta} € al ${this.textoApuesta()}... no va mas`, '#e8c860');
+    this.decir(`${this.apuesta} € al ${this.textoApuesta()}... no va más`, '#e8c860');
 
     const sale = Phaser.Math.Between(0, 36);
     this.enJuego.sale = sale;

@@ -35,7 +35,7 @@ class GameStateClass {
     // cambia algo que se nota al jugar: no hay numeros de adorno.
     this.atributos = {
       grasa: 25,      // comer sube, correr baja. Mucha: lento pero aguantas
-      musculo: 20,    // pegar y el gimnasio. Mas daño y mas vida maxima
+      musculo: 20,    // pegar y el gimnasio. Mas daño y mas vida máxima
       aguante: 30,    // cuanto puedes correr seguido
       volante: 15,    // conduciendo. El coche agarra mejor
       punteria: 0,    // disparando (cuando existan las armas)
@@ -380,7 +380,7 @@ class GameStateClass {
   // vive el efecto:
   //   reparto     mas tiempo para entregar         JobSystem.offerNew
   //   taxista     coches mas rapidos, siempre       Vehicle.update (input.atajos)
-  //   ambulancia  mas vida maxima                   el getter de vidaMaxima
+  //   ambulancia  mas vida máxima                   el getter de vidaMaxima
   //   justiciero  el chaleco aguanta mas (a lo San  el getter de blindajeMaximo,
   //               Andreas: nivel de Vigilante alto   unas lineas mas abajo
   //               = mas blindaje al equiparte)

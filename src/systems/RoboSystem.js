@@ -123,7 +123,7 @@ export class RoboSystem {
       casas.push({ x: puerta.x, y: puerta.y, edificio: b, objetos: null, despierto: false, vacia: false });
     }
     if (casas.length === 0) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Por aqui no hay casas que robar', tone: 'dim' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Por aquí no hay casas que robar', tone: 'dim' });
       return;
     }
     this.activo = { furgoneta: v, casas, carga: [], marcas: [] };
@@ -136,7 +136,7 @@ export class RoboSystem {
     Audio.notes([262, 330, 392], 0.12, 'triangle', 0.1);
     EventBus.emit(EVT.BIG_MESSAGE, { title: 'ROBO', subtitle: 'Entra en las casas marcadas sin hacer ruido' });
     EventBus.emit(EVT.NOTIFY, {
-      text: `Hasta las 06:00 · caben ${ROBO.capacidad} cosas · vendelo en un almacen (poligono o puerto)`, tone: 'objective',
+      text: `Hasta las 06:00 · caben ${ROBO.capacidad} cosas · vendelo en un almacén (polígono o puerto)`, tone: 'objective',
     });
   }
 
@@ -224,11 +224,11 @@ export class RoboSystem {
     if (!this.cerca) return false;
     if (this.cerca.tipo === 'casa') {
       if (r.carga.length >= ROBO.capacidad) {
-        EventBus.emit(EVT.NOTIFY, { text: 'La furgoneta esta llena: llevala al almacen', tone: 'dim' });
+        EventBus.emit(EVT.NOTIFY, { text: 'La furgoneta esta llena: llevala al almacén', tone: 'dim' });
         return true;
       }
       if (GameState.wanted > 0) {
-        EventBus.emit(EVT.NOTIFY, { text: 'Con la policia detras no es momento', tone: 'danger' });
+        EventBus.emit(EVT.NOTIFY, { text: 'Con la policía detrás no es momento', tone: 'danger' });
         return true;
       }
       const c = this.cerca.casa;
@@ -275,7 +275,7 @@ export class RoboSystem {
     });
     this.cargando = null;
     if (r.carga.length >= ROBO.capacidad) {
-      EventBus.emit(EVT.NOTIFY, { text: 'Furgoneta llena: al almacen', tone: 'objective' });
+      EventBus.emit(EVT.NOTIFY, { text: 'Furgoneta llena: al almacén', tone: 'objective' });
     }
   }
 
@@ -291,12 +291,12 @@ export class RoboSystem {
     GameState.bumpStat('robado', total);
     GameState.bumpStat('robos', r.carga.length);
     Audio.notes([392, 523.25, 659.25, 783.99], 0.09);
-    EventBus.emit(EVT.BIG_MESSAGE, { title: `+${total} €`, subtitle: `${r.carga.length} cosas vendidas en el almacen` });
+    EventBus.emit(EVT.BIG_MESSAGE, { title: `+${total} €`, subtitle: `${r.carga.length} cosas vendidas en el almacén` });
     // EL PREMIO DE SAN ANDREAS: al pasar de 10.000 € robados en total
     if (antes < ROBO.premioTotal && antes + total >= ROBO.premioTotal) {
       GameState.flags.aguanteInfinito = true;
       this.scene.time.delayedCall(2600, () => EventBus.emit(EVT.BIG_MESSAGE, {
-        title: 'AGUANTE INFINITO', subtitle: `Mas de ${ROBO.premioTotal.toLocaleString('es-ES')} € robados: ya no te cansas al correr`,
+        title: 'AGUANTE INFINITO', subtitle: `Más de ${ROBO.premioTotal.toLocaleString('es-ES')} € robados: ya no te cansas al correr`,
       }));
     }
     // se puede seguir robando esa misma noche con la furgoneta vacia
@@ -318,7 +318,7 @@ export class RoboSystem {
       texto = `Lleva ${this.cargando.nombre.toLowerCase()} a la furgoneta`;
     } else if (r.carga.length >= ROBO.capacidad) {
       target = this.almacenCerca(r.furgoneta.x, r.furgoneta.y);
-      texto = 'Furgoneta llena: al almacen';
+      texto = 'Furgoneta llena: al almacén';
     } else {
       const libres = r.casas.filter((c) => !c.vacia);
       if (libres.length) {

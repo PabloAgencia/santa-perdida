@@ -93,7 +93,7 @@ class CloudSave {
     if (m.includes('unable to validate email') || m.includes('invalid email')) {
       return 'Ese correo no parece valido';
     }
-    if (m.includes('failed to fetch') || m.includes('networkerror')) return 'Sin conexion';
+    if (m.includes('failed to fetch') || m.includes('networkerror')) return 'Sin conexión';
     return msg;
   }
 

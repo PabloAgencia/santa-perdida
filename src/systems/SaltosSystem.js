@@ -120,9 +120,9 @@ export class SaltosSystem {
       GameState.flags.saltos[s.r.id] = true;
       s.r.dibujo.setAlpha(0.6);
       const hechos = Object.keys(GameState.flags.saltos).length;
-      GameState.addMoney(PREMIO, 'salto unico');
+      GameState.addMoney(PREMIO, 'salto único');
       EventBus.emit(EVT.BIG_MESSAGE, {
-        title: 'SALTO UNICO', subtitle: `${hechos} de ${this.rampas.length}  ·  +${PREMIO} €`, color: '#e8b54a',
+        title: 'SALTO ÚNICO', subtitle: `${hechos} de ${this.rampas.length}  ·  +${PREMIO} €`, color: '#e8b54a',
       });
     } else {
       EventBus.emit(EVT.NOTIFY, { text: 'Buen salto', tone: 'money' });

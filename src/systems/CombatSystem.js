@@ -356,7 +356,7 @@ export class CombatSystem {
       const nivel = GameState.subirHabilidad(arma.clave, HABILIDAD.porAcierto);
       if (nivel !== null) {
         EventBus.emit(EVT.NOTIFY, {
-          text: `${arma.nombre}: ya eres ${HABILIDAD.nombres[nivel]}. Dispara mas junto y mas rapido`,
+          text: `${arma.nombre}: ya eres ${HABILIDAD.nombres[nivel]}. Dispara más junto y más rápido`,
           tone: 'money',
         });
       }

@@ -44,7 +44,7 @@ export class MercadoScene extends Phaser.Scene {
     const anchoFila = 460;
     const y0 = h / 2 - 90;
     if (this.filas.length === 0) {
-      this.add.text(w / 2, y0 + 20, 'No hay desguaces descubiertos todavia', {
+      this.add.text(w / 2, y0 + 20, 'No hay desguaces descubiertos todavía', {
         fontFamily: FONT, fontSize: '15px', color: COLORS.dim,
       }).setOrigin(0.5);
     } else {

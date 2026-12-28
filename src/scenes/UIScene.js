@@ -2,7 +2,7 @@ import { Tactil, TACTIL } from '../core/Tactil.js';
 import { EVT_RADIO } from '../systems/RadioSystem.js';
 import { Audio } from '../core/Audio.js';
 import { montarCelebraciones } from './celebrar.js';
-import { sinTildes } from '../config/personajes.js';
+
 import { EventBus, EVT } from '../core/EventBus.js';
 import { GameState } from '../core/GameState.js';
 import { COLORS, TILE, BUSCA_MAXIMA } from '../config/balance.js';
@@ -213,8 +213,8 @@ export class UIScene extends Phaser.Scene {
   }
 
   mostrarRadio(r) {
-    this.radioEmisora.setText((r.noticia ? 'ULTIMA HORA · ' : '') + r.emisora);
-    this.radioTexto.setText(sinTildes(r.texto).replace(/[¿¡]/g, ''));
+    this.radioEmisora.setText((r.noticia ? 'ÚLTIMA HORA · ' : '') + r.emisora);
+    this.radioTexto.setText(r.texto.replace(/[¿¡]/g, ''));
     const alto = this.radioTexto.height + 44;
     this.radioFondo.setDisplaySize(TACTIL ? 510 : Math.min(740, this.scale.width - 40), alto).setPosition(0, alto / 2 - 34);
     this.tweens.killTweensOf(this.radioCaja);
@@ -381,9 +381,9 @@ export class UIScene extends Phaser.Scene {
   // el texto de "E para..." de los negocios
   textoNegocio(n) {
     // el casino se compra y se cobra dentro, en el despacho
-    if (n.esCasino) return n.enAtaque ? `${n.nombre}: ¡te lo estan atacando!` : `E para entrar · ${n.nombre}`;
+    if (n.esCasino) return n.enAtaque ? `${n.nombre}: ¡te lo están atacando!` : `E para entrar · ${n.nombre}`;
     if (!n.esTuyo) return `E para comprar ${n.nombre} · ${n.precio} €`;
-    if (n.enAtaque) return `${n.nombre}: ¡te lo estan atacando!`;
+    if (n.enAtaque) return `${n.nombre}: ¡te lo están atacando!`;
     if (n.caja <= 0) return `${n.nombre}: la caja esta vacia`;
     return `E para cobrar ${n.nombre} · ${n.caja} €`;
   }
@@ -571,7 +571,7 @@ export class UIScene extends Phaser.Scene {
     }
   }
 
-  // la vida maxima sube con el musculo, asi que la barra se mide contra ella
+  // la vida máxima sube con el musculo, asi que la barra se mide contra ella
   updateHealth(health, maximo = 100) {
     const ratio = Phaser.Math.Clamp(health / (maximo || 100), 0, 1);
     this.healthBar.setDisplaySize(Math.max(0, this.healthAncho * ratio), 12);
@@ -692,7 +692,7 @@ export class UIScene extends Phaser.Scene {
     this.updateAliento(d.aliento ?? 1);
     this.accionTexto.setText(
       d.roboTexto ? d.roboTexto
-        : d.tiendaCerca ? 'E para entrar en la armeria'
+        : d.tiendaCerca ? 'E para entrar en la armería'
         : d.armasConfCerca ? 'E para recuperar tus armas · 500 €'
         : d.localCerca ? this.textoLocal(d.localCerca)
         : d.negocioCerca ? this.textoNegocio(d.negocioCerca)
@@ -701,7 +701,7 @@ export class UIScene extends Phaser.Scene {
             : `E para entregar el ${d.gruaCerca.nombre} en la grua · ${d.gruaCerca.pago} €`)
         : d.desguaceCerca ? (d.desguaceCerca.cooldown
             ? `Espera ${d.desguaceCerca.cooldown} s para vender otro coche`
-            : `E para vender el coche aqui · ${d.desguaceCerca.pago} €`)
+            : `E para vender el coche aquí · ${d.desguaceCerca.pago} €`)
         : d.carreraCerca ? 'E para empezar la carrera'
         : d.guerraCerca ? `E para desafiar a ${d.guerraCerca}`
         : d.concesionarioCerca ? 'E para entrar en el concesionario'

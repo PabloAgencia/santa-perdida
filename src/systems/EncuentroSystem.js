@@ -17,11 +17,11 @@ const RECADO_ENTRE = [250, 550];    // el recado, cerca de donde te lo dan
 const VIDA_SIN_HABLAR = 65;          // si no te acercas a tiempo, se va
 
 const RECADOS = [
-  'Un vecino necesita que le lleves esto aqui cerca',
-  'Un recado rapido, nada complicado',
+  'Un vecino necesita que le lleves esto aquí cerca',
+  'Un recado rápido, nada complicado',
   'Hazme un favor y llevale esto a alguien',
   'Dale esto a un colega antes de que se enfrie',
-  'Necesito que corras un encargo, aqui mismo',
+  'Necesito que corras un encargo, aquí mismo',
 ];
 
 export class EncuentroSystem {

@@ -125,7 +125,7 @@ export class DanoVehiculos {
         v.ardiendo = 0.001;
         Audio.notes([90, 70], 0.2, 'sawtooth', 0.08);
         if (v.occupied) {
-          EventBus.emit(EVT.NOTIFY, { text: '¡El coche arde! Sal de ahi', tone: 'danger' });
+          EventBus.emit(EVT.NOTIFY, { text: '¡El coche arde! Sal de ahí', tone: 'danger' });
         }
         continue;
       }

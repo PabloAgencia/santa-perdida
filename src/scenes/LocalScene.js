@@ -437,7 +437,7 @@ export class LocalScene extends Phaser.Scene {
     this.dependiente.setRotation(Math.atan2(this.py - this.dependiente.y, this.px - this.dependiente.x));
     this.tweens.add({ targets: this.dependiente, scale: 0.86, duration: 160, yoyo: false });
     this.aviso.setColor('#d9584a');
-    this.aviso.setText('¡LA CAJA! ¡RAPIDO!');
+    this.aviso.setText('¡LA CAJA! ¡RÁPIDO!');
     for (const c of this.clientes) {
       if (!c.caido && c.cuerpo) c.huyendo = true;
     }
@@ -472,7 +472,7 @@ export class LocalScene extends Phaser.Scene {
     const llevado = this.robo.llevado;
     this.robo = null;
     this.decir(
-      motivo ? `${motivo} · +${llevado} €` : `¡Atraco! +${llevado} €  ·  ya han llamado a la policia`,
+      motivo ? `${motivo} · +${llevado} €` : `¡Atraco! +${llevado} €  ·  ya han llamado a la policía`,
       '#d9584a'
     );
     this.confirmacion = 3;

@@ -14,7 +14,7 @@ export const FACTIONS = {
     // HISTORIA-SANTA-PERDIDA.txt: el "dador de mision" ya no es una banda
     // sin cara, es su jefe en persona. El sprite sigue siendo el mismo
     // (`gang-amarres-0`), solo cambia el nombre que se lee encima.
-    jefe: { nombre: 'Baltasar Roig', alias: 'El Consul' },
+    jefe: { nombre: 'Baltasar Roig', alias: 'El Cónsul' },
   },
   rompiente: {
     key: 'rompiente',

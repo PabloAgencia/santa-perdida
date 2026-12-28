@@ -137,7 +137,7 @@ export class PoliceSystem {
         const aviso = { testigo: p, t: 3, x, y, nivel: nivelMinimo };
         this.avisos.push(aviso);
         if (GameState.wanted < nivelMinimo) this.pintarMovil(aviso);
-        if (GameState.wanted < nivelMinimo) EventBus.emit(EVT.NOTIFY, { text: 'Un testigo esta llamando a la policia. Callale antes de que cuelgue', tone: 'danger' });
+        if (GameState.wanted < nivelMinimo) EventBus.emit(EVT.NOTIFY, { text: 'Un testigo esta llamando a la policía. Callale antes de que cuelgue', tone: 'danger' });
       }
       return false;
     }

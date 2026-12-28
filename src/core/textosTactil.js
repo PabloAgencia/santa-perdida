@@ -55,7 +55,7 @@ export const CONTROLES_TACTIL = [
   ['PULGAR IZQUIERDO', 'moverte'],
   ['EMPUJAR HASTA EL BORDE', 'correr'],
   ['EL PUÑO O EL ARMA', 'pegar o disparar'],
-  ['ACCION', 'coches, puertas y gente'],
+  ['ACCIÓN', 'coches, puertas y gente'],
   ['ARMA', 'cambiar de arma'],
   ['OBJETIVO', 'apuntar a otro'],
   ['TOCAR A ALGUIEN', 'ir a por el'],

@@ -1,6 +1,6 @@
 import { GameState } from '../core/GameState.js';
 import { Audio } from '../core/Audio.js';
-import { PERSONAJES, COLOR_BANDA, NOMBRE_BANDA, sinTildes } from '../config/personajes.js';
+import { PERSONAJES, COLOR_BANDA, NOMBRE_BANDA } from '../config/personajes.js';
 import { texturaRetrato } from '../world/retratos.js';
 import { CINEMATICAS } from '../config/cinematicas.js';
 
@@ -90,7 +90,7 @@ export class PersonajesScene extends Phaser.Scene {
         .on('pointerdown', () => this.elegir(i))
         .on('pointerover', () => { if (this.indice !== i) this.elegir(i); });
       const raya = this.add.image(44, y, 'px').setDisplaySize(5, 23).setTint(COLOR_BANDA[p.banda] || 0x8a8578);
-      const mote = this.add.text(58, y, sinTildes(p.alias).toUpperCase(), {
+      const mote = this.add.text(58, y, p.alias.toUpperCase(), {
         fontFamily: FONT, fontSize: '16px', color: '#f2efe6', stroke: '#05060a', strokeThickness: 2,
       }).setOrigin(0, 0.5);
       return { fondo, raya, mote };
@@ -121,7 +121,7 @@ export class PersonajesScene extends Phaser.Scene {
     add(this.add.rectangle(x0 + 130, 245, 213, 239).setStrokeStyle(3, color));
 
     const tx = x0 + 270;
-    add(this.add.text(tx, 132, sinTildes(p.alias).toUpperCase(), {
+    add(this.add.text(tx, 132, p.alias.toUpperCase(), {
       fontFamily: FONT, fontSize: '40px', color: '#f2efe6', stroke: '#05060a', strokeThickness: 5,
     }));
     add(this.add.text(tx, 184, `${p.nombre} · ${p.edad} años`, {

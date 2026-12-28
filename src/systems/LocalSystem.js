@@ -352,7 +352,7 @@ export function servir(cfg) {
 
   if (cfg.accion === 'comer') {
     if (GameState.health >= GameState.vidaMaxima) {
-      return { texto: 'No te cabe mas', tono: 'dim' };
+      return { texto: 'No te cabe más', tono: 'dim' };
     }
     GameState.spendMoney(cfg.precio, 'comida');
     GameState.heal(CURAS.comida);

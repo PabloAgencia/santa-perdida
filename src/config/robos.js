@@ -44,12 +44,12 @@ export const ROBO = {
 // lo que se puede llevar de una casa. `pesado` = vas mas lento con ello.
 export const OBJETOS_ROBO = [
   { clave: 'tele', nombre: 'Television', valor: 320, pesado: true, w: 40, h: 12, color: 0x15181d },
-  { clave: 'equipo', nombre: 'Equipo de musica', valor: 210, pesado: false, w: 30, h: 16, color: 0x3a3d42 },
+  { clave: 'equipo', nombre: 'Equipo de música', valor: 210, pesado: false, w: 30, h: 16, color: 0x3a3d42 },
   { clave: 'consola', nombre: 'Videoconsola', valor: 190, pesado: false, w: 18, h: 12, color: 0xf2efe6 },
   { clave: 'ordenador', nombre: 'Ordenador', valor: 260, pesado: true, w: 26, h: 20, color: 0xc8c4b8 },
   { clave: 'microondas', nombre: 'Microondas', valor: 90, pesado: false, w: 26, h: 18, color: 0xdcd8cc },
   { clave: 'joyero', nombre: 'Joyero', valor: 380, pesado: false, w: 16, h: 12, color: 0x8a3a2a },
   { clave: 'cuadro', nombre: 'Cuadro', valor: 160, pesado: false, w: 34, h: 8, color: 0xb8862a },
   { clave: 'plata', nombre: 'Cuberteria de plata', valor: 230, pesado: false, w: 24, h: 10, color: 0xc4c8cc },
-  { clave: 'lampara', nombre: 'Lampara de diseño', valor: 120, pesado: false, w: 14, h: 14, color: 0xe8c860 },
+  { clave: 'lampara', nombre: 'Lámpara de diseño', valor: 120, pesado: false, w: 14, h: 14, color: 0xe8c860 },
 ];

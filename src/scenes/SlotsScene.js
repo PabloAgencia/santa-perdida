@@ -144,7 +144,7 @@ export class SlotsScene extends Phaser.Scene {
     const horas = Math.floor(min / 60);
     if (horas < 24) return `hace ${horas} h`;
     const dias = Math.floor(horas / 24);
-    return dias === 1 ? 'ayer' : `hace ${dias} dias`;
+    return dias === 1 ? 'ayer' : `hace ${dias} días`;
   }
 
   pintar() {
@@ -167,7 +167,7 @@ export class SlotsScene extends Phaser.Scene {
       } else {
         f.titulo.setText('RANURA VACIA');
         f.titulo.setColor(elegida ? '#e8b54a' : '#5f5a50');
-        f.detalle.setText('Aqui puedes empezar una partida nueva');
+        f.detalle.setText('Aquí puedes empezar una partida nueva');
       }
 
       const enNube = this.nube && this.nube[i + 1];
@@ -177,8 +177,8 @@ export class SlotsScene extends Phaser.Scene {
     const hay = SaveSystem.hasSave(this.indice + 1);
     const enNube = this.nube && this.nube[this.indice + 1];
     const nueva = this.modo === 'nueva';
-    const opciones = [hay ? (nueva ? 'ENTER empezar de cero (pide confirmar)' : 'ENTER seguir') : 'ENTER empezar aqui'];
-    if (hay && !nueva) opciones.push('N empezar de cero aqui');
+    const opciones = [hay ? (nueva ? 'ENTER empezar de cero (pide confirmar)' : 'ENTER seguir') : 'ENTER empezar aquí'];
+    if (hay && !nueva) opciones.push('N empezar de cero aquí');
     if (hay) opciones.push('B borrar');
     if (enNube) opciones.push('T traer de tu cuenta');
     opciones.push('ESC volver');
@@ -286,7 +286,7 @@ export class SlotsScene extends Phaser.Scene {
 
     if (SaveSystem.hasSave(n) && this.confirmando !== `traer${n}`) {
       this.confirmando = `traer${n}`;
-      this.decir(`Vuelve a pulsar T: la partida ${n} de aqui se pierde`, COLORS.danger);
+      this.decir(`Vuelve a pulsar T: la partida ${n} de aquí se pierde`, COLORS.danger);
       return;
     }
     SaveSystem.guardarCrudo(n, enNube.estado);

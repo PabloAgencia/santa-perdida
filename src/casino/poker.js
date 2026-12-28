@@ -16,7 +16,7 @@ export const TABLA_POKER = [
   { clave: 'escalera', nombre: 'ESCALERA', paga: 4 },
   { clave: 'trio', nombre: 'TRIO', paga: 3 },
   { clave: 'doble-pareja', nombre: 'DOBLE PAREJA', paga: 2 },
-  { clave: 'jotas', nombre: 'PAREJA DE J O MAS', paga: 1 },
+  { clave: 'jotas', nombre: 'PAREJA DE J O MÁS', paga: 1 },
 ];
 
 // que jugada es una mano de cinco cartas (null si ninguna que pague)
@@ -48,7 +48,7 @@ export function jugadaPoker(cartas) {
 
 export class VideoPoker extends Mesa {
   constructor(scene) {
-    super(scene, { titulo: 'VIDEOPOKER · JOTAS O MAS', tapete: 0x1a2a5a, apuestaMax: 1000 });
+    super(scene, { titulo: 'VIDEOPOKER · JOTAS O MÁS', tapete: 0x1a2a5a, apuestaMax: 1000 });
     const { cx, cy } = this;
     // la tabla de premios, arriba
     this.filasTabla = TABLA_POKER.map((f, i) => {

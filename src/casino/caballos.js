@@ -11,7 +11,7 @@ import { Mesa, texto, ORO } from './comun.js';
 // mismas probabilidades antes de salir: el favorito gana mas a menudo, pero
 // paga poco.
 const NOMBRES = [
-  'Tia Paca', 'El Notario', 'Ultima Copa', 'Viento Sur', 'Mala Suerte', 'Relampago Gris',
+  'Tia Paca', 'El Notario', 'Última Copa', 'Viento Sur', 'Mala Suerte', 'Relampago Gris',
   'Doña Hipoteca', 'Sin Prisa', 'El Cuñado', 'Rayo de Lunes', 'Pura Sangria', 'Nunca Llega',
 ];
 const COLORES = [0xd9384a, 0x5a8fd0, 0xe8b54a, 0x8fd694, 0xc060a0, 0xf2efe6];

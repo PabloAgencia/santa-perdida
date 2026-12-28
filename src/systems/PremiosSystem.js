@@ -24,7 +24,7 @@ const RETOS = [
   { id: 'pelos', texto: 'Pasa rozando 5 coches', meta: 5, premio: 250 },
   { id: 'reparto', texto: 'Haz 3 repartos', meta: 3, premio: 300 },
   { id: 'mision', texto: 'Cumple 2 misiones', meta: 2, premio: 400 },
-  { id: 'fuga', texto: 'Escapa de la policia', meta: 1, premio: 300 },
+  { id: 'fuga', texto: 'Escapa de la policía', meta: 1, premio: 300 },
   { id: 'combo', texto: 'Encadena un x3', meta: 1, premio: 200 },
 ];
 const DE_QUE = { DERRAPE: 'derrape', 'POR LOS PELOS': 'pelos' };
@@ -78,7 +78,7 @@ export class PremiosSystem {
     this.scene.time.delayedCall(3500, () => {
       GameState.addMoney(premio, 'racha');
       EventBus.emit(EVT.BIG_MESSAGE, {
-        title: dias > 1 ? `${dias} DIAS SEGUIDOS` : 'PREMIO DEL DIA',
+        title: dias > 1 ? `${dias} DÍAS SEGUIDOS` : 'PREMIO DEL DÍA',
         subtitle: `+${premio} €  ·  vuelve mañana y sera mayor`, color: '#e8b54a',
       });
     });

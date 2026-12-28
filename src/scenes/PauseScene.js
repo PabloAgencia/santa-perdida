@@ -41,12 +41,12 @@ export class PauseScene extends Phaser.Scene {
       { label: 'SEGUIR JUGANDO', accion: () => this.reanudar() },
       { label: `GUARDAR EN LA ${SaveSystem.ranura}`, accion: () => this.guardar() },
       { label: 'CAMBIAR DE PARTIDA', accion: () => this.aLasRanuras() },
-      { label: 'EMPEZAR DE CERO AQUI', accion: () => this.nueva() },
-      { label: 'ESTADISTICAS', accion: () => this.verAtributos() },
+      { label: 'EMPEZAR DE CERO AQUÍ', accion: () => this.nueva() },
+      { label: 'ESTADÍSTICAS', accion: () => this.verAtributos() },
       // la gente de Santa Perdida que ya conoces (PersonajesScene)
       { label: 'PERSONAJES', accion: () => this.verPersonajes() },
       { label: 'CONTROLES', accion: () => this.controles() },
-      { label: 'VOLVER AL MENU', accion: () => this.alMenu() },
+      { label: 'VOLVER AL MENÚ', accion: () => this.alMenu() },
     ];
 
     this.indice = 0;
@@ -110,7 +110,7 @@ export class PauseScene extends Phaser.Scene {
   mover(paso) {
     this.indice = (this.indice + paso + this.opciones.length) % this.opciones.length;
     this.confirmando = false;
-    this.items[3].setText('EMPEZAR DE CERO AQUI');
+    this.items[3].setText('EMPEZAR DE CERO AQUÍ');
     this.pintar();
     Audio.menuMove();
   }
@@ -177,11 +177,11 @@ export class PauseScene extends Phaser.Scene {
     const a = GameState.atributos;
 
     const filas = [
-      ['GRASA', a.grasa, 'comes mucho: mas lento, pero aguantas'],
-      ['MUSCULO', a.musculo, `pegas mas fuerte · vida maxima ${GameState.vidaMaxima}`],
+      ['GRASA', a.grasa, 'comes mucho: más lento, pero aguantas'],
+      ['MÚSCULO', a.musculo, `pegas más fuerte · vida máxima ${GameState.vidaMaxima}`],
       ['AGUANTE', a.aguante, 'cuanto corres seguido'],
       ['VOLANTE', a.volante, 'el coche agarra mejor en las curvas'],
-      ['PUNTERIA', a.punteria, 'dispara mas junto con todas las armas'],
+      ['PUNTERÍA', a.punteria, 'dispara más junto con todas las armas'],
       ['COMO TE MIRAN', a.atractivo, 'precios y encargos mejores'],
     ];
 

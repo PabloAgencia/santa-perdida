@@ -18,21 +18,21 @@ export const BLINDAJE = { precio: 400, cantidad: 100 };
 const SALUDOS = [
   'Buenas. Mira lo que quieras, pero no toques.',
   'Vaya pintas traes. ¿Que necesitas?',
-  'Si buscas problemas, aqui los vendemos.',
+  'Si buscas problemas, aquí los vendemos.',
   'Llegas tarde, iba a cerrar. Dime.',
 ];
 const COMPRAS = [
   'Buena eleccion. No me hagas salir en las noticias.',
-  'Toma. Y no la uses aqui dentro.',
+  'Toma. Y no la uses aquí dentro.',
   'Marchando. Tu sabras lo que haces.',
   'Eso se paga y no se devuelve.',
 ];
 const SIN_DINERO = [
-  'Con esa cartera no sales de aqui con nada.',
+  'Con esa cartera no sales de aquí con nada.',
   'Vuelve cuando tengas el dinero.',
-  'Aqui no se fia, chaval.',
+  'Aquí no se fia, chaval.',
 ];
-const LLENO = ['Ya llevas de sobra de eso.', 'No te cabe mas. Mira otra cosa.'];
+const LLENO = ['Ya llevas de sobra de eso.', 'No te cabe más. Mira otra cosa.'];
 const DESPEDIDA = 'Cierra al salir.';
 
 // La armeria por dentro. Se entra desde la calle con E y la ciudad se queda
@@ -118,7 +118,7 @@ export class ShopScene extends Phaser.Scene {
       caja(s.x + 40, s.y + 214, s.w - 80, 5, 0x6b563c);
     }
 
-    this.add.text(s.x + s.w / 2, s.y + 20, 'ARMERIA EL CERROJO', {
+    this.add.text(s.x + s.w / 2, s.y + 20, 'ARMERÍA EL CERROJO', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 5,
       fontSize: '34px', color: '#7fd08a',
     }).setOrigin(0.5, 0);

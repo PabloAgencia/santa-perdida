@@ -1,3 +1,4 @@
+import { TACTIL } from './core/Tactil.js';
 import { Tactil } from './core/Tactil.js';
 import { BootScene } from './scenes/BootScene.js';
 import { MenuScene } from './scenes/MenuScene.js';
@@ -31,6 +32,16 @@ try {
   await document.fonts.ready;
 } catch {
   /* sin la fuente se usa la de repuesto y el juego sigue */
+}
+
+// EN EL MOVIL LA PANTALLA ES PEQUEÑA: la letra menuda se agranda un 25 %
+if (TACTIL) {
+  const crear = Phaser.GameObjects.GameObjectFactory.prototype.text;
+  Phaser.GameObjects.GameObjectFactory.prototype.text = function (x, y, texto, estilo) {
+    const px = parseInt(estilo?.fontSize, 10);
+    const grande = px && px <= 16 ? { ...estilo, fontSize: `${Math.round(px * 1.25)}px` } : estilo;
+    return crear.call(this, x, y, texto, grande);
+  };
 }
 
 const game = new Phaser.Game({

@@ -21,7 +21,7 @@ export const NEGOCIOS = {
     tipo: 'calle', color: 0xd97a3f,
   },
   residencial: {
-    nombre: 'Lavanderia Buenavista',
+    nombre: 'Lavandería Buenavista',
     corto: 'LAVANDERIA',
     descripcion: 'Limpia ropa. Sin banda de por medio, sin sobresaltos.',
     precio: 3200, rentaPorSegundo: 0.06, tope: 320,
@@ -35,9 +35,9 @@ export const NEGOCIOS = {
     tipo: 'proteccion', color: 0x9a7ac4,
   },
   industrial: {
-    nombre: 'Almacen del Poligono',
+    nombre: 'Almacén del Polígono',
     corto: 'ALMACEN',
-    descripcion: 'Cajas que entran de noche y salen de dia.',
+    descripcion: 'Cajas que entran de noche y salen de día.',
     precio: 7000, rentaPorSegundo: 0.11, tope: 560,
     tipo: 'contrabando', color: 0x49b39c,
   },
@@ -51,7 +51,7 @@ export const NEGOCIOS = {
   centro: {
     nombre: 'Joyeria del Centro',
     corto: 'JOYERIA',
-    descripcion: 'Lo mas caro de Santa Perdida, tambien para montar.',
+    descripcion: 'Lo más caro de Santa Perdida, también para montar.',
     precio: 12000, rentaPorSegundo: 0.17, tope: 820,
     tipo: 'proteccion', color: 0x5a3f7a,
   },
@@ -66,7 +66,7 @@ export const NEGOCIOS = {
 export const NEGOCIO_CASINO = {
   nombre: 'Casino Fortuna',
   corto: 'CASINO',
-  descripcion: 'El mas caro de todos. Lo que entra por la puerta, no siempre sale.',
+  descripcion: 'El más caro de todos. Lo que entra por la puerta, no siempre sale.',
   precio: 20000, rentaPorSegundo: 0.22, tope: 1100,
   tipo: 'apuestas', color: 0xd4af37,
 };

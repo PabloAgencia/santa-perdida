@@ -7,7 +7,7 @@ import { VEHICLE_KEYS, VEHICLES } from '../config/vehicles.js';
 import { steerTo } from './driving.js';
 import { etiquetaFlotante } from '../world/etiquetas.js';
 import { CINEMATICAS, FONDO_BANDA, JEFE_BANDA } from '../config/cinematicas.js';
-import { PERSONAJES, sinTildes } from '../config/personajes.js';
+import { PERSONAJES } from '../config/personajes.js';
 import { SaveSystem } from '../core/SaveSystem.js';
 import { cumpleTodas } from '../core/condiciones.js';
 import { EscenaMision } from './EscenaMision.js';
@@ -160,8 +160,8 @@ export class MissionSystem {
   // jefe de la banda. Sin tildes: las etiquetas van en la fuente del juego.
   nombreDador(mision, faccion) {
     const p = mision.dador && PERSONAJES[mision.dador];
-    if (p) return sinTildes(p.alias);
-    return sinTildes(FACTIONS[faccion] ? FACTIONS[faccion].jefe.alias : 'Alguien');
+    if (p) return p.alias;
+    return FACTIONS[faccion] ? FACTIONS[faccion].jefe.alias : 'Alguien';
   }
 
   // para pintarlos en el minimapa
@@ -526,7 +526,7 @@ export class MissionSystem {
   completar() {
     const def = this.activa.def;
     this.escena.limpiar();
-    GameState.addMoney(def.pago, `mision ${def.id}`);
+    GameState.addMoney(def.pago, `misión ${def.id}`);
     if (FACTIONS[def.faccion]) GameState.changeFaction(def.faccion, def.rep);
     GameState.addReputation(3);
     if (!GameState.flags.misiones) GameState.flags.misiones = {};
@@ -538,7 +538,7 @@ export class MissionSystem {
     this.objetivo = null;
 
     EventBus.emit(EVT.BIG_MESSAGE, {
-      title: 'MISION CUMPLIDA',
+      title: 'MISIÓN CUMPLIDA',
       subtitle: FACTIONS[def.faccion] ? `+${def.pago} €  ·  ${FACTIONS[def.faccion].short} +${def.rep}` : `+${def.pago} €`,
       color: '#8fd694',
     });
@@ -601,7 +601,7 @@ export class MissionSystem {
       GameState.changeFaction(def.faccion, -Math.min(4, Math.max(0, margen)));
     }
     EventBus.emit(EVT.BIG_MESSAGE, {
-      title: 'MISION FALLIDA',
+      title: 'MISIÓN FALLIDA',
       subtitle: `${motivo}  ·  R para reintentar`,
       color: '#d9584a',
     });
@@ -618,7 +618,7 @@ export class MissionSystem {
     const r = this.reintento;
     if (!r || this.activa || this.hablando || this.scene.time.now > r.hasta) return false;
     this.empezar(r.def, r.desde);
-    if (r.desde > 0) EventBus.emit(EVT.NOTIFY, { text: 'Desde el ultimo punto de control', tone: 'objective' });
+    if (r.desde > 0) EventBus.emit(EVT.NOTIFY, { text: 'Desde el último punto de control', tone: 'objective' });
     return true;
   }
 

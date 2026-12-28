@@ -299,7 +299,7 @@ export class RoboCasaScene extends Phaser.Scene {
 
   coger(ob) {
     if (this.sitio <= 0) {
-      this.decir('No cabe nada mas en la furgoneta', '#8a8578');
+      this.decir('No cabe nada más en la furgoneta', '#8a8578');
       return;
     }
     ob.cogido = true;
@@ -321,7 +321,7 @@ export class RoboCasaScene extends Phaser.Scene {
     this.tweens.killTweensOf(this.zzz);
     this.zzz.destroy();
     Audio.notes([660, 520, 660], 0.09, 'square', 0.12);
-    this.decir('¡¿QUIEN ANDA AHI?! El vecino va a llamar a la policia', '#d9584a');
+    this.decir('¡¿QUIEN ANDA AHÍ?! El vecino va a llamar a la policía', '#d9584a');
     this.confirmacion = 3;
     this.vecino.setRotation(0);
     this.huida = { t: 0 };

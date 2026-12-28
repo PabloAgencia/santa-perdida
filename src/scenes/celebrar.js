@@ -14,8 +14,10 @@ const COLORES = [0xe8b54a, 0x8fd694, 0x6f9ad9, 0xd9584a, 0xf2efe6];
 const eur = (n) => `${Math.round(n).toLocaleString('es-ES')} €`;
 
 export function montarCelebraciones(ui) {
-  const w = ui.scale.width;
-  const h = ui.scale.height;
+  // en el movil la camara del HUD va ampliada: se ve menos ancho y alto
+  const zoom = ui.cameras.main.zoom;
+  const w = ui.scale.width / zoom;
+  const h = ui.scale.height / zoom;
   const texto = (x, y, tam, color) => ui.add.text(x, y, '', {
     fontFamily: FONT, stroke: '#05060a', strokeThickness: 5, fontSize: `${tam}px`, color, align: 'center',
   }).setOrigin(0.5).setDepth(60);
@@ -64,7 +66,7 @@ export function montarCelebraciones(ui) {
   };
 
   // ---- logros ----
-  const cartel = texto(w / 2, TACTIL ? 210 : 118, 22, '#e8b54a').setAlpha(0);
+  const cartel = texto(w / 2, TACTIL ? 130 : 118, 22, '#e8b54a').setAlpha(0);
   const logro = (l) => {
     cartel.setText(`★ ${l.titulo || 'LOGRO'}: ${l.nombre.toUpperCase()}  +${l.premio} €\n${l.llevas} de ${l.de}`);
     ui.tweens.killTweensOf(cartel);
@@ -118,7 +120,7 @@ export function montarCelebraciones(ui) {
     const r = ui.scene.get('CityScene').premios?.retos().find((x) => x.llevas < x.meta);
     reto.setText(r ? `RETO DE HOY +${r.premio} €\n${r.texto} (${r.llevas}/${r.meta})` : '');
   };
-  const fuga = texto(w / 2, TACTIL ? 250 : 70, 18, '#d9584a');
+  const fuga = texto(w / 2, TACTIL ? 90 : 70, 18, '#d9584a');
   const conFuga = (n) => fuga.setText(n ? `ESCAPA Y COBRA ${eur(n)}` : '');
   pintarMeta();
   ui.time.addEvent({ delay: 600, loop: true, callback: pintarReto });
