@@ -137,14 +137,14 @@ export class ShopScene extends Phaser.Scene {
       .setDisplaySize(42, 42).setRotation(-Math.PI / 2);
 
     // el bocadillo de lo que dice
-    this.globoFondo = this.add.image(s.x + 150, s.y + 160, 'px')
+    this.globoFondo = this.add.image(s.x + 150, s.y + 62, 'px')
       .setOrigin(0, 0).setDisplaySize(380, 44).setTint(0x05060a).setAlpha(0.72);
-    this.globo = this.add.text(s.x + 162, s.y + 172, '', {
+    this.globo = this.add.text(s.x + 162, s.y + 74, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 3,
       fontSize: '17px', color: '#e8e2d2', wordWrap: { width: 356 },
     }).setOrigin(0, 0.5);
 
-    this.dinero = this.add.text(s.x + s.w - 30, s.y + 228, '', {
+    this.dinero = this.add.text(s.x + s.w - 30, s.y + 102, '', {
       fontFamily: FONT, stroke: '#05060a', strokeThickness: 4,
       fontSize: '22px', color: COLORS.money,
     }).setOrigin(1, 0);
@@ -207,14 +207,17 @@ export class ShopScene extends Phaser.Scene {
     this.items = [];
 
     this.lista = this.catalogo();
+    // si la lista es larga empieza mas arriba, para no salirse del local
+    const paso = Math.min(33, (s.h - 40) / this.lista.length);
+    const arriba = Math.min(246, s.h - 6 - this.lista.length * paso);
     // fondo oscuro: los detalles en gris no se leian sobre el suelo
     if (!this.fondoLista) {
-      this.fondoLista = this.add.image(s.x + 180, s.y + 246, 'px').setOrigin(0, 0)
+      this.fondoLista = this.add.image(s.x + 180, s.y + arriba, 'px').setOrigin(0, 0)
         .setTint(0x0d1014).setAlpha(0.78);
     }
-    this.fondoLista.setDisplaySize(s.w - 196, this.lista.length * 33 + 2);
+    this.fondoLista.setY(s.y + arriba).setDisplaySize(s.w - 196, this.lista.length * paso + 2);
     this.lista.forEach((op, i) => {
-      const y = s.y + 262 + i * 33;
+      const y = s.y + arriba + 16 + i * paso;
       const texto = this.add.text(s.x + 210, y, op.nombre, {
         fontFamily: FONT, stroke: '#05060a', strokeThickness: 4,
         fontSize: '22px', color: COLORS.ink,
