@@ -1,3 +1,4 @@
+import { IDIOMA, cambiarIdioma } from '../i18n/i18n.js';
 import { TACTIL, acercar } from '../core/Tactil.js';
 import { panelControles } from '../core/panelControles.js';
 import { SaveSystem } from '../core/SaveSystem.js';
@@ -46,12 +47,13 @@ export class PauseScene extends Phaser.Scene {
       // la gente de Santa Perdida que ya conoces (PersonajesScene)
       { label: 'PERSONAJES', accion: () => this.verPersonajes() },
       { label: 'CONTROLES', accion: () => this.controles() },
+      { label: IDIOMA === 'en' ? 'ESPAÑOL' : 'ENGLISH', accion: () => this.idioma() },
       { label: 'VOLVER AL MENÚ', accion: () => this.alMenu() },
     ];
 
     this.indice = 0;
     this.items = this.opciones.map((op, i) =>
-      this.add.text(w / 2, h / 2 - 118 + i * 36, op.label, {
+      this.add.text(w / 2, h / 2 - 118 + i * 33, op.label, {
         fontFamily: FONT, stroke: '#05060a', strokeThickness: 4,
         fontSize: '24px', color: COLORS.ink,
       }).setOrigin(0.5).setInteractive({ useHandCursor: true })
@@ -95,6 +97,13 @@ export class PauseScene extends Phaser.Scene {
     // al volver de PERSONAJES, el ESC con el que se cerro no puede cerrar
     // tambien la pausa
     this.events.on('resume', () => this.input.keyboard.resetKeys());
+  }
+
+  // cambia todo lo que hay en pantalla, sin salir de la partida
+  idioma() {
+    cambiarIdioma(this.game);
+    this.items[7].setText(IDIOMA === 'en' ? 'ESPAÑOL' : 'ENGLISH');
+    this.pintar();
   }
 
   pintar() {

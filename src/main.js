@@ -29,7 +29,6 @@ import { engancharAndroid } from './core/android.js';
 try {
   await document.fonts.load('64px Bungee');
   await document.fonts.load('64px Bungee', '7');
-  await document.fonts.load('64px Anton');
   await document.fonts.ready;
 } catch {
   /* sin la fuente se usa la de repuesto y el juego sigue */

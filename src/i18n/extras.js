@@ -24,6 +24,8 @@ export const EXTRAS = {
   'Cuenta borrada': 'Account deleted', 'GIRA EL MOVIL PARA JUGAR': 'ROTATE YOUR PHONE TO PLAY',
   'Conoces a {0} · la ciudad tiene mucha más gente que irás conociendo': 'You know {0} · the city has many more people for you to meet',
   'E para comprar {0} · {1} €': 'E to buy {0} · {1} €',
+  '{0} coche detrás': '{0} car behind you', '{0} coches detrás': '{0} cars behind you',
+  'LOGRO': 'ACHIEVEMENT', 'RETO HECHO': 'DARE DONE',
   'coche': 'car', 'coches': 'cars', 'calle': 'street', 'escopeta': 'shotgun', 'pistola': 'pistol', 'ayer': 'yesterday',
   'la comisaria': 'the police station', 'el hospital': 'the hospital', 'bronce': 'bronze', 'ninguna': 'none',
 };

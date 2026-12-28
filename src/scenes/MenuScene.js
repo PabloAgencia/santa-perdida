@@ -184,7 +184,7 @@ export class MenuScene extends Phaser.Scene {
     opciones.push({ id: 'cuenta', label: this.etiquetaCuenta(), accion: () => this.verCuenta() });
     opciones.push({ id: 'controles', label: 'CONTROLES', accion: () => this.verControles() });
     // el nombre va en el idioma al que se cambia, para que se entienda
-    opciones.push({ id: 'idioma', label: IDIOMA === 'en' ? 'ESPAÑOL' : 'ENGLISH', accion: () => cambiarIdioma() });
+    opciones.push({ id: 'idioma', label: IDIOMA === 'en' ? 'ESPAÑOL' : 'ENGLISH', accion: () => { cambiarIdioma(this.game); this.scene.restart(); } });
     return opciones;
   }
 

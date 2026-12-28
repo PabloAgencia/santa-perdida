@@ -237,7 +237,7 @@ export class CombatSystem {
       this.aplicar(objetivo, dano, player, true);
       if (remate) this.empujar(objetivo, player, COMBATE.remateEmpuje);
       GameState.subirAtributo('musculo', ENTRENAR.musculoPorGolpe);
-      if (!Audio.soltar('golpe', remate ? 1 : 0.7)) Audio.crash(remate ? 0.3 : 0.18);
+      if (!Audio.soltar('golpe', remate ? 0.4 : 0.26)) Audio.crash(remate ? 0.12 : 0.07);
       if (remate) this.scene.cameras.main.shake(90, 0.003);
       this.marcarGolpe(player);
       return true;
@@ -257,7 +257,7 @@ export class CombatSystem {
       // estuviera hecho polvo a puñetazos.
       vehiculo.syncSprite();
       if (this.scene.traffic) this.scene.traffic.reaccionAGolpe(vehiculo, player);
-      if (!Audio.soltar('golpe', 0.6)) Audio.crash(0.22);
+      if (!Audio.soltar('golpe', 0.22)) Audio.crash(0.08);
       this.marcarGolpe(player);
       return true;
     }

@@ -2,6 +2,7 @@ import { GameState } from '../core/GameState.js';
 import { EventBus, EVT } from '../core/EventBus.js';
 import { Audio } from '../core/Audio.js';
 import { TACTIL } from '../core/Tactil.js';
+import { tr, IDIOMA } from '../i18n/i18n.js';
 import { PISOS, clavePiso } from '../config/pisos.js';
 import { NEGOCIOS, claveNegocio } from '../config/negocios.js';
 
@@ -68,7 +69,7 @@ export function montarCelebraciones(ui) {
   // ---- logros ----
   const cartel = texto(w / 2, TACTIL ? 130 : 118, 22, '#e8b54a').setAlpha(0);
   const logro = (l) => {
-    cartel.setText(`★ ${l.titulo || 'LOGRO'}: ${l.nombre.toUpperCase()}  +${l.premio} €\n${l.llevas} de ${l.de}`);
+    cartel.setText(`★ ${tr(l.titulo || 'LOGRO')}: ${tr(l.nombre).toUpperCase()}  +${l.premio} €\n${l.llevas} ${IDIOMA === 'en' ? 'of' : 'de'} ${l.de}`);
     ui.tweens.killTweensOf(cartel);
     cartel.setAlpha(0).setScale(1.4);
     ui.tweens.add({ targets: cartel, alpha: 1, scale: 1, duration: 300, ease: 'Back.out' });
