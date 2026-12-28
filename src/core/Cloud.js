@@ -138,7 +138,7 @@ class CloudSave {
   // Manda el correo con el enlace. La direccion de vuelta es esta misma
   // pagina, y tiene que estar en la lista de permitidas del proyecto.
   async pedirRecuperacion(email) {
-    const destino = `${location.origin}${location.pathname}`;
+    const destino = window.Capacitor ? 'https://santaperdida.creskio.com/' : `${location.origin}${location.pathname}`;
     await this.pedir(
       `/auth/v1/recover?redirect_to=${encodeURIComponent(destino)}`,
       { method: 'POST', body: JSON.stringify({ email }) }

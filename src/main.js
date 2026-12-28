@@ -19,6 +19,7 @@ import { ClubScene } from './scenes/ClubScene.js';
 import { LocalScene } from './scenes/LocalScene.js';
 import { CasinoScene } from './scenes/CasinoScene.js';
 import { RoboCasaScene } from './scenes/RoboCasaScene.js';
+import { engancharAndroid } from './core/android.js';
 
 // Phaser dibuja el texto sobre el lienzo una sola vez: si la fuente no esta
 // cargada antes de arrancar, los titulos salen con la de repuesto y ya no se
@@ -56,5 +57,6 @@ const game = new Phaser.Game({
 });
 
 Tactil.montar(game);
+engancharAndroid(game);
 
 window.SantaPerdida = { game };
