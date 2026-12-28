@@ -1,3 +1,4 @@
+import { tr } from '../i18n/i18n.js';
 import { Tactil, TACTIL } from '../core/Tactil.js';
 import { EVT_RADIO } from '../systems/RadioSystem.js';
 import { Audio } from '../core/Audio.js';
@@ -342,7 +343,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   showBigMessage({ title, subtitle, color = '#d9584a' }) {
-    this.bigTitle.setText(title.split('').join(' ')).setColor(color);
+    this.bigTitle.setText(tr(title).split('').join(' ')).setColor(color);
     this.bigSub.setText(subtitle || '');
     this.tweens.killTweensOf(this.bigBox);
     this.bigBox.setAlpha(0).setScale(1.12);
